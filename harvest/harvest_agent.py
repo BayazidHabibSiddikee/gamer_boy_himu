@@ -37,17 +37,27 @@ DIFF_THRESHOLD = float(os.environ.get("GGA_HARVEST_DIFF", "3"))
 FORCE_EVERY = max(1, int(os.environ.get("GGA_HARVEST_FORCE_EVERY", "5")))
 
 
+def _count_lines(path: Path) -> int:
+    if not path.exists():
+        return 0
+    with path.open("rb") as fh:
+        return sum(1 for _ in fh)
+
+
 class Agent:
     def __init__(self) -> None:
         OUT.mkdir(parents=True, exist_ok=True)
         self.rng = random.Random(SEED)
-        self.count = 0
+        self.manifest = OUT / f"manifest_{WORKER}.jsonl"
+        # Resume support: existing manifest lines are already-written samples,
+        # so continue counting from there and never overwrite an existing shard.
+        existing = _count_lines(self.manifest)
+        self.count = existing
         self.step_no = 0
         self.done = False
         self.prev_thumb: bytes | None = None
         self._shard: tarfile.TarFile | None = None
         self._shard_path: Path | None = None
-        self.manifest = OUT / f"manifest_{WORKER}.jsonl"
         self._manifest_fh = self.manifest.open("a", encoding="utf-8")
         atexit.register(self.close)
         self._open_shard()

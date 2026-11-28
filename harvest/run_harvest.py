@@ -77,8 +77,15 @@ def worker(wid: int, cfg: dict) -> None:
             print(f"[w{wid}] ep={episode} game={game} status={status} "
                   f"steps={(result or {}).get('steps')} samples={n} "
                   f"elapsed={time.time()-started:.0f}s", flush=True)
-            failures = 0 if proc.returncode == 0 else failures + 1
-            if proc.returncode != 0 and cfg["verbose"]:
+            # gga.game exits 1 for action_error too; with an exploratory policy
+            # a few refusals per episode are expected and must not stop harvesting.
+            if status == "action_error":
+                failures = 0
+            elif result is None or proc.returncode != 0:
+                failures += 1
+            else:
+                failures = 0
+            if proc.returncode != 0 and cfg["verbose"] and status != "action_error":
                 print(proc.stderr[-1500:], flush=True)
         except subprocess.TimeoutExpired:
             failures += 1

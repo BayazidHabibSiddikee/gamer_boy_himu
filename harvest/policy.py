@@ -10,7 +10,11 @@ from typing import Any
 
 from gga.protocol import Action, NAMED_KEYS, ToolSpec, valid_key
 
-_KEY_POOL = tuple(sorted(NAMED_KEYS)) + tuple("abcdefghijklmnopqrstuvwxyz0123456789")
+_MODIFIERS = ("Control", "Meta", "Alt", "Shift", "CapsLock", "NumLock",
+              "ScrollLock", "ContextMenu", "AltGraph")
+_KEY_POOL = tuple(k for k in sorted(NAMED_KEYS)
+                  if not any(k.startswith(m) for m in _MODIFIERS)) + \
+            tuple("abcdefghijklmnopqrstuvwxyz0123456789")
 
 
 def _rand_int(schema: dict[str, Any], rng: random.Random) -> int:
@@ -89,8 +93,11 @@ def random_action(tools: list[ToolSpec], width: int, height: int, rng: random.Ra
     names = [t.name for t in tools]
     rng.shuffle(names)
     specs = {t.name: t for t in tools}
+    # These tools are the source of nearly all harness refusals (held-state and
+    # wheel conflicts). `sequence` still provides held-key coverage.
+    risky = {"skip", "scroll", "hold_keys", "key_down", "key_up"}
     for name in names:
-        if name == "skip":
+        if name in risky:
             continue
         if name == "sequence":
             action = _sequence(width, height, rng)
