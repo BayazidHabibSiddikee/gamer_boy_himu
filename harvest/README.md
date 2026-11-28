@@ -65,6 +65,33 @@ Useful flags: `--games off_line,blarglike`, `--policy heuristic`, `--img-size`, 
 
 Quality note: random exploration gives broad coverage but mostly *unsuccessful* actions. After the first batch, filter/weight samples by game progress (`reading`, score deltas) or replace `random` with an improved heuristic/bc policy. Diversity across all 4 games matters more than raw count for the 28 hidden games.
 
+## Classification (data only — no training, no model)
+
+`classify.py` reads a manifest and writes `manifest_labeled.jsonl` + `class_report.json`. Labels per sample:
+
+- **game/genre/viewport** — provenance (action coordinates must be rescaled to the stored 320 px image during training).
+- **phase** — `start` (<3 s), `restart` (elapsed time dropped), or `play`.
+- **action_family** — pointer / keyboard / plan (`sequence`) / idle.
+- **accepted** — whether the harness actually played the action, inferred from the *next* observation's `last_action_ok`.
+- **novelty** — compressed-size tertile within each game (cheap proxy for scene complexity).
+- **usable / sample_weight** — accepted `play` samples get weight 1.0; refused ones 0.4; unknown/start 0.2.
+
+```bash
+python3 harvest/classify.py --manifest harvest_out/manifest.jsonl \
+    --out harvest_out/manifest_labeled.jsonl --report harvest_out/class_report.json
+```
+
+First-pass report on 13,558 samples: **99.6% usable**, 30 refused, balanced across games, 40% keyboard / 39% pointer / 11% idle / 10% plan.
+
+## Collection plan (quality before modelling)
+
+1. **Pass 1 (running):** 4M broad random exploration for coverage.
+2. **Pass 2:** `--policy heuristic` plus per-game runs to add control-style actions and cover tools the random policy avoids (`scroll`, `hold_keys`, `key_down`/`key_up`).
+3. **Pass 3:** targeted coverage for under-represented phases (`start`, `restart`) and game-specific situations.
+4. After each pass: classify, filter refusals, balance by game/action family, and measure whether coverage improved.
+
+**On training ten separate models and merging them:** deferred. Merging only works reliably for models fine-tuned from the *same* base with compatible weights, and an ensemble/10-model pipeline would break the 200 ms real-time loop and the one-agent contract. A single model on well-curated, diverse data is the right baseline; specialization can be revisited *after* data quality is measured.
+
 ## Rules compliance
 
 - Only the 4 public games are used; no hidden-game data, no game-state access beyond what the harness gives.
