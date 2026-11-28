@@ -1,0 +1,13 @@
+# Competition data and weights (never commit)
+data/
+*.gguf
+runs/
+trajectories/
+raw_videos/
+
+# Environments and generated junk
+.venv/
+__pycache__/
+*.pyc
+*.log
+.ipynb_checkpoints/

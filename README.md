@@ -1,0 +1,56 @@
+# gamer_boy_himu 🎮
+
+Dedicated repository for the **Kaggle Generalist Gaming Agent** competition mission.
+
+This is a fresh, standalone home for the competition agent. The existing `CupCake_VM` repo and its models (Liltii v0.2 / v0.3, Gemma4-pruned) stay exactly where they are — we reference them, we don't move or modify them.
+
+## What we are building
+
+An **external bot** that plays 32 unfamiliar browser games by reading screenshots and sending mouse/keyboard events through the harness. It never sees game code, memory, internal state, APIs or DOM — only pixels, a short text brief and its own action history. Games keep running in real time (20 fps, decision every 200 ms). One agent handles all games, including 28 hidden ones.
+
+## Docs
+
+| File | Contents |
+| --- | --- |
+| [`docs/GGA_COMPETITION_REPORT.md`](docs/GGA_COMPETITION_REPORT.md) | Full feasibility report, asset audit, architecture, risks, Gemma4 comparison |
+| [`docs/PROTOCOL_NOTES.md`](docs/PROTOCOL_NOTES.md) | Observation/action/timing/submission contract, verified against `gga/protocol.py` v1.3 |
+| [`docs/RULES_AND_LIMITS.md`](docs/RULES_AND_LIMITS.md) | Model-size ceilings, platform limits, all competition rules (technical + legal) |
+| [`agent/agent.py`](agent/agent.py) | Safe `skip`-only scaffold — validates submission mechanics, scores ~0 |
+| [`agent/submission_template.ipynb`](agent/submission_template.ipynb) | Kaggle notebook skeleton (attach weights → llama-server → write agent.py → serve) |
+
+## Model policy
+
+- Primary slow brain: `liltii-v0.3-q4_k_m.gguf` + `liltii-v0.3-mmproj.gguf` (~718 MB, Qwen3.5-0.8B multimodal).
+- Challenger: `Lilti_gemma4_E2B_pruned_v0.1` (~3.5 GB, native tool-call template, non-OSI `gemma` license).
+- Weights are **never committed**. Attach them to the Kaggle notebook at submission time.
+- Audio capability in either model is unused — the harness exposes no audio channel.
+
+## Data policy (important)
+
+- The only game environment we can interact with directly is the **4 public sample games** shipped with the competition dataset.
+- The **28 hidden games are unavailable** until evaluation; no labels, replays or state for them exist for us.
+- Publicly available external data (gameplay videos, trajectories, pretrained models) is allowed by the rules, **but** hand-labeling or human prediction of validation/test data is forbidden.
+- Realistic training target is **thousands to low millions of action trajectories**, not billions — constrained by disk, time (3 months), and the 9 h notebook runtime. Quality and diversity beat raw volume.
+
+## Getting the harness locally
+
+```bash
+kaggle competitions download -c generalist-gaming-agent -p data --unzip
+python3 -m venv --system-site-packages .venv
+.venv/bin/pip install playwright==1.60.0
+find data/kit/browsers -type f \( -name 'chrome' -o -name 'chrome-headless-shell' -o -name 'ffmpeg-linux' \) -exec chmod +x {} +
+cd data && PLAYWRIGHT_BROWSERS_PATH=$PWD/kit/browsers GGA_HEADLESS=1 \
+  ../.venv/bin/python -m gga.game --game off_line --agent ../agent/agent.py --minutes 1
+```
+
+## Status
+
+- 2026-11-28: repo created; account already entered in the competition; dataset previously smoke-tested in `CupCake_VM/competition/gga/data/` (299 steps, 0 action errors).
+- Next: decide the data-collection approach, then GGA-01/GGA-02 here.
+
+## House rules
+
+- Commit and push every session.
+- No model weights, no generated junk, no competition dataset in git (see `.gitignore`).
+- Deterministic settings for scored comparisons.
+- Do not modify `gga/` harness semantics when testing locally.
