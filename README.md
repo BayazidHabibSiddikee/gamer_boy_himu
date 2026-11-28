@@ -45,8 +45,11 @@ cd data && PLAYWRIGHT_BROWSERS_PATH=$PWD/kit/browsers GGA_HEADLESS=1 \
 
 ## Status
 
-- 2026-11-28: repo created; account already entered in the competition; dataset previously smoke-tested in `CupCake_VM/competition/gga/data/` (299 steps, 0 action errors).
-- Next: decide the data-collection approach, then GGA-01/GGA-02 here.
+- 2026-11-28: repo created; account already entered; harness smoke-tested (299 steps, 0 action errors).
+- 2026-11-29: harvester built and running **Pass 1** (4M samples, 4 workers); classifier built and verified on a 13,558-sample snapshot (99.6% usable).
+- **No fine-tuning or model building** — data collection and classification come first (user decision).
+- Full details: [`docs/COLLECTION_STATUS.md`](docs/COLLECTION_STATUS.md) and [`docs/class_report_snapshot.json`](docs/class_report_snapshot.json).
+- Next: finish Pass 1, classify the full dataset, then Pass 2 with the heuristic policy.
 
 ## House rules
 
