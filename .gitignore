@@ -1,7 +1,7 @@
 # Competition data and weights (never commit)
 data/
 harvest_out/
-harvest_burst/
+harvest_burst*/
 *.gguf
 runs/
 trajectories/
