@@ -11,7 +11,8 @@
 | Pass 1 collection | 🔄 Running in background: 4,000,000 samples, 4 workers, `random` policy, 10-min episodes |
 | Classification | ✅ `harvest/classify.py` built and run on the first snapshot (`fe453ce`) |
 | Temporary burst 1 | ✅ Complete — 38,301 samples / 169 MB in 6.5 h (2 workers, all episodes `ok`) |
-| Temporary burst 2 | 🔄 Running (2 workers, 6.5 h cap) |
+| Temporary burst 2 | ✅ Complete — 38,656 samples / 165 MB in 6.5 h (2 workers, all episodes `ok`) |
+| Combined manifest | ✅ `harvest_out/combined_manifest.jsonl` — 241,010 samples (snapshot; regenerate after Pass 1 finishes) |
 | Fine-tuning / model building | ⛔ Explicitly **not** happening — data first, by user decision |
 
 ## First snapshot classification (13,558 samples)
