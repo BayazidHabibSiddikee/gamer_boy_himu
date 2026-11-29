@@ -58,7 +58,11 @@ def worker(wid: int, cfg: dict) -> None:
     games = cfg["games"]
     episode = 0
     failures = 0
+    started_at = time.time()
     while _count_lines(manifest) < per_worker:
+        if cfg["hours"] and time.time() - started_at >= cfg["hours"] * 3600:
+            print(f"[w{wid}] time cap ({cfg['hours']} h) reached; stopping", flush=True)
+            break
         game = games[(wid + episode) % len(games)]
         episode += 1
         cmd = [cfg["python"], "-m", "gga.game", "--game", game,
@@ -118,6 +122,7 @@ def main() -> None:
     ap.add_argument("--shard-size", type=int, default=1000)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--max-episodes", type=int, default=0, help="debug cap per worker; 0 = unlimited")
+    ap.add_argument("--hours", type=float, default=0, help="stop each worker after this many hours; 0 = no cap")
     ap.add_argument("--verbose", action="store_true")
     args = ap.parse_args()
 
@@ -144,7 +149,7 @@ def main() -> None:
         "games": games, "policy": args.policy, "img_size": args.img_size,
         "quality": args.quality, "diff": args.diff, "force_every": args.force_every,
         "shard_size": args.shard_size, "seed": args.seed,
-        "max_episodes": args.max_episodes, "verbose": args.verbose,
+        "max_episodes": args.max_episodes, "hours": args.hours, "verbose": args.verbose,
     }
     print(f"Harvesting {args.target_frames} frames from {games} with {args.workers} workers "
           f"-> {out}", flush=True)
