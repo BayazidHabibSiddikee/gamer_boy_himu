@@ -10,6 +10,8 @@
 | Harvester | ✅ Built, tested, pushed (`61f4d9a`, fixes in `72b60b4`) |
 | Pass 1 collection | 🔄 Running in background: 4,000,000 samples, 4 workers, `random` policy, 10-min episodes |
 | Classification | ✅ `harvest/classify.py` built and run on the first snapshot (`fe453ce`) |
+| Temporary burst 1 | ✅ Complete — 38,301 samples / 169 MB in 6.5 h (2 workers, all episodes `ok`) |
+| Temporary burst 2 | 🔄 Running (2 workers, 6.5 h cap) |
 | Fine-tuning / model building | ⛔ Explicitly **not** happening — data first, by user decision |
 
 ## First snapshot classification (13,558 samples)
