@@ -13,6 +13,7 @@
 | Temporary burst 1 | ✅ Complete — 38,301 samples / 169 MB in 6.5 h (2 workers, all episodes `ok`) |
 | Temporary burst 2 | ✅ Complete — 38,656 samples / 165 MB in 6.5 h (2 workers, all episodes `ok`) |
 | Combined manifest | ✅ `harvest_out/combined_manifest.jsonl` — 241,010 samples (snapshot; regenerate after Pass 1 finishes) |
+| Temporary burst 3 | 🔄 Running — 4 extra workers, 1 h 40 m cap (`harvest_burst3/`), then auto-stop |
 | Fine-tuning / model building | ⛔ Explicitly **not** happening — data first, by user decision |
 
 ## First snapshot classification (13,558 samples)
