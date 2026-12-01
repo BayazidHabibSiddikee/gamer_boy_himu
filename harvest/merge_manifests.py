@@ -19,6 +19,8 @@ SOURCES = {
     "burst1": "harvest_burst",
     "burst2": "harvest_burst2",
     "burst3": "harvest_burst3",
+    "burst4": "harvest_burst4",
+    "burst5": "harvest_burst5",
 }
 
 
