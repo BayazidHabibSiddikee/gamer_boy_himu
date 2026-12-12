@@ -47,7 +47,7 @@ cd data && PLAYWRIGHT_BROWSERS_PATH=$PWD/kit/browsers GGA_HEADLESS=1 \
 
 - 2026-11-28: repo created; account already entered; harness smoke-tested (299 steps, 0 action errors).
 - 2026-12-12: **Pass 1 complete** — 4,000,000 samples / ~10 GiB tar shards harvested from the 4 public sample games. Combined manifest: 4,091,776 samples.
-- Classification of the full dataset running in background (`harvest_out/combined_labeled.jsonl` + `docs/class_report_final.json`).
+- Classification complete — `harvest_out/combined_labeled.jsonl` + `docs/class_report_final.json`: 99.85% usable rate, balanced across all 4 games and action families.
 - **No fine-tuning or model building** — data collection and classification come first (user decision).
 - Full details: [`docs/COLLECTION_STATUS.md`](docs/COLLECTION_STATUS.md).
 

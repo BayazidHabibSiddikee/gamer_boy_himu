@@ -10,7 +10,7 @@
 | Harvester | ✅ Built, tested, pushed (`61f4d9a`, fixes in `72b60b4`) |
 | Pass 1 collection | ✅ Complete — 4,000,000 samples / ~10 GiB tar shards, 4 workers, `random` policy, 10-min episodes |
 | Combined manifest | ✅ `harvest_out/combined_manifest.jsonl` — 4,091,776 samples |
-| Classification | 🔄 Running in background — `harvest_out/combined_labeled.jsonl` + `docs/class_report_final.json` |
+| Classification | ✅ Complete — `harvest_out/combined_labeled.jsonl` + `docs/class_report_final.json` — 4,091,776 samples labeled, 99.85% usable |
 | Temporary burst 1 | ✅ Complete — 38,301 samples / 169 MB in 6.5 h |
 | Temporary burst 2 | ✅ Complete — 38,656 samples / 165 MB in 6.5 h |
 | Temporary burst 3 | ✅ Complete — 14,595 samples / 61 MB in 1 h 40 m |
