@@ -1,8 +1,14 @@
 # gamer_boy_himu 🎮
 
-Dedicated repository for the **Kaggle Generalist Gaming Agent** competition mission.
+**Repository purpose: Kaggle Generalist Gaming Agent competition ONLY.**
 
-This is a fresh, standalone home for the competition agent. The existing `CupCake_VM` repo and its models (Liltii v0.2 / v0.3, Gemma4-pruned) stay exactly where they are — we reference them, we don't move or modify them.
+This is NOT the CupCake companion app. It does not do commentary, emotions, ESP32, Android UI, chat, or snacks. It is a standalone, dedicated home for the Kaggle "Generalist Gaming Agent" competition agent — a bot that plays 32 unfamiliar browser games by reading screenshots and sending mouse/keyboard events.
+
+The existing `CupCake_VM` repo and its models (Liltii v0.2 / v0.3, Gemma4-pruned) stay exactly where they are — we reference them, we don't move or modify them.
+
+**Two separate projects:**
+- **`CupCake_VM`** → Android + computer AI companion app with real commentary, emotions, ESP32, chat, snacks, mini-games.
+- **`gamer_boy_himu`** → Kaggle competition agent that plays 32 unseen browser games via screen reading; commentary is NOT part of this competition.
 
 ## What we are building
 
