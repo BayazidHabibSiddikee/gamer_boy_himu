@@ -11,7 +11,7 @@
 | Pass 1 collection | ✅ Complete — 4,000,000 samples / ~10 GiB tar shards, 4 workers, `random` policy, 10-min episodes |
 | Combined manifest | ✅ `harvest_out/combined_manifest.jsonl` — 4,091,776 samples |
 | Classification | ✅ Complete — `harvest_out/combined_labeled.jsonl` + `docs/class_report_final.json` — 4,091,776 samples labeled, 99.85% usable |
-| Training conversion | 🔄 Running in background — `harvest/convert_training.py` → `harvest_out/train.jsonl` + `harvest_out/val.jsonl` (rescaled coords, stratified split) |
+| Training conversion | ✅ Complete — `harvest_out/train.jsonl` (3,677,007) + `harvest_out/val.jsonl` (408,554), coords rescaled to 320px, stratified 90/10 split |
 | Temporary burst 1 | ✅ Complete — 38,301 samples / 169 MB in 6.5 h |
 | Temporary burst 2 | ✅ Complete — 38,656 samples / 165 MB in 6.5 h |
 | Temporary burst 3 | ✅ Complete — 14,595 samples / 61 MB in 1 h 40 m |
