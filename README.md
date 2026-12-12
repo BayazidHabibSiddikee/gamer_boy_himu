@@ -46,10 +46,10 @@ cd data && PLAYWRIGHT_BROWSERS_PATH=$PWD/kit/browsers GGA_HEADLESS=1 \
 ## Status
 
 - 2026-11-28: repo created; account already entered; harness smoke-tested (299 steps, 0 action errors).
-- 2026-11-29: harvester built and running **Pass 1** (4M samples, 4 workers); classifier built and verified on a 13,558-sample snapshot (99.6% usable).
+- 2026-12-12: **Pass 1 complete** — 4,000,000 samples / ~10 GiB tar shards harvested from the 4 public sample games. Combined manifest: 4,091,776 samples.
+- Classification of the full dataset running in background (`harvest_out/combined_labeled.jsonl` + `docs/class_report_final.json`).
 - **No fine-tuning or model building** — data collection and classification come first (user decision).
-- Full details: [`docs/COLLECTION_STATUS.md`](docs/COLLECTION_STATUS.md) and [`docs/class_report_snapshot.json`](docs/class_report_snapshot.json).
-- Next: finish Pass 1, classify the full dataset, then Pass 2 with the heuristic policy.
+- Full details: [`docs/COLLECTION_STATUS.md`](docs/COLLECTION_STATUS.md).
 
 ## House rules
 

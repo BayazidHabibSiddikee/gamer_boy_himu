@@ -8,13 +8,13 @@
 | Competition dataset | ✅ Downloaded locally to `data/` (gitignored) |
 | Local harness smoke test | ✅ 299 steps, 0 action errors |
 | Harvester | ✅ Built, tested, pushed (`61f4d9a`, fixes in `72b60b4`) |
-| Pass 1 collection | 🔄 Running in background: 4,000,000 samples, 4 workers, `random` policy, 10-min episodes |
-| Classification | ✅ `harvest/classify.py` built and run on the first snapshot (`fe453ce`) |
-| Temporary burst 1 | ✅ Complete — 38,301 samples / 169 MB in 6.5 h (2 workers, all episodes `ok`) |
-| Temporary burst 2 | ✅ Complete — 38,656 samples / 165 MB in 6.5 h (2 workers, all episodes `ok`) |
-| Temporary burst 3 | ✅ Complete — 14,595 samples / 61 MB in 1 h 40 m (4 workers, all episodes `ok`) |
-| Temporary bursts 4+5 | ⛔ Stopped early — 6 extra workers pushed load to 24 and memory to 11 GB; they produced only 236 samples combined. Killed; main job untouched. |
-| Combined manifest | ✅ `harvest_out/combined_manifest.jsonl` — 912,951 samples (snapshot; regenerate after Pass 1 finishes) |
+| Pass 1 collection | ✅ Complete — 4,000,000 samples / ~10 GiB tar shards, 4 workers, `random` policy, 10-min episodes |
+| Combined manifest | ✅ `harvest_out/combined_manifest.jsonl` — 4,091,776 samples |
+| Classification | 🔄 Running in background — `harvest_out/combined_labeled.jsonl` + `docs/class_report_final.json` |
+| Temporary burst 1 | ✅ Complete — 38,301 samples / 169 MB in 6.5 h |
+| Temporary burst 2 | ✅ Complete — 38,656 samples / 165 MB in 6.5 h |
+| Temporary burst 3 | ✅ Complete — 14,595 samples / 61 MB in 1 h 40 m |
+| Temporary bursts 4+5 | ⛔ Stopped early — 6 extra workers pushed load to 24; only 236 samples combined. Killed; main job untouched. |
 | Fine-tuning / model building | ⛔ Explicitly **not** happening — data first, by user decision |
 
 ## First snapshot classification (13,558 samples)
