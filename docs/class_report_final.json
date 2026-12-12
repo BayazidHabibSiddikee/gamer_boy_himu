@@ -1,0 +1,48 @@
+{
+  "total": 4091776,
+  "usable": 4085561,
+  "usable_rate": 0.9985,
+  "by_game": {
+    "asteroid_capitalist": 1294647,
+    "cavebots": 1049610,
+    "off_line": 985503,
+    "blarglike": 762016
+  },
+  "by_phase": {
+    "play": 4059743,
+    "start": 32033
+  },
+  "by_action_family": {
+    "pointer": 2039589,
+    "plan": 713684,
+    "idle": 674975,
+    "keyboard": 663528
+  },
+  "by_tool": {
+    "sequence": 713684,
+    "move": 699791,
+    "click": 683136,
+    "wait": 674975,
+    "press_key": 659434,
+    "drag": 655351,
+    "key_down": 1411,
+    "key_up": 1342,
+    "hold_keys": 1341,
+    "scroll": 1311
+  },
+  "by_accepted": {
+    "True": 4085561,
+    "unknown": 6185,
+    "False": 30
+  },
+  "by_novelty": {
+    "high_detail": 1428423,
+    "low_detail": 1381120,
+    "normal": 1282233
+  },
+  "by_viewport": {
+    "[1600, 1000]": 2056663,
+    "[1600, 900]": 1049610,
+    "[640, 640]": 985503
+  }
+}
