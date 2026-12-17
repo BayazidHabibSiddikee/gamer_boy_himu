@@ -1,15 +1,9 @@
-"""GGA agent SCAFFOLD — submission-mechanics baseline only (GGA-01).
+"""Deterministic, schema-validated reflex baseline for the GGA competition.
 
-Verified against the downloaded competition harness: API_VERSION 1.3,
-`gga/protocol.py`. This agent returns `skip` every step. It intentionally scores
-~0: its job is to prove the notebook, local server and submission path work.
-
-Do NOT treat this as the competition agent. See README.md / BACKLOG.md for
-GGA-02 (reflex policy), GGA-03 (vision + tool grammar), GGA-04 (fine-tune).
-
-Local smoke test (from competition/gga/data, Python 3.11+):
-  GGA_HEADLESS=1 python -m gga.game --game off_line \
-      --agent ../agent.py --minutes 1
+This is intentionally model-free. It uses only the published observation brief
+and timing state, so it is a safe baseline while the multimodal action model is
+being trained. The future model can replace ``_reflex_action`` without changing
+the submission contract.
 """
 
 from __future__ import annotations
@@ -35,38 +29,29 @@ VALID_TOOLS = frozenset(
 
 
 class Agent:
-    """One instance plays all 32 games; reset per-game state at each boundary."""
+    """One instance plays all 32 games and resets state at game boundaries."""
 
     def __init__(self) -> None:
-        # TODO GGA-01: connect to the localhost llama-server (v0.3 + mmproj).
-        # TODO GGA-03: load the tool-call grammar / constrained decoder.
         self._last_elapsed_s = 0.0
         self._steps_in_game = 0
         self._brief: dict[str, Any] = {}
+        self._key_index = 0
+        self._aim_index = 0
 
     def _reset_game_if_needed(self, obs: Observation) -> None:
-        """Protocol: a new game starts when elapsed_s restarts near 0, or when
-        the same elapsed_s arrives with last_action {} (game ended at its first
-        observation)."""
         elapsed = float(obs.elapsed_s)
-        new_game = (
-            self._steps_in_game >= 1
-            and (
-                elapsed < self._last_elapsed_s - 0.25
-                or elapsed <= 0.25
-                or obs.last_action == {}
-            )
+        new_game = self._steps_in_game >= 1 and (
+            elapsed < self._last_elapsed_s - 0.25 or obs.last_action == {}
         )
         if new_game:
             self._brief = {}
             self._steps_in_game = 0
+            self._key_index = 0
+            self._aim_index = 0
         self._last_elapsed_s = elapsed
         self._steps_in_game += 1
 
     def _parse_brief(self, obs: Observation) -> dict[str, Any]:
-        """TODO GGA-02: turn obs.info['description'] / ['controls'] into an
-        action vocabulary. This is the main generalisation lever for the 28
-        hidden games. obs.info is a plain dict, not an object."""
         info: dict[str, Any] = obs.info or {}
         return {
             "description": info.get("description", ""),
@@ -76,33 +61,104 @@ class Agent:
             "game_id": info.get("game_id"),
             "title": info.get("title"),
             "genre": info.get("genre"),
+            "program_left_s": getattr(obs, "program_left_s", 0.0) or 0.0,
         }
 
+    @staticmethod
+    def _normalise(value: Any) -> str:
+        return str(value or "").lower()
+
+    @staticmethod
+    def _validated(
+        name: str,
+        params: dict[str, Any],
+        offered: set[str],
+        width: int,
+        height: int,
+    ) -> Action | None:
+        if name not in offered:
+            return None
+        try:
+            return Action(name, validate(name, params, width, height))
+        except Exception:
+            return None
+
+    def _reflex_action(
+        self, offered: set[str], width: int, height: int
+    ) -> Action | None:
+        """Choose a cheap deterministic action from the published controls."""
+        controls = self._normalise(self._brief.get("controls"))
+        description = self._normalise(self._brief.get("description"))
+        text = f"{controls} {description}"
+        cx, cy = max(0, width // 2), max(0, height // 2)
+
+        # Public games commonly expose a visible start/restart click target.
+        if self._steps_in_game <= 2 and "click" in text:
+            action = self._validated("click", {"x": cx, "y": cy}, offered, width, height)
+            if action:
+                return action
+
+        # Grid games need discrete presses. Cycle instead of holding keys so
+        # each action remains bounded by one decision interval.
+        if "arrow" in text:
+            keys = ["ArrowUp", "ArrowRight", "ArrowDown", "ArrowLeft"]
+            key = keys[self._key_index % len(keys)]
+            self._key_index += 1
+            action = self._validated(
+                "press_key", {"key": key, "hold_ms": 80}, offered, width, height
+            )
+            if action:
+                return action
+
+        if "wasd" in text:
+            keys = ["w", "d", "s", "a"]
+            key = keys[self._key_index % len(keys)]
+            self._key_index += 1
+            action = self._validated(
+                "press_key", {"key": key, "hold_ms": 100}, offered, width, height
+            )
+            if action:
+                return action
+
+        # Aiming games receive a bounded deterministic sweep while the vision
+        # model is unavailable.
+        if "mouse" in text or "aim" in text or "pointer" in text:
+            points = [
+                (width // 4, height // 2),
+                (width // 2, height // 4),
+                (3 * width // 4, height // 2),
+                (width // 2, 3 * height // 4),
+            ]
+            x, y = points[self._aim_index % len(points)]
+            self._aim_index += 1
+            action = self._validated("move", {"x": x, "y": y}, offered, width, height)
+            if action:
+                return action
+
+        if "click" in text:
+            action = self._validated("click", {"x": cx, "y": cy}, offered, width, height)
+            if action:
+                return action
+        return self._validated("wait", {"duration_ms": 200}, offered, width, height)
+
     def step(self, obs: Observation, tools: list[ToolSpec]) -> Action:
-        """Return exactly one valid tool call. Always safe: fallback is `skip`."""
+        """Return one validated tool call, with ``skip`` as the safe fallback."""
         self._reset_game_if_needed(obs)
         self._brief = self._parse_brief(obs)
-
-        # ToolSpec has .name / .description / .parameters (JSON schema).
         offered = {tool.name for tool in tools} & VALID_TOOLS
         if not offered:
             return Action("skip", {})
 
-        # TODO GGA-02: deterministic reflex policy (heuristics / behavior tree).
-        # TODO GGA-03: publish cached plans via `sequence`, yield with `skip`
-        #              while the multimodal model thinks.
-        # TODO GGA-05: handle obs.last_action refusals/dropped programs; enforce
-        #              a hard per-decision latency budget (< 90 s, aim < 1 s).
-        if "skip" in offered:
+        # A running sequence should be allowed to finish; any replacement
+        # would discard the remaining program.
+        if float(self._brief["program_left_s"]) > 0.05 and "skip" in offered:
             return Action("skip", {})
 
-        # `skip` should always be offered; `wait` is the safest remaining no-op.
-        tool = "wait" if "wait" in offered else next(iter(offered))
-        params: dict[str, Any] = {"duration_ms": 200} if tool == "wait" else {}
-        try:
-            width = int(self._brief["width"] or 0)
-            height = int(self._brief["height"] or 0)
-            params = validate(tool, params, width, height)
-        except Exception:
+        width = int(self._brief["width"] or 0)
+        height = int(self._brief["height"] or 0)
+        action = self._reflex_action(offered, width, height)
+        if action is not None:
+            return action
+        if "skip" in offered:
             return Action("skip", {})
-        return Action(tool, params)
+        return Action("wait", {"duration_ms": 200})
