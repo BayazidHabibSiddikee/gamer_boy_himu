@@ -114,7 +114,7 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--minutes", type=float, default=10)
     ap.add_argument("--games", default=None, help="comma-separated game ids; default: all public")
-    ap.add_argument("--policy", choices=["random", "heuristic"], default="random")
+    ap.add_argument("--policy", choices=["random", "heuristic", "vision"], default="random")
     ap.add_argument("--img-size", type=int, default=320)
     ap.add_argument("--quality", type=int, default=45)
     ap.add_argument("--diff", type=float, default=3.0)

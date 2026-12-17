@@ -5,8 +5,11 @@ returned, so harvested data only contains actions the harness would accept.
 """
 from __future__ import annotations
 
+import io
 import random
 from typing import Any
+
+from PIL import Image
 
 from gga.protocol import Action, NAMED_KEYS, ToolSpec, valid_key
 
@@ -144,10 +147,91 @@ def heuristic_action(
     return random_action(tools, width, height, rng)
 
 
+def _largest_blue_square(image: Image.Image) -> tuple[float, float] | None:
+    """Find a compact blue player-like component in a public game frame."""
+    image = image.convert("RGB").resize((96, 96))
+    pixels = image.load()
+    mask: set[tuple[int, int]] = set()
+    for y in range(10, 90):
+        for x in range(6, 90):
+            r, g, b = pixels[x, y]
+            if b > 130 and b > r * 1.45 and b > g * 1.15 and r < 120:
+                mask.add((x, y))
+
+    components: list[tuple[int, int, int, int, int]] = []
+    while mask:
+        seed = mask.pop()
+        stack = [seed]
+        points = [seed]
+        while stack:
+            x, y = stack.pop()
+            for neighbor in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
+                if neighbor in mask:
+                    mask.remove(neighbor)
+                    stack.append(neighbor)
+                    points.append(neighbor)
+        xs = [p[0] for p in points]
+        ys = [p[1] for p in points]
+        components.append((len(points), min(xs), max(xs), min(ys), max(ys)))
+
+    candidates = [c for c in components if 8 <= c[0] <= 900 and c[2] - c[1] <= 24 and c[4] - c[3] <= 24]
+    if not candidates:
+        return None
+    # The player is normally below the HUD and lower than decorative blue text.
+    _, x0, x1, y0, y1 = max(candidates, key=lambda c: (c[3] + c[4], c[0]))
+    return ((x0 + x1) / 2 / 96.0, (y0 + y1) / 2 / 96.0)
+
+
+def _line_x(image: Image.Image) -> float | None:
+    """Estimate the vertical target line from saturated green/purple pixels."""
+    image = image.convert("RGB").resize((96, 96))
+    pixels = image.load()
+    counts = [0] * 96
+    for y in range(12, 92):
+        for x in range(6, 90):
+            r, g, b = pixels[x, y]
+            green = g > 130 and g > r * 1.05 and g > b * 1.5
+            purple = b > 130 and b > r * 1.2 and b > g * 1.2
+            if green or purple:
+                counts[x] += 1
+    x = max(range(6, 90), key=counts.__getitem__)
+    if counts[x] < 3:
+        return None
+    return x / 96.0
+
+
+def vision_action(
+    tools: list[ToolSpec], width: int, height: int, rng: random.Random,
+    controls: str, image: bytes | None, elapsed_s: float = 0.0,
+    game_id: str | None = None,
+) -> Action:
+    """Use pixels for the known racing sample; use brief-only fallback elsewhere."""
+    names = {t.name for t in tools}
+    text = (controls or "").lower()
+    if image is not None and (game_id == "off_line" or "stay on the green line" in text):
+        from gga.protocol import validate
+        if elapsed_s < 0.45 and "press_key" in names and "space" in text:
+            return Action("press_key", validate("press_key", {"key": "Space", "hold_ms": 80}, width, height))
+        try:
+            with Image.open(io.BytesIO(image)) as frame:
+                player = _largest_blue_square(frame)
+                line = _line_x(frame)
+            if player is not None and line is not None and "press_key" in names:
+                delta = line - player[0]
+                key = "ArrowRight" if delta > 0.025 else "ArrowLeft" if delta < -0.025 else "ArrowUp"
+                return Action("press_key", validate("press_key", {"key": key, "hold_ms": 80}, width, height))
+        except Exception:
+            pass
+    return heuristic_action(tools, width, height, rng, controls)
+
+
 def make_action(
     tools: list[ToolSpec], width: int, height: int, rng: random.Random,
-    policy: str, controls: str,
+    policy: str, controls: str, image: bytes | None = None,
+    elapsed_s: float = 0.0, game_id: str | None = None,
 ) -> Action:
+    if policy == "vision":
+        return vision_action(tools, width, height, rng, controls, image, elapsed_s, game_id)
     if policy == "heuristic":
         return heuristic_action(tools, width, height, rng, controls)
     return random_action(tools, width, height, rng)

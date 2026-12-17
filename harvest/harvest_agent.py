@@ -115,7 +115,11 @@ class Agent:
         height = int(info.get("height") or 640)
         controls = str(info.get("controls", ""))
 
-        action = make_action(tools, width, height, self.rng, POLICY, controls)
+        action = make_action(
+            tools, width, height, self.rng, POLICY, controls,
+            image=obs.image, elapsed_s=float(obs.elapsed_s or 0.0),
+            game_id=info.get("game_id"),
+        )
 
         if not self.done:
             image, thumb = self._encode(obs.image)
