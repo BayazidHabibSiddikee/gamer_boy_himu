@@ -74,10 +74,10 @@ progress-based filtering provides evidence that its actions are useful.
 `training/kaggle-action/train_on_kaggle.py` runs the GPU path in this order:
 
 1. It extracts 400 shards sampled evenly across harvest workers from the
-   integrity-clean corpus for the private Kaggle input
-   `bayazidhs/gga-harvest-visual-pretraining-v1`. The three truncated first
-   shards are excluded. This keeps the upload compact while spreading the
-   sample across the collection instead of taking only its earliest files.
+   integrity-clean corpus, bundled in the private Kaggle input
+   `bayazidhs/gga-action-training-inputs-v1`. The three truncated first shards
+   are excluded. This keeps the upload compact while spreading the sample
+   across the collection instead of taking only its earliest files.
 2. It performs one VICReg epoch, capped at 100,000 images per data-loader
    worker. Harvest actions are ignored because the corpus was collected with a
    random policy.
