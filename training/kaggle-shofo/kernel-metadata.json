@@ -1,0 +1,16 @@
+{
+  "id": "bayazidhs/gga-shofo-visual-training-v1",
+  "title": "GGA Shofo Visual Training V1",
+  "code_file": "train_shofo.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "bayazidhs/gga-action-training-inputs-v1"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
