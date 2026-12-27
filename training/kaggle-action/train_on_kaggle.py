@@ -72,19 +72,41 @@ shard_dir.mkdir(parents=True, exist_ok=True)
 unpacked_root = visual_bundle / "harvest-visual-shards-400"
 if unpacked_root.is_dir():
     shard_folders = sorted(path for path in unpacked_root.iterdir() if path.is_dir())
-    if len(shard_folders) != 400:
-        raise SystemExit(f"Expected 400 unpacked clean shards, found {len(shard_folders)}")
+    if not shard_folders:
+        raise SystemExit(f"No unpacked clean shards found under {unpacked_root}")
+    expected_file = visual_bundle / "files.list"
+    if expected_file.is_file():
+        expected = {Path(name.strip()).stem for name in expected_file.read_text().splitlines()
+                    if name.strip()}
+        mounted = {folder.name for folder in shard_folders}
+        missing = sorted(expected - mounted)
+        print(f"visual_shard_manifest={len(expected)} mounted={len(mounted)} "
+              f"missing={missing}", flush=True)
+    else:
+        print(f"visual_shard_manifest=unavailable mounted={len(shard_folders)}", flush=True)
     print(f"Packing {len(shard_folders)} integrity-audited Kaggle folders as streaming shards.",
           flush=True)
-    for index, folder in enumerate(shard_folders, 1):
+    shard_count = 0
+    image_pair_count = 0
+    for folder in shard_folders:
+        entries = sorted(item for item in folder.rglob("*") if item.is_file())
+        image_count = sum(item.suffix.lower() == ".jpg" for item in entries)
+        json_count = sum(item.suffix.lower() == ".json" for item in entries)
+        if image_count == 0 or image_count != json_count:
+            print(f"skipping_incomplete_shard={folder.name} jpg={image_count} json={json_count}",
+                  flush=True)
+            continue
         target = shard_dir / f"{folder.name}.tar"
         with tarfile.open(target, "w") as archive:
-            for item in sorted(folder.rglob("*")):
-                if item.is_file():
-                    archive.add(item, arcname=item.relative_to(folder))
-        if index % 100 == 0:
-            print(f"packed_shards={index}", flush=True)
-    shard_count = len(shard_folders)
+            for item in entries:
+                archive.add(item, arcname=item.relative_to(folder))
+        shard_count += 1
+        image_pair_count += image_count
+        if shard_count % 100 == 0:
+            print(f"packed_shards={shard_count} image_pairs={image_pair_count}", flush=True)
+    if shard_count == 0:
+        raise SystemExit("No mounted visual shard passed the image/JSON pair check.")
+    print(f"visual_shards_ready={shard_count} image_pairs={image_pair_count}", flush=True)
 else:
     archive_path = visual_bundle / "harvest-healthy-shards.tar"
     if not archive_path.is_file():
