@@ -69,31 +69,22 @@ The random-policy corpus remains available for self-supervised visual or
 action-effect pretraining. It should only be used for behavior cloning after
 progress-based filtering provides evidence that its actions are useful.
 
-## Kaggle full-corpus visual pretraining and action fine-tuning
+## Kaggle harvest sample and action fine-tuning
 
-`training/kaggle-action/train_on_kaggle.py` runs the GPU path in this order:
+The private GPU script in `kaggle-action` requires the expanded folders in
+`bayazidhs/gga-action-training-inputs-v1` and
+`bayazidhs/gga-harvest-visual-pretraining-v1`. Check the action bundle
+before staging harvest images. The visual manifest includes four empty
+worker tails, leaving 396 folders and 137,149 image pairs. VICReg uses
+complete batches only. Harvest actions are ignored.
 
-1. It extracts 400 shards sampled evenly across harvest workers from the
-   integrity-clean corpus, bundled in the private Kaggle input
-   `bayazidhs/gga-harvest-visual-pretraining-v1`. Kaggle expands the nested
-   tar files into folders; the kernel repacks each folder as a streaming shard.
-   The three truncated
-   first shards are excluded. This keeps the upload compact while spreading
-   the sample across the collection instead of taking only its earliest files.
-2. It performs one VICReg epoch, capped at 100,000 images per data-loader
-   worker. Harvest actions are ignored because the corpus was collected with a
-   random policy.
-3. It loads the visual encoder into the existing seed-diverse action checkpoint,
-   fine-tunes on the four curated training shards, and selects the best epoch
-   using the complete 949-sample holdout.
-
-The GPU-only run fails early if Kaggle did not attach an accelerator. Results
-and logs are written under `/kaggle/working`. This is representation pretraining
-on the large corpus followed by supervised action fine-tuning; it does not claim
-that random actions are useful policy targets. Shofo gameplay is reserved for
-image-only pretraining after conversion, while Rocket League replay files need
-an action-label mapping before supervised GGA use. The Call of Duty archive's
-own manifest marks its clips non-trainable, so it is excluded from this run.
+The four curated shards contain 635 Blarglike and Cavebots examples before
+removing exact screenshot matches with validation. The 949 validation rows
+span four games and are used for epoch selection. They cannot establish
+performance on unseen games. Compare `gga-action-control.pt` (seed model)
+and `gga-action-vicreg-finetuned-v1.pt` (replacement visual encoder) using
+the same fine-tuning settings. Kaggle saves the visual checkpoint and
+training log alongside these outputs on successful batch completion.
 
 ## Reuse the large random corpus without copying its actions
 
