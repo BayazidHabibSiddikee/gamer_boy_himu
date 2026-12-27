@@ -20,30 +20,63 @@ def input_dataset(name: str) -> Path:
     return matches[0]
 
 
+def materialize_tar(source: Path, destination: Path) -> Path:
+    """Kaggle may expand uploaded tar files into folders; rebuild a shard lazily."""
+    if source.is_file():
+        return source
+    if not source.is_dir():
+        raise SystemExit(f"Missing Kaggle shard input: {source}")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with tarfile.open(destination, "w") as archive:
+        for item in sorted(source.rglob("*")):
+            if item.is_file():
+                archive.add(item, arcname=item.relative_to(source))
+    if destination.stat().st_size == 0:
+        raise SystemExit(f"Kaggle shard folder is empty: {source}")
+    return destination
+
+
 action_bundle = input_dataset("gga-action-training-inputs-v1")
-visual_bundle = input_dataset("gga-gameplay-visual-sample-december-2026")
-archive_path = visual_bundle / "harvest-visual-shards-400.tar"
-if not archive_path.is_file():
-    raise SystemExit(f"Missing intact harvest archive: {archive_path}")
+visual_bundle = input_dataset("gga-harvest-visual-pretraining-v1")
 
 shard_dir = working / "harvest-healthy-shards"
 shard_dir.mkdir(parents=True, exist_ok=True)
-with tarfile.open(archive_path, "r:") as archive:
-    members = [member for member in archive if member.isfile() and
-               Path(member.name).name == member.name and member.name.endswith(".tar")]
-    if len(members) != 400:
-        raise SystemExit(f"Expected 400 sampled clean shards, found {len(members)}")
-    print(f"Extracting {len(members)} evenly sampled, integrity-audited shards.", flush=True)
-    for index, member in enumerate(members, 1):
-        source = archive.extractfile(member)
-        if source is None:
-            continue
-        destination = shard_dir / member.name
-        with destination.open("wb") as output:
-            while chunk := source.read(8 * 1024 * 1024):
-                output.write(chunk)
-        if index % 250 == 0:
-            print(f"extracted_shards={index}", flush=True)
+unpacked_root = visual_bundle / "harvest-visual-shards-400"
+if unpacked_root.is_dir():
+    shard_folders = sorted(path for path in unpacked_root.iterdir() if path.is_dir())
+    if len(shard_folders) != 400:
+        raise SystemExit(f"Expected 400 unpacked clean shards, found {len(shard_folders)}")
+    print(f"Packing {len(shard_folders)} integrity-audited Kaggle folders as streaming shards.",
+          flush=True)
+    for index, folder in enumerate(shard_folders, 1):
+        target = shard_dir / f"{folder.name}.tar"
+        with tarfile.open(target, "w") as archive:
+            for item in sorted(folder.rglob("*")):
+                if item.is_file():
+                    archive.add(item, arcname=item.relative_to(folder))
+        if index % 100 == 0:
+            print(f"packed_shards={index}", flush=True)
+    shard_count = len(shard_folders)
+else:
+    archive_path = visual_bundle / "harvest-healthy-shards.tar"
+    if not archive_path.is_file():
+        raise SystemExit(f"Missing clean harvest folders and archive in {visual_bundle}")
+    with tarfile.open(archive_path, "r:") as archive:
+        members = [member for member in archive if member.isfile() and
+                   Path(member.name).name == member.name and member.name.endswith(".tar")]
+        if len(members) != 400:
+            raise SystemExit(f"Expected 400 sampled clean shards, found {len(members)}")
+        for index, member in enumerate(members, 1):
+            source = archive.extractfile(member)
+            if source is None:
+                continue
+            destination = shard_dir / member.name
+            with destination.open("wb") as output:
+                while chunk := source.read(8 * 1024 * 1024):
+                    output.write(chunk)
+            if index % 100 == 0:
+                print(f"extracted_shards={index}", flush=True)
+    shard_count = len(members)
 
 device = "cuda" if torch.cuda.is_available() else "cpu"
 if device == "cuda":
@@ -66,7 +99,7 @@ pretrain = [
 with (working / "training.log").open("w", encoding="utf-8") as log:
     for line in ("Visual pretraining uses only frames from the random-policy corpus; "
                  "random actions are not behavior-cloning targets.\n",
-                 f"sampled_healthy_shards={len(members)}\n"):
+                 f"sampled_healthy_shards={shard_count}\n"):
         log.write(line)
         print(line, end="", flush=True)
     with subprocess.Popen(pretrain, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
@@ -78,9 +111,15 @@ with (working / "training.log").open("w", encoding="utf-8") as log:
         if process.wait():
             raise subprocess.CalledProcessError(process.returncode, pretrain)
 
-    training = sorted(action_bundle.glob("train-*.tar"))
-    holdout = action_bundle / "holdout.tar"
-    if len(training) != 4 or not holdout.is_file():
+    train_sources = sorted(path for path in action_bundle.glob("train-*")
+                           if path.is_file() or path.is_dir())
+    training = [materialize_tar(path, shard_dir / "curated" / f"{path.stem}.tar")
+                for path in train_sources]
+    holdout_source = (action_bundle / "holdout.tar"
+                      if (action_bundle / "holdout.tar").exists()
+                      else action_bundle / "holdout")
+    holdout = materialize_tar(holdout_source, shard_dir / "curated" / "holdout.tar")
+    if len(training) != 4:
         raise SystemExit("Curated action train/holdout shards are incomplete.")
 
     for name in ("baseline.pt", "seed-diverse.pt"):

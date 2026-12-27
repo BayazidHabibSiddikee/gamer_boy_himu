@@ -9,7 +9,7 @@
   "enable_gpu": true,
   "dataset_sources": [
     "bayazidhs/gga-action-training-inputs-v1",
-    "bayazidhs/gga-gameplay-visual-sample-december-2026"
+    "bayazidhs/gga-harvest-visual-pretraining-v1"
   ],
   "competition_sources": [],
   "kernel_sources": [],
