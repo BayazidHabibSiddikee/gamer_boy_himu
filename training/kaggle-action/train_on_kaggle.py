@@ -21,7 +21,8 @@ def input_dataset(name: str) -> Path:
 
 
 action_bundle = input_dataset("gga-action-training-inputs-v1")
-archive_path = action_bundle / "harvest-visual-shards-400.tar"
+visual_bundle = input_dataset("gga-gameplay-visual-sample-december-2026")
+archive_path = visual_bundle / "harvest-visual-shards-400.tar"
 if not archive_path.is_file():
     raise SystemExit(f"Missing intact harvest archive: {archive_path}")
 
