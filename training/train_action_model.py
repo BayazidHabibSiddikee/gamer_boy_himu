@@ -46,6 +46,8 @@ def main() -> None:
     parser.add_argument("--device", default="auto")
     parser.add_argument("--init-checkpoint", default=None,
                         help="optional compatible checkpoint to fine-tune from")
+    parser.add_argument("--init-encoder-checkpoint", default=None,
+                        help="optional checkpoint whose encoder replaces the initialized encoder")
     parser.add_argument("--reset-key-head", action="store_true",
                         help="reinitialize the key classifier when label semantics changed")
     parser.add_argument("--save", default="training/outputs/action-cnn.pt")
@@ -85,6 +87,13 @@ def main() -> None:
         if args.reset_key_head:
             model.key.reset_parameters()
         print(f"initialized_from={args.init_checkpoint}")
+    if args.init_encoder_checkpoint:
+        encoder_checkpoint = torch.load(
+            args.init_encoder_checkpoint, map_location="cpu", weights_only=False)
+        if "encoder" not in encoder_checkpoint.get("model", {}):
+            raise SystemExit("Encoder checkpoint does not contain model.encoder")
+        model.encoder.load_state_dict(encoder_checkpoint["model"]["encoder"])
+        print(f"initialized_encoder_from={args.init_encoder_checkpoint}")
     model = model.to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.learning_rate, weight_decay=1e-4)
 

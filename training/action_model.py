@@ -238,7 +238,8 @@ def action_loss(output: dict[str, Tensor], batch: dict[str, Tensor],
     if point_mask.any():
         point_loss = nn.functional.smooth_l1_loss(
             output["point"][point_mask],
-            torch.stack((batch["x"], batch["y"]), dim=1)[point_mask],
+            torch.stack((batch["x"], batch["y"]), dim=1).to(
+                device=output["point"].device, dtype=output["point"].dtype)[point_mask],
         )
     else:
         point_loss = output["point"].sum() * 0.0
@@ -255,7 +256,9 @@ def action_loss(output: dict[str, Tensor], batch: dict[str, Tensor],
             output["button"][button_mask], batch["button"][button_mask])
     else:
         button_loss = output["button"].sum() * 0.0
-    duration_loss = nn.functional.mse_loss(output["duration"], batch["duration"])
+    duration_loss = nn.functional.mse_loss(
+        output["duration"], batch["duration"].to(
+            device=output["duration"].device, dtype=output["duration"].dtype))
     return (tool_loss + point_loss + 0.25 * point_presence_loss +
             0.5 * key_loss + 0.5 * button_loss + 0.25 * duration_loss)
 
