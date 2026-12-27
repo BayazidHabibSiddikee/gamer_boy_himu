@@ -13,11 +13,39 @@ input_root = Path("/kaggle/input")
 
 
 def input_dataset(name: str) -> Path:
-    matches = [path for path in input_root.iterdir()
-               if path.is_dir() and path.name == name]
-    if len(matches) != 1:
-        raise SystemExit(f"Expected one Kaggle input directory named {name}; found {matches}")
-    return matches[0]
+    # Kaggle usually mounts datasets directly under /kaggle/input, but some
+    # interactive sessions put them below an owner/datasets directory.
+    frontier = [input_root]
+    for _ in range(4):
+        matches = []
+        next_frontier = []
+        for parent in frontier:
+            try:
+                children = list(parent.iterdir())
+            except OSError:
+                continue
+            for path in children:
+                if not path.is_dir():
+                    continue
+                if path.name == name:
+                    matches.append(path)
+                else:
+                    next_frontier.append(path)
+        if matches:
+            unique = sorted({path.resolve() for path in matches})
+            if len(unique) == 1:
+                return unique[0]
+            raise SystemExit(f"Found multiple Kaggle input directories named {name}: {unique}")
+        frontier = next_frontier
+        if not frontier:
+            break
+    visible = []
+    try:
+        visible = [path.name for path in input_root.iterdir()]
+    except OSError:
+        pass
+    raise SystemExit(
+        f"Could not find Kaggle input directory {name}. Visible /kaggle/input entries: {visible}")
 
 
 def materialize_tar(source: Path, destination: Path) -> Path:
