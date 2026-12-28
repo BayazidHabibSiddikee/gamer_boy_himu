@@ -316,3 +316,27 @@ Stone 11 / Iron 0, and Stone 8 / Iron 0. The fixed sweep produced higher
 resource counts in the matched default-seed run, so the adaptive selector was
 not promoted. The preferred four-game model candidate remains
 `gga-four-game-seed-diverse-v1.pt`; `gga-four-game-v2.pt` is the fallback.
+
+## Kaggle V12 visual pretraining and action fine-tuning
+
+Kaggle kernel `bayazidhs/gga-action-training-v3/12` completed on a Tesla T4.
+It packed all 396 attached visual shards (137,149 frame pairs), ran VICReg
+pretraining, evaluated the baseline, and trained both a control and a
+VICReg-initialized action checkpoint. The action train split had only 582
+eligible rows: 204 Blarglike and 378 Cavebots. Asteroid Capitalist and OffLine
+had no eligible training rows after the random-policy filter.
+
+On the 949-row four-game holdout, the baseline `seed-diverse.pt` reached
+26.765% tool accuracy. The control fine-tune reached 55.43%, selected epoch 8.
+The VICReg-pretrained fine-tune reached 55.22%, selected epoch 3. The control
+checkpoint is the better of these two candidates for this holdout; the visual
+pretraining did not improve the metric. Per-game control accuracies were
+42.34% Asteroid Capitalist, 48.73% Blarglike, 79.44% Cavebots, and 49.83%
+OffLine.
+
+This was not training on the 137 GB Shofo/Call of Duty and other raw gameplay
+collection. The V12 kernel attached only `gga-action-training-inputs-v1` and
+`gga-harvest-visual-pretraining-v1`. The 55.43% result is action-tool accuracy
+on the four public games, not a normalized game score and not evidence of a
+top-three competition result. Checkpoints and complete logs are preserved in
+Google Drive under `kaggle-training-data/gga-action-training-v3-v12/`.
