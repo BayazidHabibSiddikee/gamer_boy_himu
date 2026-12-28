@@ -1,0 +1,11 @@
+{
+  "id": "bayazidhs/gga-temporal-action-v1",
+  "title": "GGA Temporal Action V1",
+  "code_file": "temporal.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_internet": false,
+  "enable_gpu": false,
+  "dataset_sources": ["bayazidhs/gga-temporal-traces-v1"]
+}
