@@ -1,0 +1,16 @@
+{
+  "id": "bayazidhs/gga-spatial-pointer-v2",
+  "title": "GGA Spatial Pointer V2",
+  "code_file": "gga-spatial-pointer-v2.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_internet": false,
+  "enable_gpu": false,
+  "dataset_sources": [
+    "bayazidhs/gga-temporal-traces-v1"
+  ],
+  "kernel_sources": [],
+  "model_sources": [],
+  "competition_sources": []
+}

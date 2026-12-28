@@ -1,0 +1,28 @@
+{
+  "id": "bayazidhs/gga-adaptive-generalist-v2",
+  "title": "GGA Adaptive Generalist V2",
+  "code_file": "gga-adaptive-generalist-v2.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "dfranzen/pennyroyal-v253"
+  ],
+  "kernel_sources": [
+    "ozertuu/gga-0-414-sglang-cache-builder"
+  ],
+  "competition_sources": [
+    "generalist-gaming-agent"
+  ],
+  "model_sources": [
+    "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+    "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+  ],
+  "machine_shape": "NvidiaRtxPro6000"
+}

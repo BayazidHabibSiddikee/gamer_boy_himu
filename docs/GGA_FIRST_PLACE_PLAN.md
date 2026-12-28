@@ -1,0 +1,80 @@
+# Generalist Gaming Agent · plan for a competitive submission
+
+**Start with [Paired Practice Lab](https://www.kaggle.com/code/bayazidhs/gga-paired-practice-lab-v2).** Its Output tab will contain `summary.json` when the run finishes. The only new notebook intended for the Submit button is [Adaptive Generalist V2, version 2](https://www.kaggle.com/code/bayazidhs/gga-adaptive-generalist-v2). Keep the previous candidate available until a replacement wins on unfamiliar games.
+
+[Game inventory with 82 rows](gga-collection.csv) · [Official scores](https://www.kaggle.com/competitions/generalist-gaming-agent/leaderboard) · [Our submissions](https://www.kaggle.com/competitions/generalist-gaming-agent/submissions) · [Evaluation and deadlines](https://www.kaggle.com/competitions/generalist-gaming-agent/overview) · [Rules](https://www.kaggle.com/competitions/generalist-gaming-agent/rules)
+
+## What has to improve
+
+At the December 28, 2026 UTC check, the public scores for places 1, 2 and 3 were **0.588, 0.574 and 0.521**. Our completed score was **0.043**. The newer [V6](https://www.kaggle.com/code/bayazidhs/gga-strong-generalist-candidate-v1) entry was awaiting evaluation. The score in a public notebook's title belongs to its author.
+
+Kaggle scores each game from 0 to 1. The four sample games can contribute at most **0.250** to the 16-game public mean. Even with perfect sample scores, matching the leader would take an average of **0.451** on the other 12 public games. Matching third would take **0.361**. For example, the leader's target is (16 × 0.588 − 4) ÷ 12. The **16 different private games** alone determine the final rank. No practice pack reveals that rank.
+
+The first priority is getting off the start screen, finding the controls and making progress in a wide variety of games. The next priority is making better decisions after the first point. Resolve timeouts and invalid controls before investing in larger models.
+
+## What to open on Kaggle
+
+| Notebook | Purpose | What counts as success |
+|---|---|---|
+| [Paired Practice Lab V2](https://www.kaggle.com/code/bayazidhs/gga-paired-practice-lab-v2) | Compare the old and new generalists under the same conditions. Uses an RTX PRO 6000 offline. | All 12 pairs in `paired.csv`, no errors and a positive result that survives the checks below. |
+| [Adaptive Generalist V2](https://www.kaggle.com/code/bayazidhs/gga-adaptive-generalist-v2) | Offline competition entry using the pretrained Qwen model with new action handling. | The saved run loaded the model in 333 seconds and produced `submission.parquet`. Only a competition rerun gives an official score. |
+| [Gym Demonstrations V1](https://www.kaggle.com/code/bayazidhs/gga-gym-demonstrations-v1) | Collect screen, action and score records on Kaggle CPU. | Check `demonstrations/manifest.json` for game coverage, usable episodes, failed inputs and repeats. |
+| [Spatial Pointer V2](https://www.kaggle.com/code/bayazidhs/gga-spatial-pointer-v2) | Train an experimental small action model for 16 epochs. | Completed. The checkpoint missed the pointer target threshold and stays out of the entry. |
+| [Shofo Action Fine-Tuning V1, version 2](https://www.kaggle.com/code/bayazidhs/gga-shofo-action-fine-tuning-v1) | Separate training experiment using video frames and the saved V12 encoder. | Draft saved. Requires internet, a T4 and access to the gated source through a read-only Kaggle `HF_TOKEN` secret. Check all 24 sessions in `shofo-audit.json` before comparing models. |
+
+Keep training, data collection and model comparisons on Kaggle or Colab. The offline entry has no dependency on the SSD, passwords, Shofo, practice readers or our training checkpoints. Avoid duplicate runs while a version is queued or running.
+
+## Dataset shopping list, in priority order
+
+Sizes are approximate decimal download sizes. The inventory lists game builds across four packs, including overlaps. It does **not** represent 82 unique new games or completed downloads. Keep source notices with every build. Record exact input versions with each run and recheck availability and usage terms before incorporating external material in an entry.
+
+| Priority | Source | What to collect or evaluate | Pitfall to avoid |
+|---|---|---|---|
+| 1 | [GGA Practice Pack Fixed](https://www.kaggle.com/datasets/dabblingfrancis/gga-practice-pack-fixed) · 4.9 MB | Compare policies on six games now, then eight reserved games. Capture score, time to first gain, action errors, decision delay and visual traces. | The reference scores are provisional. Use the same fixed version for both policies. Keep the eight reserved games out of training. |
+| 2 | [GGA Game Gym](https://www.kaggle.com/datasets/abishek9324/gga-game-gym) · 1.4 MB | Ten games have scripted players. Record three one-minute episodes each. Keep Paddle Duel and Bubble Merge separate for validation. Marble Maze can check navigation later. | A script may lose or make the same moves on every seed. Use only reviewed successful episodes for imitation. |
+| 3 | [GGA Open Jam Games](https://www.kaggle.com/datasets/alexchilton/gga-open-jam-games-test-set) · 3.9 MB | Of 54 games, 33 have score readers. Exclude 8 flagged as trivial, then Off-Line and Radius Raid. Reserve the remaining **23** for an independent comparison. | Reference players can be weak. Check each reader against idle play, inspect raw values and count wins. The 21 unscored games are for diagnosing startup or input problems. |
+| 4 | [Visual Action & Gameplay Trajectories](https://www.kaggle.com/datasets/sefacicek46/gga-visual-action-gameplay-trajectories) · 687 MB | 120 sessions and 91,441 transitions on the four sample games. Learn visual changes from pairs of nearby frames and flag failed inputs. | The six policy types include 15,172 random transitions. Keep noisy actions out of imitation targets. Split by entire sessions and preserve original source IDs. |
+| 5 | [Browser Game Holdouts](https://www.kaggle.com/datasets/mizeroluckygall/game-holdouts-for-gga) · 2.2 MB | Use Hextris to measure response to falling blocks and rotation delay. | 2048 and Radius Raid overlap with the practice pack. Count each game family once. |
+| 6 | [GGA Arena 186 Plays](https://www.kaggle.com/datasets/mansiaggarwal88/gga-arena-186-plays) · 4.5 kB | Compare time to first and last progress. Look for games that need longer evaluation. | These are summary records. They cannot teach a model where to click. |
+| 7 | [QuickGameBench discussion](https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/772022) | Assess the 20 short games proposed by the author. Check provenance and overlap before adding any. | Treat this as a lead. Verify distribution terms, reader accuracy and runtime compatibility first. |
+| 8 | [Shofo gameplay](https://huggingface.co/datasets/Shofo/shofo-gameplay-24-games) · roughly 22.7 GB | Optional visual transfer experiment, sampling every half second on Kaggle. Process one video at a time and compare against an equally trained control. | Access is gated. Confirm eligibility under the competition's public data requirement before using any derived weights. Keep it out of the entry for now. |
+
+The four small game packs together are about **12.4 MB** before collecting frames. They let us measure actual progress without transferring a large archive to the computer. Call of Duty video needs aligned controls and verified use rights before supervised use. Rocket League replay files need reconstruction and action alignment. There is no verified count of 137 GB of labeled examples.
+
+## How the comparison works
+
+1. **Keep V6 fixed.** V2 uses the same model and model server. It checks stale click targets, repeated routes, number keys, scroll order and drag completion. Only the generalists enter practice. Both receive screenshots, controls and the public brief. The score reader and game identifiers stay outside the policy.
+2. **Measure repeatedly.** Run Black Hole Square, Radius Raid, Space Huggers, Elematter, Canvas Cruiser and PuttLab on seeds 417 and 983. Alternate which agent goes first. At 75 seconds per episode, 24 episodes use 30 minutes of game time plus model startup and browser overhead. Results are paired by game and seed. Keep legitimate zero scores. Investigate failed episodes and repeat both arms of an affected pair.
+3. **Require broad improvement.** The lab recommends confirmation only if every pair is valid, the average improvement is at least 0.02, each seed improves on average, the gain stays positive after removing the best game and no game's mean falls by 0.15 or more. These are screening thresholds. With only two seeds they do not establish statistical significance.
+4. **Freeze the candidate.** In a separate saved version of the practice notebook, change `PANEL` to `'confirmation'`. Use seeds 1171 and 1453 on the other eight games. Require the same checks. Once used for tuning, games lose their holdout status. Use the 23 Open Jam games for a later independent check.
+5. **Check sustained play.** Compare full ten-minute sessions on at least one fast action game, a puzzle and a slow progression game. Review raw scores, long stalls and the slowest 5% of decisions. A snappy start followed by ten minutes of repeating the same move is a failure. Budget at least one GPU hour for three full-length pairs plus startup.
+6. **Submit a saved version only after it passes.** Select the exact version with internet off and `submission.parquet` present. Kaggle allowed one submission per day at the December check. Check the live limit and previous result first. Log version, data inputs and public result. Keep a previously scored fallback available. No score from a practice pack is a predicted Kaggle score.
+
+## What to change next
+
+| What the traces show | Next experiment | Decision measure |
+|---|---|---|
+| Game never starts or attempts repeatedly reopen the menu | Read the visible start prompt, try one advertised control and verify a screen change before trying a different action. | Fewer zero-progress games and faster first gain. |
+| Good opening, then the same failed path | Compare the current HUD and last successful screen. Reset the short plan after repeated failures and pick a different objective. | Fewer repeated cycles and higher late score. |
+| Moving targets escape | Use two observations and the measured input delay to predict the target position. Restrict it to scenes with consistent motion. | Better raw scores on fast games without damaging puzzle performance. |
+| Missed small targets or wrong directions | Train a lightweight model from paired frames and held controls to predict a target region or movement, with a separate decision to keep the current action. Use it only when confident. | Better target matches and fewer unnecessary actions on reserved games, then a paired gameplay gain. |
+| Many different failures | Disable one change at a time on development games, keeping model, duration, seed and hardware fixed. | Identify what actually drives wins before expanding compute. |
+
+### Training decisions
+
+- **Small model result.** Of 3,258 training examples, 2,276 were skips. A separate 949-frame set from the same games had 397 active decisions and 194 pointer targets. Spatial V2 reached 56.59% overall tool accuracy, 40.05% on active decisions and only **10/194** correct pointer targets at the notebook's 8% tolerance. The previous temporal model got **27/194** and the simple baseline **21/194**. Idle examples alone account for 552/949, or 58.17%, of this set. Falling loss alone is insufficient.
+- **Collection first.** Use seeds 101 and 1237 for the scripted teacher and 509 for a deliberately perturbed rollout. Keep full-game validation separate. Reject duplicate and broken runs, review trajectories for genuine progress, and retain the applied input frame. Treat scores at receipt as delayed evidence. Keep negative examples for failure recognition. Avoid assigning an immediate reward to every click.
+- **Next supervised run.** Train on the eight eligible Gym games only after review. Use balanced sampling by game and active versus idle decisions. Separate key choice, duration and pointer position. Evaluate on Paddle Duel and Bubble Merge. Compare to a simple prior, report uncertainty and measure actual play before coupling a fast model to Qwen.
+- **Shofo experiment.** The previous harvest stage used 137,088 images but only 582 usable action labels from two games. Its 55.22% tool accuracy trailed the 55.43% control. Start from that saved encoder, compare with and without Shofo adaptation using the same initialization and eight supervised epochs, and stop if the independent gameplay result fails to improve. No need to rebuild the 396 harvest shards.
+
+## Proposed schedule
+
+| Window | Milestone |
+|---|---|
+| Dec 29 – Jan 4 | Record the V6 competition result, complete development comparisons and audit Gym demonstrations. Resolve any runtime failures before spending a daily slot. |
+| Jan 5 – Jan 24 | Improve the two most common failure types. Retain only changes with broad paired gains. Train a fast controller on Kaggle if the collected labels meet the quality checks. |
+| Jan 25 – Feb 14 | Freeze promising candidates. Compare across untouched games and full ten-minute episodes. Reserve an independent set for the final comparison. |
+| Feb 15 – Feb 26 | Verify the exact offline notebooks, startup time, dependency availability and source credits. Leave time for failed or slow competition reruns. |
+| By Feb 26 | Select up to two eligible, scored finalists. Favor the most reliable generalist and a second candidate with complementary strengths if it also passed the checks. Recheck the official deadline, currently March 1, 2027 at 23:59 UTC. |
+
+**Reproduction.** The [source directory](../agent/adaptive/) contains the controller, collection settings, scoring logic and a text-only notebook builder. Running `python3 agent/adaptive/build.py` from the repository root regenerates both standalone notebooks from the tracked V6 source. The builder does no training. The notebooks preserve credits to [ozertuu and the upstream contributors](https://www.kaggle.com/code/ozertuu/gga-agent-0-429). Generated examples, weight files and secrets stay outside Git.

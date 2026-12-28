@@ -1,0 +1,19 @@
+{
+  "id": "bayazidhs/gga-shofo-action-fine-tuning-v1",
+  "title": "GGA Shofo Action Fine-Tuning V1",
+  "code_file": "gga-shofo-action-fine-tuning-v1.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": ["gpu"],
+  "dataset_sources": [
+    "bayazidhs/gga-action-training-inputs-v1"
+  ],
+  "competition_sources": [],
+  "kernel_sources": ["bayazidhs/gga-action-training-v3"],
+  "model_sources": [],
+  "machine_shape": "NvidiaTeslaT4"
+}

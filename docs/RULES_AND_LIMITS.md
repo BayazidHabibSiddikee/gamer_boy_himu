@@ -1,6 +1,6 @@
 # GGA — Model Size Limits & Rules of the Competition
 
-Compiled 2026-11-28 from the competition Overview/Data/Rules tabs, Kaggle Datasets/Notebooks/Competitions docs, the downloaded `kaggle_evaluation` README, and the live CLI (`kaggle competitions list`, `submission-limits`).
+Originally compiled 2026-11-28. See the [current notebooks and competition plan](GGA_FIRST_PLACE_PLAN.md) for the latest agent, measured startup time and data decisions. The model size estimates below predate the Qwen runs.
 
 ---
 
@@ -20,7 +20,7 @@ Compiled 2026-11-28 from the competition Overview/Data/Rules tabs, Kaggle Datase
 | Startup | **15 min** (installs + model server + `Agent.__init__`) | Data tab; `kaggle_evaluation` README |
 | Per-decision deadline | **90 s** (game ends at best score so far) | Data tab |
 | Total game time | 32 × 10 min = **5 h 20 min** of the 9 h | Data tab |
-| Submission rate | **5 per day**, team-wide | Kaggle Competitions docs; CLI confirms 5 remaining |
+| Submission rate | **1 per day** at the December 28, 2026 UTC check | Confirm with `kaggle competitions submission-limits -c generalist-gaming-agent` |
 
 ### Effective (practical) ceiling
 
@@ -67,7 +67,7 @@ Compiled 2026-11-28 from the competition Overview/Data/Rules tabs, Kaggle Datase
 - Prizes: **$16k / $12k / $9k / $7k / $6k** (total $50k).
 - Eligibility: registered Kaggle account; 18+ or age of majority; not a resident of Crimea/DNR/LNR, Cuba, Iran, North Korea; not a person/entity under U.S. export controls or sanctions. Local laws may apply; a winner in a country where prizes cannot be awarded is not prize-eligible.
 - Entering as a company/institution binds both you and the entity, including employer policy compliance.
-- Your account currently shows `userHasEntered: True`, 0 submissions, 5 remaining today.
+- Check the [submission history](https://www.kaggle.com/competitions/generalist-gaming-agent/submissions) before using a daily slot.
 
 ### 2.4 Legal rules (Rules tab, Section C — all 18)
 

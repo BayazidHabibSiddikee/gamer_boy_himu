@@ -1,0 +1,19 @@
+# GGA Adaptive Generalist V2
+
+[Competition plan](../../docs/GGA_FIRST_PLACE_PLAN.md) · [Dataset inventory](../../docs/gga-collection.csv)
+
+| File | Purpose |
+|---|---|
+| [Practice notebook](practice/gga-paired-practice-lab-v2.ipynb) | Run paired comparisons on Kaggle. Review `summary.json`, `paired.csv` and `episodes.json` in Output. |
+| [Submission notebook](submission/gga-adaptive-generalist-v2.ipynb) | Offline agent for a Kaggle competition rerun. |
+| [decision.py](decision.py) | Action handling and feedback to the vision-language model. |
+| [settings.py](settings.py) | Game selection, random seeds and time limits. |
+| [practice.py](practice.py) and [report.py](report.py) | Matched gameplay collection and per-game comparisons. |
+
+The notebooks are self-contained. Their corresponding `kernel-metadata.json` files describe the inputs. Use an offline Kaggle RTX PRO 6000 session for both. To rebuild from the tracked V6 notebook after editing the Python sources, run `python3 agent/adaptive/build.py` at the repository root. This command assembles JSON only.
+
+## Source notices
+
+The notebooks adapt [Ertuğrul Özer's GGA Agent 0.429+](https://www.kaggle.com/code/ozertuu/gga-agent-0-429) via [our saved baseline](../kaggle-strong-generalist-v1). The inherited code includes the [QwenFN planner and actor](https://www.kaggle.com/code/nihilisticneuralnet/gga-qwenfn-agent), [Tong Hui Kang's public solvers](https://www.kaggle.com/code/huikang/gga-public-solver) and dfranzen's model serving setup. Full credits and historical notes appear in each notebook. See the [Apache 2.0 license text for upstream notebook code](UPSTREAM-APACHE-2.0.txt).
+
+This adaptation changes control parsing, action validation, timing, pointer handling, loop detection and error reporting. It adds a separate evaluation notebook using [the fixed practice pack](https://www.kaggle.com/datasets/dabblingfrancis/gga-practice-pack-fixed). Model weights, the competition harness and the games are external inputs with their own terms. They are omitted from this directory.
