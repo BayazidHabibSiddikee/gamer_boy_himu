@@ -6,4 +6,4 @@ The source author reported a public score of 0.429. That is not Bayazid's score 
 
 This does not use the V12 action-training checkpoints: those were trained from a small four-game set and did not establish hidden-game gains. V12 artifacts remain backed up separately on Google Drive.
 
-Status: saved privately on Kaggle with `--no-run`; no notebook cells executed. It requests an RTX Pro 6000. Do not start it while `GGA Reactive Qwen V2` remains queued.
+Status: Version 2 is saved on Kaggle with `--no-run`. The first smoke-test run will be Version 3; a full competition rerun must be submitted through Kaggle. It requests an RTX Pro 6000.
