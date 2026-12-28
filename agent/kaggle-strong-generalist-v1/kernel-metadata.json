@@ -1,7 +1,7 @@
 {
-  "id": "bayazidhs/gga-strong-generalist-v1",
+  "id": "bayazidhs/gga-strong-generalist-candidate-v1",
   "title": "GGA Strong Generalist Candidate V1",
-  "code_file": "gga-strong-generalist-v1.ipynb",
+  "code_file": "gga-strong-generalist-candidate-v1.ipynb",
   "language": "python",
   "kernel_type": "notebook",
   "is_private": true,
