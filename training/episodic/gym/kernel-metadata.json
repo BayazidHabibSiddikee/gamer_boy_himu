@@ -1,0 +1,18 @@
+{
+  "id": "bayazidhs/gga-episodic-controller-v1",
+  "title": "GGA Episodic Controller V1",
+  "code_file": "gga-episodic-controller-v1.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "bayazidhs/gga-temporal-traces-v1"
+  ],
+  "kernel_sources": [
+    "bayazidhs/gga-gym-demonstrations-v1"
+  ],
+  "model_sources": [],
+  "competition_sources": []
+}
