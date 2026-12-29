@@ -55,10 +55,11 @@ def core():
     return src
 
 
-def build(practice):
-    title = 'GGA Paired Practice Lab V2' if practice else 'GGA Adaptive Generalist V2'
+def build(practice, panel='confirmation'):
+    title = ('GGA Paired Sustain Check V1' if panel == 'sustain' else
+             'GGA Paired Practice Lab V2') if practice else 'GGA Adaptive Generalist V2'
     slug = title.lower().replace(' ','-')
-    folder = HERE/('practice' if practice else 'submission')
+    folder = HERE/('sustain' if panel == 'sustain' else 'practice') if practice else HERE/'submission'
     folder.mkdir(exist_ok=True)
     meta = dict(META, id='bayazidhs/'+slug, title=title, code_file=slug+'.ipynb')
     meta.pop('docker_image',None)
@@ -67,7 +68,17 @@ def build(practice):
 """
     if practice:
         meta['dataset_sources'] = [*meta['dataset_sources'],'dabblingfrancis/gga-practice-pack-fixed']
-        intro += """**Use this notebook first.** Select RTX PRO 6000, leave internet off and choose Save Version → Save & Run All. No Hugging Face secret is needed. This is the practice notebook. It never submits to the competition.
+        if panel == 'sustain':
+            intro += """**Long-play follow-up check.** Select RTX PRO 6000, leave internet off and choose Save Version → Save & Run All. No Hugging Face secret is needed. This notebook never submits to the competition.
+
+It runs the same eight games used in the short confirmation, with two fresh seeds and both policies for 600 seconds per episode. That is 5 hours 20 minutes of game time, plus model startup and browser overhead. This checks whether short-run gains persist through full episodes. These are follow-up games, not an independent holdout.
+
+Open **Output → summary.json** for the paired decision, **paired.csv** for game-by-game results and **episodes/** for actions and sparse frames. Stop and inspect errors if an episode is incomplete. Practice scores cannot be converted to leaderboard rank.
+
+Practice data from [Francis's fixed pack](https://www.kaggle.com/datasets/dabblingfrancis/gga-practice-pack-fixed), based on [teddybrown414](https://www.kaggle.com/datasets/teddybrown414/gga-practice-pack). Each game has its own license. Keep gameplay exports private while reviewing the sources.
+"""
+        else:
+            intro += """**Use this notebook first.** Select RTX PRO 6000, leave internet off and choose Save Version → Save & Run All. No Hugging Face secret is needed. This is the practice notebook. It never submits to the competition.
 
 The confirmation panel runs eight games with two seeds and two policies for 75 seconds each. Allow 40 minutes of game time plus startup and browser overhead. Development uses six games and 30 minutes of game time. The same Qwen server serves both arms. Games have fresh state and alternate which agent goes first. Scores are read by the practice harness outside the agent.
 
@@ -87,8 +98,11 @@ Adapted from [Bayazid's V6](https://www.kaggle.com/code/bayazidhs/gga-strong-gen
 """
     cells = [md(intro)]
     if practice:
+        settings = (HERE/'settings.py').read_text()
+        if panel == 'sustain':
+            settings = settings.replace("PANEL = 'confirmation'", "PANEL = 'sustain'", 1)
         cells += [md('## 1 · Configure the collection\n\nCheck the printed panel and game count before interpreting results.'),
-                  code((HERE/'settings.py').read_text())]
+                  code(settings)]
     cells += [md('## Offline runtime and model inputs'),code(CELLS[6])]
     if practice:
         cells += [code((HERE/'install.py').read_text())]
@@ -129,3 +143,4 @@ Adapted from [Bayazid's V6](https://www.kaggle.com/code/bayazidhs/gga-strong-gen
 if __name__=='__main__':
     build(False)
     build(True)
+    build(True, 'sustain')

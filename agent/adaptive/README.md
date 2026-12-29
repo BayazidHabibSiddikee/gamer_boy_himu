@@ -5,12 +5,13 @@
 | File | Purpose |
 |---|---|
 | [Practice notebook](practice/gga-paired-practice-lab-v2.ipynb) | Run paired comparisons on Kaggle. Review `summary.json`, `paired.csv` and `episodes.json` in Output. |
+| [Sustain check](sustain/gga-paired-sustain-check-v1.ipynb) | Follow up the short confirmation with 600-second episodes on the same eight games and fresh seeds. This is a durability check, not an independent holdout. |
 | [Submission notebook](submission/gga-adaptive-generalist-v2.ipynb) | Offline agent for a Kaggle competition rerun. |
 | [decision.py](decision.py) | Action handling and feedback to the vision-language model. |
 | [settings.py](settings.py) | Game selection, random seeds and time limits. |
 | [practice.py](practice.py) and [report.py](report.py) | Matched gameplay collection and per-game comparisons. |
 
-The notebooks are self-contained. Their corresponding `kernel-metadata.json` files describe the inputs. Use an offline Kaggle RTX PRO 6000 session for both. To rebuild from the tracked V6 notebook after editing the Python sources, run `python3 agent/adaptive/build.py` at the repository root. This command assembles JSON only.
+The notebooks are self-contained. Their corresponding `kernel-metadata.json` files describe the inputs. Use an offline Kaggle RTX PRO 6000 session for the practice and submission notebooks. The sustain check uses about 5 hours 20 minutes of game time, plus startup and browser overhead. To rebuild from the tracked V6 notebook after editing the Python sources, run `python3 agent/adaptive/build.py` at the repository root. This command assembles JSON only and does not train a model.
 
 ## Source notices
 

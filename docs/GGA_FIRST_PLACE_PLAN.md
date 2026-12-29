@@ -20,11 +20,14 @@ The paired practice development run completed all **12** game/seed pairs with no
 
 Kaggle accepted Adaptive Generalist version 2 as submission 60658232 on December 29. It used the daily slot after both practice panels passed. The GPU budget had about three minutes left, so ten-minute practice pairs remain outstanding. This submission uses the frozen adaptive agent without Shofo or learned retrieval. The separate [episodic controllers](../training/episodic/README.md) failed their offline checks and are excluded from both arms.
 
+The next prepared check is [Paired Sustain Check V1](../agent/adaptive/sustain/gga-paired-sustain-check-v1.ipynb). It compares the same two frozen policies on the same eight games with two new seeds and 600-second episodes. It costs at least 5 hours 20 minutes of game time. This is a durability check, not independent evidence across game types. Run it after the Kaggle GPU allowance is available. Do not spend another competition submission slot until the pending official score is recorded and a candidate has passed this check.
+
 ## What to open on Kaggle
 
 | Notebook | Purpose | What counts as success |
 |---|---|---|
 | [Paired Practice Lab V2](https://www.kaggle.com/code/bayazidhs/gga-paired-practice-lab-v2) | Compare the old and new generalists under the same conditions. Uses an RTX PRO 6000 offline. | All 12 development pairs or 16 confirmation pairs in `paired.csv`, no errors and a positive result that survives the checks below. |
+| [Paired Sustain Check V1](../agent/adaptive/sustain/gga-paired-sustain-check-v1.ipynb) | Check the short-run candidate through 600-second episodes on eight games with fresh seeds. Uses an RTX PRO 6000 offline. | All 32 episodes complete without errors; positive mean gain across both seeds, without gains depending only on one game. |
 | [Adaptive Generalist V2](https://www.kaggle.com/code/bayazidhs/gga-adaptive-generalist-v2) | Offline competition entry using the pretrained Qwen model with new action handling. | The saved run loaded the model in 333 seconds and produced `submission.parquet`. Only a competition rerun gives an official score. |
 | [Gym Demonstrations V1](https://www.kaggle.com/code/bayazidhs/gga-gym-demonstrations-v1) | Collect screen, action and score records on Kaggle CPU. | Check `demonstrations/manifest.json` for game coverage, usable episodes, failed inputs and repeats. |
 | [Spatial Pointer V2](https://www.kaggle.com/code/bayazidhs/gga-spatial-pointer-v2) | Train an experimental small action model for 16 epochs. | Completed. The checkpoint missed the pointer target threshold and stays out of the entry. |
