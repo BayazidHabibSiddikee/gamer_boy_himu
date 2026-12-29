@@ -1,0 +1,325 @@
+{
+  "complete": true,
+  "seconds": 75,
+  "seeds": [
+    1171,
+    1453
+  ],
+  "games": [
+    "g2048",
+    "zero_volt_x",
+    "bounce_back",
+    "canvas_td",
+    "a_dark_room",
+    "progress_knight",
+    "klondike",
+    "pulsegrid"
+  ],
+  "per_game_delta": {
+    "g2048": 0.10875,
+    "zero_volt_x": -0.00175,
+    "bounce_back": 0.124875,
+    "canvas_td": -0.064,
+    "a_dark_room": 0.016667,
+    "progress_knight": 0.0025,
+    "klondike": 0.019231,
+    "pulsegrid": 0.030074
+  },
+  "pairs": 16,
+  "mean_delta": 0.029543375,
+  "seed_deltas": [
+    0.010599166666666666,
+    0.04848748397435897
+  ],
+  "recommendation": "Run on untouched games",
+  "episodes": [
+    {
+      "game": "g2048",
+      "seed": 1171,
+      "arm": "v6",
+      "best": 572,
+      "score": 0.0715,
+      "p95": 0.491,
+      "error": null
+    },
+    {
+      "game": "g2048",
+      "seed": 1171,
+      "arm": "v2",
+      "best": 1252,
+      "score": 0.1565,
+      "p95": 0.339,
+      "error": null
+    },
+    {
+      "game": "zero_volt_x",
+      "seed": 1171,
+      "arm": "v2",
+      "best": 200,
+      "score": 0.01,
+      "p95": 0.493,
+      "error": null
+    },
+    {
+      "game": "zero_volt_x",
+      "seed": 1171,
+      "arm": "v6",
+      "best": 610,
+      "score": 0.0305,
+      "p95": 0.473,
+      "error": null
+    },
+    {
+      "game": "bounce_back",
+      "seed": 1171,
+      "arm": "v6",
+      "best": 1,
+      "score": 0.00025,
+      "p95": 0.561,
+      "error": null
+    },
+    {
+      "game": "bounce_back",
+      "seed": 1171,
+      "arm": "v2",
+      "best": 0,
+      "score": 0.0,
+      "p95": 0.329,
+      "error": null
+    },
+    {
+      "game": "canvas_td",
+      "seed": 1171,
+      "arm": "v2",
+      "best": 0,
+      "score": 0.0,
+      "p95": 0.05,
+      "error": null
+    },
+    {
+      "game": "canvas_td",
+      "seed": 1171,
+      "arm": "v6",
+      "best": 16,
+      "score": 0.032,
+      "p95": 0.486,
+      "error": null
+    },
+    {
+      "game": "a_dark_room",
+      "seed": 1171,
+      "arm": "v6",
+      "best": 4,
+      "score": 0.013333333333333334,
+      "p95": 0.386,
+      "error": null
+    },
+    {
+      "game": "a_dark_room",
+      "seed": 1171,
+      "arm": "v2",
+      "best": 14,
+      "score": 0.04666666666666667,
+      "p95": 0.405,
+      "error": null
+    },
+    {
+      "game": "progress_knight",
+      "seed": 1171,
+      "arm": "v2",
+      "best": 19,
+      "score": 0.0475,
+      "p95": 0.32,
+      "error": null
+    },
+    {
+      "game": "progress_knight",
+      "seed": 1171,
+      "arm": "v6",
+      "best": 19,
+      "score": 0.0475,
+      "p95": 0.361,
+      "error": null
+    },
+    {
+      "game": "klondike",
+      "seed": 1171,
+      "arm": "v6",
+      "best": 0,
+      "score": 0.0,
+      "p95": 0.095,
+      "error": null
+    },
+    {
+      "game": "klondike",
+      "seed": 1171,
+      "arm": "v2",
+      "best": 0,
+      "score": 0.0,
+      "p95": 0.341,
+      "error": null
+    },
+    {
+      "game": "pulsegrid",
+      "seed": 1171,
+      "arm": "v2",
+      "best": 32942,
+      "score": 0.05490333333333333,
+      "p95": 0.438,
+      "error": null
+    },
+    {
+      "game": "pulsegrid",
+      "seed": 1171,
+      "arm": "v6",
+      "best": 21416,
+      "score": 0.035693333333333334,
+      "p95": 0.442,
+      "error": null
+    },
+    {
+      "game": "g2048",
+      "seed": 1453,
+      "arm": "v2",
+      "best": 1440,
+      "score": 0.18,
+      "p95": 0.304,
+      "error": null
+    },
+    {
+      "game": "g2048",
+      "seed": 1453,
+      "arm": "v6",
+      "best": 380,
+      "score": 0.0475,
+      "p95": 0.454,
+      "error": null
+    },
+    {
+      "game": "zero_volt_x",
+      "seed": 1453,
+      "arm": "v6",
+      "best": 75,
+      "score": 0.00375,
+      "p95": 0.445,
+      "error": null
+    },
+    {
+      "game": "zero_volt_x",
+      "seed": 1453,
+      "arm": "v2",
+      "best": 415,
+      "score": 0.02075,
+      "p95": 0.456,
+      "error": null
+    },
+    {
+      "game": "bounce_back",
+      "seed": 1453,
+      "arm": "v2",
+      "best": 1000,
+      "score": 0.25,
+      "p95": 0.425,
+      "error": null
+    },
+    {
+      "game": "bounce_back",
+      "seed": 1453,
+      "arm": "v6",
+      "best": 0,
+      "score": 0.0,
+      "p95": 0.423,
+      "error": null
+    },
+    {
+      "game": "canvas_td",
+      "seed": 1453,
+      "arm": "v6",
+      "best": 64,
+      "score": 0.128,
+      "p95": 0.429,
+      "error": null
+    },
+    {
+      "game": "canvas_td",
+      "seed": 1453,
+      "arm": "v2",
+      "best": 16,
+      "score": 0.032,
+      "p95": 0.519,
+      "error": null
+    },
+    {
+      "game": "a_dark_room",
+      "seed": 1453,
+      "arm": "v2",
+      "best": 0,
+      "score": 0.0,
+      "p95": 0.421,
+      "error": null
+    },
+    {
+      "game": "a_dark_room",
+      "seed": 1453,
+      "arm": "v6",
+      "best": 0,
+      "score": 0.0,
+      "p95": 0.374,
+      "error": null
+    },
+    {
+      "game": "progress_knight",
+      "seed": 1453,
+      "arm": "v6",
+      "best": 18,
+      "score": 0.045,
+      "p95": 0.314,
+      "error": null
+    },
+    {
+      "game": "progress_knight",
+      "seed": 1453,
+      "arm": "v2",
+      "best": 20,
+      "score": 0.05,
+      "p95": 0.361,
+      "error": null
+    },
+    {
+      "game": "klondike",
+      "seed": 1453,
+      "arm": "v2",
+      "best": 2,
+      "score": 0.038461538461538464,
+      "p95": 0.347,
+      "error": null
+    },
+    {
+      "game": "klondike",
+      "seed": 1453,
+      "arm": "v6",
+      "best": 0,
+      "score": 0.0,
+      "p95": 0.397,
+      "error": null
+    },
+    {
+      "game": "pulsegrid",
+      "seed": 1453,
+      "arm": "v6",
+      "best": 8367,
+      "score": 0.013945,
+      "p95": 0.446,
+      "error": null
+    },
+    {
+      "game": "pulsegrid",
+      "seed": 1453,
+      "arm": "v2",
+      "best": 32930,
+      "score": 0.05488333333333333,
+      "p95": 0.555,
+      "error": null
+    }
+  ]
+}
