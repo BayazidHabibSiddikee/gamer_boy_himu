@@ -69,9 +69,9 @@ def build(practice):
         meta['dataset_sources'] = [*meta['dataset_sources'],'dabblingfrancis/gga-practice-pack-fixed']
         intro += """**Use this notebook first.** Select RTX PRO 6000, leave internet off and choose Save Version → Save & Run All. No Hugging Face secret is needed. This is the practice notebook. It never submits to the competition.
 
-Six public practice games × two seeds × two policies × 75 seconds gives 30 minutes of game time before setup, browser loading and inference overhead. The same Qwen server serves both arms. Games have fresh state and alternate which agent goes first. Scores are read by the practice harness outside the agent.
+The confirmation panel runs eight games with two seeds and two policies for 75 seconds each. Allow 40 minutes of game time plus startup and browser overhead. Development uses six games and 30 minutes of game time. The same Qwen server serves both arms. Games have fresh state and alternate which agent goes first. Scores are read by the practice harness outside the agent.
 
-Open **Output → summary.json** for the decision, **paired.csv** for individual matches and **episodes/** for actions and sparse frames. Inspect errors before trusting any comparison. Expand to the other eight games only after locking the changes. References are provisional, and these scores cannot be converted to leaderboard rank.
+Open **Output → summary.json** for the decision, **paired.csv** for individual matches and **episodes/** for actions and sparse frames. Inspect errors before trusting any comparison. Keep the agent frozen for confirmation. References are provisional, and these scores cannot be converted to leaderboard rank.
 
 Practice data from [Francis's fixed pack](https://www.kaggle.com/datasets/dabblingfrancis/gga-practice-pack-fixed), based on [teddybrown414](https://www.kaggle.com/datasets/teddybrown414/gga-practice-pack). Each game has its own license. Keep gameplay exports private while reviewing the sources.
 """
@@ -87,7 +87,7 @@ Adapted from [Bayazid's V6](https://www.kaggle.com/code/bayazidhs/gga-strong-gen
 """
     cells = [md(intro)]
     if practice:
-        cells += [md('## 1 · Configure the collection\n\nLeave this cell unchanged for the first run. Set PANEL to confirmation only after freezing the agent.'),
+        cells += [md('## 1 · Configure the collection\n\nCheck the printed panel and game count before interpreting results.'),
                   code((HERE/'settings.py').read_text())]
     cells += [md('## Offline runtime and model inputs'),code(CELLS[6])]
     if practice:

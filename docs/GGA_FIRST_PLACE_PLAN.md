@@ -14,17 +14,19 @@ The first priority is getting off the start screen, finding the controls and mak
 
 ### Current comparison status
 
-The paired practice development run completed all **12** game/seed pairs with no errors. Its mean V2-minus-V1 score change was **+0.0218** across six games; seed means were both positive (**+0.0146** and **+0.0290**). The gains were concentrated in Black Hole Square (**+0.1250**) and Canvas Cruiser (**+0.0070**); the other four games were effectively flat. This passes the documented screening rule, but does not establish a broad or statistically reliable improvement. The separate eight-game confirmation is running in Kaggle now. Wait for its saved results before considering an official submission.
+The paired practice development run completed all **12** game/seed pairs with no errors. Its mean V2-minus-V6 score change was **+0.0218** across six games; seed means were both positive (**+0.0146** and **+0.0290**). The gains were concentrated in Black Hole Square (**+0.1250**) and Canvas Cruiser (**+0.0070**); the other four games were effectively flat. This passes the documented screening rule, but does not establish a broad or statistically reliable improvement. Practice notebook version 2 repeated the development panel because the uploaded notebook still contained the earlier settings. It completed with a mean change of **+0.0338**, including **+0.1667** in Black Hole Square. Repeated games provide no independent confirmation.
+
+[Practice version 3](https://www.kaggle.com/code/bayazidhs/gga-paired-practice-lab-v2/versions/3) selects eight reserved games on seeds 1171 and 1453. All 16 code cells were checked against the source returned by Kaggle after upload. Check for 16 valid pairs and the confirmation game names before interpreting the report. The separate [episodic controllers](../training/episodic/README.md) failed their offline checks and are excluded from both arms.
 
 ## What to open on Kaggle
 
 | Notebook | Purpose | What counts as success |
 |---|---|---|
-| [Paired Practice Lab V2](https://www.kaggle.com/code/bayazidhs/gga-paired-practice-lab-v2) | Compare the old and new generalists under the same conditions. Uses an RTX PRO 6000 offline. | All 12 pairs in `paired.csv`, no errors and a positive result that survives the checks below. |
+| [Paired Practice Lab V2](https://www.kaggle.com/code/bayazidhs/gga-paired-practice-lab-v2) | Compare the old and new generalists under the same conditions. Uses an RTX PRO 6000 offline. | All 12 development pairs or 16 confirmation pairs in `paired.csv`, no errors and a positive result that survives the checks below. |
 | [Adaptive Generalist V2](https://www.kaggle.com/code/bayazidhs/gga-adaptive-generalist-v2) | Offline competition entry using the pretrained Qwen model with new action handling. | The saved run loaded the model in 333 seconds and produced `submission.parquet`. Only a competition rerun gives an official score. |
 | [Gym Demonstrations V1](https://www.kaggle.com/code/bayazidhs/gga-gym-demonstrations-v1) | Collect screen, action and score records on Kaggle CPU. | Check `demonstrations/manifest.json` for game coverage, usable episodes, failed inputs and repeats. |
 | [Spatial Pointer V2](https://www.kaggle.com/code/bayazidhs/gga-spatial-pointer-v2) | Train an experimental small action model for 16 epochs. | Completed. The checkpoint missed the pointer target threshold and stays out of the entry. |
-| [Shofo Action Fine-Tuning V1, version 2](https://www.kaggle.com/code/bayazidhs/gga-shofo-action-fine-tuning-v1) | Separate training experiment using video frames and the saved V12 encoder. | Draft saved. Requires internet, a T4 and access to the gated source through a read-only Kaggle `HF_TOKEN` secret. Check all 24 sessions in `shofo-audit.json` before comparing models. |
+| [Shofo Action Fine-Tuning V1](https://www.kaggle.com/code/bayazidhs/gga-shofo-action-fine-tuning-v1) | Separate training experiment using video frames and the saved V12 encoder. | Version 5 stopped at Kaggle secret lookup. The repository version supports an offline private dataset and verifies each file against the source checksum manifest. Check all 24 sessions in `shofo-audit.json` before comparing models. |
 
 Keep training, data collection and model comparisons on Kaggle or Colab. The offline entry has no dependency on the SSD, passwords, Shofo, practice readers or our training checkpoints. Avoid duplicate runs while a version is queued or running.
 

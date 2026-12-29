@@ -1,4 +1,4 @@
-PANEL = 'development'
+PANEL = 'confirmation'
 PANELS = {
     'development': ('black_hole_square', 'radius_raid', 'space_huggers',
                     'elematter', 'canvas_cruiser', 'puttlab'),
