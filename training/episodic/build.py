@@ -5,10 +5,10 @@ import json
 HERE = Path(__file__).resolve().parent
 
 
-def build(gym):
-    title = 'GGA Episodic Controller V1' if gym else 'GGA Episodic Baseline V1'
+def build():
+    title = 'GGA Episodic Controller V2'
     slug = title.lower().replace(' ', '-')
-    dest = HERE / ('gym' if gym else 'baseline')
+    dest = HERE / 'gym_v2'
     dest.mkdir(exist_ok=True)
     cells = []
 
@@ -22,9 +22,8 @@ def build(gym):
 
 Train a small model to rank the last 48 moves and learn when it should ask the main player to make a fresh decision. Choose **Kaggle CPU**, leave internet off and save a full run. This research notebook never submits a competition entry.
 
-""" + ("""Use the clean episodes from [Gym Demonstrations](https://www.kaggle.com/code/bayazidhs/gga-gym-demonstrations-v1) and the original four sample games. The next two games, Paddle Duel and Bubble Merge, remain out of training. Source games and teachers come from [GGA Game Gym](https://www.kaggle.com/datasets/abishek9324/gga-game-gym).""" if gym else
-        """This control uses only the original four sample games. Keep this version to see how much the broader demonstration set changes the result."""))
-    cell('code',f'USE_GYM = {gym}')
+Use the clean episodes from [Gym Demonstrations](https://www.kaggle.com/code/bayazidhs/gga-gym-demonstrations-v1) and the original four sample games. Compare the frozen V1 weights with a new fit using historical transition frequencies and nearest screens. The next two games, Paddle Duel and Bubble Merge, remain out of training. Source games and teachers come from [GGA Game Gym](https://www.kaggle.com/datasets/abishek9324/gga-game-gym).""")
+    cell('code','USE_GYM = True')
     for f,text in [
         ('memory',"""## Retrieval
 
@@ -48,7 +47,7 @@ The history contains earlier recorded moves, which a deployed agent must generat
     meta = dict(id='bayazidhs/'+slug,title=title,code_file=slug+'.ipynb',language='python',
         kernel_type='notebook',is_private=True,enable_gpu=False,enable_internet=False,
         dataset_sources=['bayazidhs/gga-temporal-traces-v1'],
-        kernel_sources=['bayazidhs/gga-gym-demonstrations-v1'] if gym else [],
+        kernel_sources=['bayazidhs/gga-gym-demonstrations-v1', 'bayazidhs/gga-episodic-controller-v1'],
         model_sources=[],competition_sources=[])
     (dest/meta['code_file']).write_text(json.dumps(notebook,indent=1,ensure_ascii=False)+'\n')
     (dest/'kernel-metadata.json').write_text(json.dumps(meta,indent=2)+'\n')
@@ -56,5 +55,5 @@ The history contains earlier recorded moves, which a deployed agent must generat
 
 
 if __name__ == '__main__':
-    build(False)
-    build(True)
+    # V1 snapshots are frozen alongside the new run.
+    build()

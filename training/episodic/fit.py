@@ -44,7 +44,7 @@ for epoch in range(1,33):
 
 network.eval()
 layers = [(m.weight.detach().numpy(),m.bias.detach().numpy()) for m in network if isinstance(m,nn.Linear)]
-params = dict(version=1,window=WINDOW,limit=LIMIT,threshold=CUTOFF,features=features,
+params = dict(version=2,window=WINDOW,limit=LIMIT,threshold=CUTOFF,features=features,
               layers=[[w.tolist(),b.tolist()] for w,b in layers])
 (OUT/'memory.json').write_text(json.dumps(params,separators=(',',':')))
 torch.save(dict(state=network.state_dict(),features=features,threshold=CUTOFF),OUT/'memory.pt')

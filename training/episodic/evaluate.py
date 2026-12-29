@@ -3,10 +3,17 @@ saved = json.loads((OUT/'memory.json').read_text())
 portable = [(np.array(w,np.float32),np.array(b,np.float32)) for w,b in saved['layers']]
 
 
-def evaluate(data):
+prior_path, = ROOT.rglob('gga-episodic-controller-v1/memory.json')
+prior = json.loads(prior_path.read_text())
+if prior['features'] != 27 or prior['threshold'] != CUTOFF or prior['limit'] != LIMIT or prior['window'] != WINDOW:
+    raise ValueError('Unexpected V1 architecture or threshold')
+old_weights = [(np.array(w,np.float32),np.array(b,np.float32)) for w,b in prior['layers']]
+
+
+def evaluate(data, weights=portable):
     stats = Counter()
     for game,rows,label,tool,pointer in data:
-        idx, confidence = choose(rows,portable)
+        idx, confidence = choose(rows[:,:weights[0][0].shape[1]],weights)
         latest = 0
         common = int(rows[:,2].argmax())
         # A non-neural baseline chooses a continuation of the longest
@@ -18,7 +25,14 @@ def evaluate(data):
         if active:
             stats['active'] += 1
         # Do not issue skips from memory. Defer whenever the best option is idle.
-        if idx < 0 or confidence<CUTOFF or rows[idx,23]:
+        if idx < 0:
+            stats['abstain'] += 1
+            continue
+        if rows[idx,23]:
+            stats['idle_winner'] += 1
+            continue
+        if confidence<CUTOFF:
+            stats['low_confidence'] += 1
             continue
         stats['accepted'] += 1
         stats['matches'] += int(idx==label)
@@ -29,7 +43,8 @@ def evaluate(data):
         stats['frequency_same_subset'] += int(common==label)
     def div(a,b):
         return round(stats[a]/stats[b],4) if stats[b] else None
-    return dict(n=stats['n'],active=stats['active'],retrievable=div('reachable','n'),
+    return dict(abstain=stats['abstain'],idle_winner=stats['idle_winner'],
+        low_confidence=stats['low_confidence'],unavailable=stats['n']-stats['reachable'],n=stats['n'],active=stats['active'],retrievable=div('reachable','n'),
         top1=div('top1','n'),last_action=div('last','n'),most_common=div('frequency','n'),
         longest_context=div('suffix','n'),accepted=stats['accepted'],matches=stats['matches'],
         coverage=div('accepted','n'),precision=div('matches','accepted'),
@@ -55,6 +70,12 @@ for split, data in examples.items():
     summary = {g:evaluate([r for r in data if g=='all' or r[0]==g])
                for g in ['all',*sorted({r[0] for r in data})]}
     report['holdouts'][split] = summary
+    old = {g:evaluate([r for r in data if g=='all' or r[0]==g],old_weights) for g in summary}
+    report.setdefault('frozen_v1',{})[split] = old
+    if split == 'unseen':
+        for version, results in [('V1',old),('V2',summary)]:
+            for g in sorted(HOLD):
+                print('diagnosis',version,g,json.dumps(results[g]),flush=True)
     for g,m in summary.items():
         print(split,g,'accepted',m['accepted'],'of',m['n'],'precision',m['precision'],
               'last',m['last_same_subset'],'suffix',m['suffix_same_subset'],flush=True)

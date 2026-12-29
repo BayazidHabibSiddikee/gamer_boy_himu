@@ -61,6 +61,11 @@ class Memory:
         groups = {}
         for i, key in enumerate(keys):
             groups.setdefault(key, []).append(i)
+        transitions = []
+        for length in (1, 2, 4):
+            successors = Counter(keys[j] for j in range(len(keys)-length)
+                                 if keys[j+1:j+1+length] == keys[:length])
+            transitions.append((sum(successors.values()), successors))
         rows, actions = [], []
         for key, indices in list(groups.items())[:LIMIT]:
             first, closest = indices[0], min(indices, key=lambda i: dist[i])
@@ -79,6 +84,14 @@ class Memory:
                 while i+n+1 < len(keys) and n < 8 and keys[i+n+1] == keys[n]:
                     n += 1
                 matches.append(n)
+            # Count outcomes of past situations only. Index zero has no known successor.
+            extra = []
+            for count, successors in transitions:
+                hits = successors[key]
+                extra.extend([count/WINDOW, hits/max(1,count), (hits+1)/(count+2)])
+            extra.extend([dist[closest] == dist.min(), dist[closest]/(dist.mean()+1e-6),
+                          np.mean(dist[indices])/(dist.mean()+1e-6),
+                          len(set(keys))/len(keys)])
             rows.append([first == 0, first/len(keys), len(indices)/len(keys),
                          sum(i<5 for i in indices)/min(5,len(keys)),
                          sum(i<12 for i in indices)/min(12,len(keys)),
@@ -90,7 +103,7 @@ class Memory:
                          min(1,dist[0]*10), min(1,pending), len(history)/WINDOW,
                          min(len(groups),LIMIT)/LIMIT, xy is not None,
                          action['tool'] in IDLE, action['tool']=='sequence',
-                         action['tool']=='hold_keys', action['tool']=='press_key'])
+                         action['tool']=='hold_keys', action['tool']=='press_key', *extra])
             actions.append(action)
         return np.asarray(rows, dtype=np.float32), actions
 
