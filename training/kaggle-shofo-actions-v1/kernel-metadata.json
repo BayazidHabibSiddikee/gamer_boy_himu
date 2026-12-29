@@ -5,15 +5,17 @@
   "language": "python",
   "kernel_type": "notebook",
   "is_private": true,
-  "enable_gpu": true,
+  "enable_gpu": false,
   "enable_tpu": false,
-  "enable_internet": true,
-  "keywords": ["gpu"],
+  "enable_internet": false,
+  "keywords": [],
   "dataset_sources": [
-    "bayazidhs/gga-action-training-inputs-v1"
+    "bayazidhs/gga-action-training-inputs-v1",
+    "bayazidhs/shofo-gameplay-24-games-v1"
   ],
   "competition_sources": [],
-  "kernel_sources": ["bayazidhs/gga-action-training-v3"],
-  "model_sources": [],
-  "machine_shape": "NvidiaTeslaT4"
+  "kernel_sources": [
+    "bayazidhs/gga-action-training-v3"
+  ],
+  "model_sources": []
 }
