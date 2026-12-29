@@ -29,7 +29,7 @@ TOOLS = (
 TOOL_TO_ID = {name: i for i, name in enumerate(TOOLS)}
 KEYS = (
     "ArrowUp", "ArrowRight", "ArrowDown", "ArrowLeft", "Space", "Enter",
-    "w", "a", "s", "d", "r", "e", "q",
+    "w", "a", "s", "d", "r", "e", "q", "z",
 )
 KEY_TO_ID = {name: i for i, name in enumerate(KEYS)}
 BUTTONS = ("left", "right", "middle")
@@ -175,6 +175,7 @@ class TarActionDataset(IterableDataset):
                             "button": target["button_id"],
                             "duration": target["duration"],
                             "game": GAME_TO_ID.get(game_id, GAME_TO_ID["unknown"]),
+                            "sample_game": str(row.get("sample_game") or game_id),
                         }
                         pending_image = None
                         yielded += 1
@@ -226,8 +227,13 @@ class ActionCNN(nn.Module):
 
 
 def action_loss(output: dict[str, Tensor], batch: dict[str, Tensor],
-                game_loss_weights: Tensor | None = None) -> Tensor:
-    tool_losses = nn.functional.cross_entropy(output["tool"], batch["tool"], reduction="none")
+                game_loss_weights: Tensor | None = None,
+                tool_class_weights: Tensor | None = None) -> Tensor:
+    class_weights = (tool_class_weights.to(device=output["tool"].device,
+                                           dtype=output["tool"].dtype)
+                     if tool_class_weights is not None else None)
+    tool_losses = nn.functional.cross_entropy(
+        output["tool"], batch["tool"], weight=class_weights, reduction="none")
     if game_loss_weights is None:
         tool_loss = tool_losses.mean()
     else:
@@ -269,7 +275,8 @@ def _batch_to_device(batch: dict[str, Tensor], device: torch.device) -> dict[str
 
 def run_epoch(model: ActionCNN, loader: DataLoader, optimizer: torch.optim.Optimizer | None,
               device: torch.device, max_batches: int = 0,
-              game_loss_weights: Tensor | None = None) -> tuple[float, float, int]:
+              game_loss_weights: Tensor | None = None,
+              tool_class_weights: Tensor | None = None) -> tuple[float, float, int]:
     training = optimizer is not None
     if game_loss_weights is not None:
         game_loss_weights = game_loss_weights.to(device)
@@ -282,7 +289,7 @@ def run_epoch(model: ActionCNN, loader: DataLoader, optimizer: torch.optim.Optim
         batches += 1
         batch = _batch_to_device(batch, device)
         output = model(batch["image"], batch["game"])
-        loss = action_loss(output, batch, game_loss_weights)
+        loss = action_loss(output, batch, game_loss_weights, tool_class_weights)
         if training:
             optimizer.zero_grad(set_to_none=True)
             loss.backward()
@@ -295,6 +302,30 @@ def run_epoch(model: ActionCNN, loader: DataLoader, optimizer: torch.optim.Optim
     if count == 0:
         raise RuntimeError("No samples survived the shard, game, and policy filters")
     return total_loss / max(1, batches), correct / count, count
+
+
+@torch.no_grad()
+def estimate_tool_loss_weights(loader: DataLoader, num_tools: int,
+                               max_batches: int = 0, power: float = 0.5,
+                               max_weight: float = 5.0) -> Tensor:
+    """Balance rare tool labels without letting tiny classes dominate training."""
+    counts = torch.zeros(num_tools, dtype=torch.float64)
+    for batch_index, batch in enumerate(loader):
+        counts += torch.bincount(batch["tool"], minlength=num_tools).to(torch.float64)
+        if max_batches and batch_index + 1 >= max_batches:
+            break
+    present = counts > 0
+    total = counts.sum()
+    if total <= 0:
+        raise RuntimeError("No training samples survived shard filters")
+    weights = torch.zeros(num_tools, dtype=torch.float32)
+    weights[present] = (total / counts[present]).pow(power).clamp(max=max_weight).float()
+    mean_weight = (weights.double() * counts).sum() / total
+    weights[present] /= mean_weight.float()
+    print("tool_sample_counts=" + str({TOOLS[i]: int(counts[i]) for i in range(num_tools)}))
+    print("tool_loss_weights=" + str({TOOLS[i]: round(float(weights[i]), 4)
+                                      for i in range(num_tools) if present[i]}))
+    return weights
 
 
 @torch.no_grad()
@@ -324,9 +355,11 @@ def tool_accuracy_by_game(model: ActionCNN, loader: DataLoader,
     for batch_index, batch in enumerate(loader):
         batch = _batch_to_device(batch, device)
         predicted = model(batch["image"], batch["game"])["tool"].argmax(dim=1)
-        for game_id, prediction, target in zip(batch["game"].tolist(), predicted.tolist(),
-                                                batch["tool"].tolist()):
-            name = GAMES[game_id] if 0 <= game_id < len(GAMES) else "unknown"
+        names = batch.get("sample_game")
+        if names is None:
+            names = [GAMES[i] if 0 <= i < len(GAMES) else "unknown"
+                     for i in batch["game"].tolist()]
+        for name, prediction, target in zip(names, predicted.tolist(), batch["tool"].tolist()):
             counts = stats.setdefault(name, [0, 0])
             counts[0] += int(prediction == target)
             counts[1] += 1

@@ -12,13 +12,16 @@ from __future__ import annotations
 
 import argparse
 import copy
+import random
 from pathlib import Path
 
+import numpy as np
 import torch
 from torch.utils.data import DataLoader
 
 from action_model import (GAMES, KEYS, TOOLS, ActionCNN, TarActionDataset,
-                          estimate_game_loss_weights, expand_shards, run_epoch,
+                          estimate_game_loss_weights, estimate_tool_loss_weights,
+                          expand_shards, run_epoch,
                           tool_accuracy_by_game)
 
 
@@ -41,8 +44,13 @@ def main() -> None:
                         help="optional policy-version allowlist (for example vision_v2)")
     parser.add_argument("--workers", type=int, default=0)
     parser.add_argument("--max-batches", type=int, default=0)
+    parser.add_argument("--seed", type=int, default=1337)
     parser.add_argument("--balance-games", action="store_true",
                         help="weight each represented game equally during tool training")
+    parser.add_argument("--balance-tools", action="store_true",
+                        help="use clipped inverse-frequency tool-loss weights")
+    parser.add_argument("--select-by-game", action="store_true",
+                        help="select the checkpoint with the best macro validation accuracy by game")
     parser.add_argument("--device", default="auto")
     parser.add_argument("--init-checkpoint", default=None,
                         help="optional compatible checkpoint to fine-tune from")
@@ -52,6 +60,13 @@ def main() -> None:
                         help="reinitialize the key classifier when label semantics changed")
     parser.add_argument("--save", default="training/outputs/action-cnn.pt")
     args = parser.parse_args()
+
+    random.seed(args.seed)
+    np.random.seed(args.seed)
+    torch.manual_seed(args.seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(args.seed)
+    print(f"seed={args.seed}")
 
     device_name = "cuda" if args.device == "auto" and torch.cuda.is_available() else args.device
     if device_name == "auto":
@@ -68,6 +83,8 @@ def main() -> None:
                               num_workers=args.workers, drop_last=False)
     game_loss_weights = (estimate_game_loss_weights(train_loader, len(GAMES), args.max_batches)
                          if args.balance_games else None)
+    tool_class_weights = (estimate_tool_loss_weights(train_loader, len(TOOLS), args.max_batches)
+                          if args.balance_tools else None)
     model = ActionCNN()
     if args.init_checkpoint:
         checkpoint = torch.load(args.init_checkpoint, map_location="cpu", weights_only=False)
@@ -101,6 +118,7 @@ def main() -> None:
     best_epoch = 0
     best_val_loss = None
     best_val_accuracy = None
+    best_val_selection = None
     best_state = copy.deepcopy(model.state_dict())
     if args.val_shards:
         val_shards = expand_shards(args.val_shards)
@@ -112,29 +130,42 @@ def main() -> None:
                                 num_workers=args.workers, drop_last=False)
         best_val_loss, best_val_accuracy, val_count = run_epoch(
             model, val_loader, None, device, args.max_batches)
+        best_val_selection = best_val_accuracy
+        if args.select_by_game:
+            by_game = tool_accuracy_by_game(model, val_loader, device, args.max_batches)
+            best_val_selection = sum(c / max(1, n) for c, n in by_game.values()) / max(1, len(by_game))
         print(f"val_epoch=0 val_loss={best_val_loss:.4f} "
-              f"val_tool_accuracy={best_val_accuracy:.4f} samples={val_count}")
+              f"val_tool_accuracy={best_val_accuracy:.4f} "
+              f"val_selection={best_val_selection:.4f} samples={val_count}")
 
     for epoch in range(args.epochs):
         loss, accuracy, count = run_epoch(model, train_loader, optimizer, device,
-                                          args.max_batches, game_loss_weights)
+                                          args.max_batches, game_loss_weights,
+                                          tool_class_weights)
         print(f"epoch={epoch + 1} train_loss={loss:.4f} tool_accuracy={accuracy:.4f} samples={count}")
         if val_loader is not None:
             val_loss, val_accuracy, val_count = run_epoch(
                 model, val_loader, None, device, args.max_batches)
+            val_selection = val_accuracy
+            if args.select_by_game:
+                by_game = tool_accuracy_by_game(model, val_loader, device, args.max_batches)
+                val_selection = sum(c / max(1, n) for c, n in by_game.values()) / max(1, len(by_game))
             print(f"val_epoch={epoch + 1} val_loss={val_loss:.4f} "
-                  f"val_tool_accuracy={val_accuracy:.4f} samples={val_count}")
-            if (val_accuracy > best_val_accuracy or
-                    (val_accuracy == best_val_accuracy and val_loss < best_val_loss)):
+                  f"val_tool_accuracy={val_accuracy:.4f} "
+                  f"val_selection={val_selection:.4f} samples={val_count}")
+            if (val_selection > best_val_selection or
+                    (val_selection == best_val_selection and val_loss < best_val_loss)):
                 best_epoch = epoch + 1
                 best_val_loss = val_loss
                 best_val_accuracy = val_accuracy
+                best_val_selection = val_selection
                 best_state = copy.deepcopy(model.state_dict())
 
     if val_loader is not None:
         model.load_state_dict(best_state)
         print(f"selected_epoch={best_epoch} val_loss={best_val_loss:.4f} "
-              f"val_tool_accuracy={best_val_accuracy:.4f}")
+              f"val_tool_accuracy={best_val_accuracy:.4f} "
+              f"val_selection={best_val_selection:.4f}")
         for game, (correct, total) in tool_accuracy_by_game(
                 model, val_loader, device, args.max_batches).items():
             print(f"val_game={game} tool_accuracy={correct / max(1, total):.4f} "

@@ -1,0 +1,18 @@
+{
+  "id": "bayazidhs/gga-gym-action-fine-tune-v2",
+  "title": "GGA Gym Action Fine-Tune V2",
+  "code_file": "gga-gym-action-finetune-v2.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "kernel_sources": [
+    "bayazidhs/gga-gym-demonstrations-v1",
+    "bayazidhs/gga-action-training-v3"
+  ],
+  "competition_sources": [],
+  "model_sources": []
+}

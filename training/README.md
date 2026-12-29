@@ -359,3 +359,15 @@ explicit key-head reset before fitting these data. Keep Bubble Merge and Paddle
 Duel out of training and require a full-game comparison before considering the
 model for the competition agent. See [the data audit](../docs/GGA_DATASET_AUDIT.md)
 for the storage and rights review.
+
+### Gym action fine-tuning result
+
+The first Gym action fine-tune completed on Kaggle CPU. Its training tool
+accuracy stayed at 56.3%, matching
+the `skip` label share, and held-out macro accuracy was 17.9% both before and
+after fine-tuning. This run did not improve the model. V2 uses clipped
+inverse-frequency tool loss weights and selects by held-out macro accuracy per
+game. [V2](https://www.kaggle.com/code/bayazidhs/gga-gym-action-fine-tune-v2)
+is running on Kaggle CPU; its result still needs a full-game evaluation
+before any competition use. The generated notebook and source are in
+[`kaggle-gym-action-v1/`](kaggle-gym-action-v1/).
