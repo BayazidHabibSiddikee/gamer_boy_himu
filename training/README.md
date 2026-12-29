@@ -362,12 +362,12 @@ for the storage and rights review.
 
 ### Gym action fine-tuning result
 
-The first Gym action fine-tune completed on Kaggle CPU. Its training tool
-accuracy stayed at 56.3%, matching
-the `skip` label share, and held-out macro accuracy was 17.9% both before and
-after fine-tuning. This run did not improve the model. V2 uses clipped
-inverse-frequency tool loss weights and selects by held-out macro accuracy per
-game. [V2](https://www.kaggle.com/code/bayazidhs/gga-gym-action-fine-tune-v2)
-is running on Kaggle CPU; its result still needs a full-game evaluation
-before any competition use. The generated notebook and source are in
+Both Gym action fine-tunes completed on Kaggle CPU and failed to improve held-out
+tool accuracy. V1 stayed at 56.3% training accuracy, exactly the `skip` label
+share; held-out macro accuracy was 17.9%. V2 added clipped inverse-frequency
+tool weights and selected by held-out macro accuracy per game. It still reached
+56.3% training accuracy and matched the baseline on both held-out games:
+Paddle Duel 85/238 and Bubble Merge 0/598. The macro delta was 0.0. Keep this
+checkpoint out of the competition agent. The [V2 run](https://www.kaggle.com/code/bayazidhs/gga-gym-action-fine-tune-v2)
+and its [report](kaggle-gym-action-v1/report-v2.json) are recorded. The generated notebook and source are in
 [`kaggle-gym-action-v1/`](kaggle-gym-action-v1/).

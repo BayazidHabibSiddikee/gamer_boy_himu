@@ -1,0 +1,28 @@
+{
+  "train_episodes": 12,
+  "validation_episodes": 3,
+  "baseline": {
+    "paddle_duel": [
+      85,
+      238
+    ],
+    "bubble_merge": [
+      0,
+      299
+    ]
+  },
+  "candidate": {
+    "paddle_duel": [
+      85,
+      238
+    ],
+    "bubble_merge": [
+      0,
+      299
+    ]
+  },
+  "baseline_macro_tool_accuracy": 0.17857142857142858,
+  "candidate_macro_tool_accuracy": 0.17857142857142858,
+  "macro_delta": 0.0,
+  "checkpoint": "/kaggle/working/gga-gym-action-v1/gga-gym-action-v1.pt"
+}
