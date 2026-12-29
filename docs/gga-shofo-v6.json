@@ -1,0 +1,157 @@
+{
+  "version": 6,
+  "sessions": [
+    "game=Destiny 2 samples=599 train_session=1/24",
+    "game=Resident Evil 2 samples=599 train_session=2/24",
+    "game=Yu-Gi-Oh! Master Duel samples=600 train_session=3/24",
+    "game=Dota Underlords samples=601 train_session=4/24",
+    "game=Hades samples=598 train_session=5/24",
+    "game=GTFO samples=600 train_session=6/24",
+    "game=War Selection samples=600 train_session=7/24",
+    "game=Hollow Knight: Silksong samples=600 train_session=8/24",
+    "game=Overcooked! 2 samples=600 train_session=9/24",
+    "game=Geometry Dash samples=600 train_session=10/24",
+    "game=PowerWash Simulator 2 samples=600 train_session=11/24",
+    "game=RESIDENT EVIL 3 samples=599 train_session=12/24",
+    "game=Grand Theft Auto V Legacy samples=600 train_session=13/24",
+    "game=Tom Clancy's The Division 2 samples=600 train_session=14/24",
+    "game=PUBG: BATTLEGROUNDS samples=600 train_session=15/24",
+    "game=Palworld samples=595 train_session=16/24",
+    "game=Core Keeper samples=599 train_session=17/24",
+    "game=Left 4 Dead 2 samples=596 train_session=18/24",
+    "game=VALORANT samples=600 train_session=19/24",
+    "game=Half-Life 2 samples=600 train_session=20/24",
+    "game=Moonring samples=600 train_session=21/24",
+    "game=Counter-Strike 2 samples=600 train_session=22/24",
+    "game=Deadlock samples=600 train_session=23/24",
+    "game=Stardew Valley samples=597 train_session=24/24"
+  ],
+  "visual_epochs": [
+    "elapsed_s=6471 stage=visual_epoch epoch=1 samples=14383 loss=28.53775",
+    "elapsed_s=6559 stage=visual_epoch epoch=2 samples=14383 loss=24.77188"
+  ],
+  "counts": {
+    "all": {
+      "tool": {
+        "n": 949,
+        "harvest": 504,
+        "shofo": 504,
+        "gained": 0,
+        "lost": 0
+      },
+      "active_tool": {
+        "n": 397,
+        "harvest": 55,
+        "shofo": 55,
+        "gained": 0,
+        "lost": 0
+      },
+      "tool_and_point": {
+        "n": 194,
+        "harvest": 0,
+        "shofo": 0,
+        "gained": 0,
+        "lost": 0
+      },
+      "tool_and_key": {
+        "n": 203,
+        "harvest": 8,
+        "shofo": 8,
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    "asteroid_capitalist": {
+      "tool": {
+        "n": 248,
+        "harvest": 105,
+        "shofo": 105,
+        "gained": 0,
+        "lost": 0
+      },
+      "active_tool": {
+        "n": 143,
+        "harvest": 0,
+        "shofo": 0,
+        "gained": 0,
+        "lost": 0
+      },
+      "tool_and_point": {
+        "n": 143,
+        "harvest": 0,
+        "shofo": 0,
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    "blarglike": {
+      "tool": {
+        "n": 158,
+        "harvest": 55,
+        "shofo": 55,
+        "gained": 0,
+        "lost": 0
+      },
+      "active_tool": {
+        "n": 55,
+        "harvest": 55,
+        "shofo": 55,
+        "gained": 0,
+        "lost": 0
+      },
+      "tool_and_key": {
+        "n": 55,
+        "harvest": 8,
+        "shofo": 8,
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    "cavebots": {
+      "tool": {
+        "n": 248,
+        "harvest": 197,
+        "shofo": 197,
+        "gained": 0,
+        "lost": 0
+      },
+      "active_tool": {
+        "n": 51,
+        "harvest": 0,
+        "shofo": 0,
+        "gained": 0,
+        "lost": 0
+      },
+      "tool_and_point": {
+        "n": 51,
+        "harvest": 0,
+        "shofo": 0,
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    "off_line": {
+      "tool": {
+        "n": 295,
+        "harvest": 147,
+        "shofo": 147,
+        "gained": 0,
+        "lost": 0
+      },
+      "active_tool": {
+        "n": 148,
+        "harvest": 0,
+        "shofo": 0,
+        "gained": 0,
+        "lost": 0
+      },
+      "tool_and_key": {
+        "n": 148,
+        "harvest": 0,
+        "shofo": 0,
+        "gained": 0,
+        "lost": 0
+      }
+    }
+  }
+}
