@@ -6,11 +6,15 @@
 
 ## What has to improve
 
-At the December 28, 2026 UTC check, the public scores for places 1, 2 and 3 were **0.588, 0.574 and 0.521**. Our completed score was **0.043**. The newer [V6](https://www.kaggle.com/code/bayazidhs/gga-strong-generalist-candidate-v1) entry was awaiting evaluation. The score in a public notebook's title belongs to its author.
+At the December 29, 2026 UTC check, the public scores for places 1, 2 and 3 were **0.588, 0.574 and 0.521**. Our latest completed [V6](https://www.kaggle.com/code/bayazidhs/gga-strong-generalist-candidate-v1) submission scored **0.379**. That is a real improvement over our earlier **0.043**, but it is not yet close to the top three. The score in a public notebook's title belongs to its author.
 
 Kaggle scores each game from 0 to 1. The four sample games can contribute at most **0.250** to the 16-game public mean. Even with perfect sample scores, matching the leader would take an average of **0.451** on the other 12 public games. Matching third would take **0.361**. For example, the leader's target is (16 × 0.588 − 4) ÷ 12. The **16 different private games** alone determine the final rank. No practice pack reveals that rank.
 
 The first priority is getting off the start screen, finding the controls and making progress in a wide variety of games. The next priority is making better decisions after the first point. Resolve timeouts and invalid controls before investing in larger models.
+
+### Current comparison status
+
+The paired practice development run completed all **12** game/seed pairs with no errors. Its mean V2-minus-V1 score change was **+0.0218** across six games; seed means were both positive (**+0.0146** and **+0.0290**). The gains were concentrated in Black Hole Square (**+0.1250**) and Canvas Cruiser (**+0.0070**); the other four games were effectively flat. This passes the documented screening rule, but does not establish a broad or statistically reliable improvement. The separate eight-game confirmation is running in Kaggle now. Wait for its saved results before considering an official submission.
 
 ## What to open on Kaggle
 
