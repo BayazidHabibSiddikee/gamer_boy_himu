@@ -334,9 +334,28 @@ pretraining did not improve the metric. Per-game control accuracies were
 42.34% Asteroid Capitalist, 48.73% Blarglike, 79.44% Cavebots, and 49.83%
 OffLine.
 
-This was not training on the 137 GB Shofo/Call of Duty and other raw gameplay
-collection. The V12 kernel attached only `gga-action-training-inputs-v1` and
+This was not training on the previously claimed 137 GB Shofo/Call of Duty and
+other raw gameplay collection; the total is not supported by the current
+inventory. The V12 kernel attached only `gga-action-training-inputs-v1` and
 `gga-harvest-visual-pretraining-v1`. The 55.43% result is action-tool accuracy
 on the four public games, not a normalized game score and not evidence of a
 top-three competition result. Checkpoints and complete logs are preserved in
 Google Drive under `kaggle-training-data/gga-action-training-v3-v12/`.
+The separate 37.259 GiB Call of Duty archive is explicitly marked
+`non_trainable: true` in its [rights notice](https://huggingface.co/datasets/DiogenesLab/Diogenes_Gameplay_Call_of_Duty_Archive_v01/blob/main/NOTICE.md)
+and is excluded from training and model evaluation.
+
+## GGA Game Gym demonstration audit
+
+The completed [Gym Demonstrations V1](kaggle-gym-demonstrations-v1/gga-gym-demonstrations-v1.ipynb)
+Kaggle run wrote 30 one-minute episodes across ten games. Its output manifest
+marks 12 training episodes across six games as reviewable, covering 3,296
+decisions. The held-out Bubble Merge and Paddle Duel split has three reviewable
+episodes and 836 decisions. Six episodes are incomplete, all from Rooftop
+Runner and Tower Guard; exclude them. `skip` accounts for 1,857 of the 3,296
+training decisions. The action model also lacks the `z` key present in 150
+training labels, so expand its key vocabulary and load old checkpoints with an
+explicit key-head reset before fitting these data. Keep Bubble Merge and Paddle
+Duel out of training and require a full-game comparison before considering the
+model for the competition agent. See [the data audit](../docs/GGA_DATASET_AUDIT.md)
+for the storage and rights review.
