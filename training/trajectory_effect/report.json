@@ -1,0 +1,53 @@
+{
+  "transitions": 91441,
+  "sessions": 120,
+  "windows": 3222,
+  "gains": 551,
+  "policies": {
+    "menu_escape_explorer": 15815,
+    "oscillating_macro": 15254,
+    "greedy_visual_delta": 15184,
+    "random_valid": 15172,
+    "game_aware_heuristic": 15154,
+    "noisy_expert_mix": 14862
+  },
+  "games": {
+    "asteroid_capitalist": {
+      "windows": 853,
+      "gains": 200,
+      "ranked_sessions": 18,
+      "model_auc": 0.46558059838847604,
+      "motion_auc": 0.700480839854765,
+      "rank_auc": 0.7142173298773745
+    },
+    "blarglike": {
+      "windows": 653,
+      "gains": 17,
+      "ranked_sessions": 15,
+      "model_auc": 0.4588997113997114,
+      "motion_auc": 0.692994227994228,
+      "rank_auc": 0.6804545454545454
+    },
+    "cavebots": {
+      "windows": 756,
+      "gains": 294,
+      "ranked_sessions": 6,
+      "model_auc": 0.71086388671528,
+      "motion_auc": 0.7432525420915512,
+      "rank_auc": 0.8090979024415557
+    },
+    "off_line": {
+      "windows": 960,
+      "gains": 40,
+      "ranked_sessions": 17,
+      "model_auc": 0.630177088185987,
+      "motion_auc": 0.45940595636826753,
+      "rank_auc": 0.565482650139622
+    }
+  },
+  "macro": {
+    "model_auc": 0.5663803211723637,
+    "motion_auc": 0.649033391577203,
+    "rank_auc": 0.6923131069782744
+  }
+}

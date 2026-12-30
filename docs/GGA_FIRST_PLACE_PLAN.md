@@ -99,6 +99,8 @@ The four small game packs together are about **12.4 MB** before collecting frame
 
 ### Training decisions
 
+- **Gameplay trajectories.** [Kaggle CPU version 3](../training/trajectory_effect/README.md) indexed all 91,441 transitions from 120 sessions and trained two progress models. Pairwise ranking reached 0.692 mean AUC against 0.649 for motion alone. Verify transfer to separate games before changing the entry.
+
 - **Recent progress detection.** The [Kaggle CPU experiment](../training/visual_progress/README.md) reached 0.596 AUC against 0.690 for raw motion on held-out Sustain games. On separate Gym games it beat motion on only three of seven measurable games. Keep it out of the entry.
 
 - **Click correction.** [Two Kaggle CPU runs](../training/aim/README.md) used 1,069 clicks across eight games. Limiting corrections to six pixels helped with large simulated errors but reduced hit rates for near-accurate clicks. Keep the V6 pointer behavior. The [progress predictor](../training/progress/README.md) also stays out after a mean within-session AUC of 0.484.
