@@ -8,7 +8,7 @@ The [opening audit](gga-opening-audit.csv) covers 80 earlier episodes. In 32 of 
 
 ## What has to improve
 
-At the December 29, 2026 UTC check, the public scores for places 1, 2 and 3 were **0.588, 0.574 and 0.521**. Our latest completed [V6](https://www.kaggle.com/code/bayazidhs/gga-strong-generalist-candidate-v1) submission scored **0.379**. That is a real improvement over our earlier **0.043**, but it is not yet close to the top three. The score in a public notebook's title belongs to its author.
+At the December 30, 2026 UTC check, Kaggle's public leaderboard listed **Bayazid HS** in position **1,033**. The top three scores were **0.588, 0.575 and 0.521**. Our best [V6](https://www.kaggle.com/code/bayazidhs/gga-strong-generalist-candidate-v1) submission scored **0.379**, leaving a **0.142** gap to third place. The score in a public notebook's title belongs to its author.
 
 Kaggle scores each game from 0 to 1. The four sample games can contribute at most **0.250** to the 16-game public mean. Even with perfect sample scores, matching the leader would take an average of **0.451** on the other 12 public games. Matching third would take **0.361**. For example, the leader's target is (16 × 0.588 − 4) ÷ 12. The **16 different private games** alone determine the final rank. No practice pack reveals that rank.
 
@@ -32,6 +32,7 @@ The public [Many Versions, No Clear Gain](https://www.kaggle.com/code/goodpjw200
 
 | Notebook | Purpose | What counts as success |
 |---|---|---|
+| [Opening Comparison V3](https://www.kaggle.com/code/bayazidhs/gga-opening-comparison-v3) | Compare automatic opening inputs and final scores against Adaptive V2 in 28 pairs. | Version 1 is a quick save. All 17 code cells matched the repository after upload. A future execution should produce 56 episodes and a paired score report. |
 | [Paired Practice Lab V2](https://www.kaggle.com/code/bayazidhs/gga-paired-practice-lab-v2) | Compare the old and new generalists under the same conditions. Uses an RTX PRO 6000 offline. | All 12 development pairs or 16 confirmation pairs in `paired.csv`, no errors and a positive result that survives the checks below. |
 | [Paired Sustain Check V1](../agent/adaptive/sustain/gga-paired-sustain-check-v1.ipynb) | Check the short-run candidate through 600-second episodes on eight games with fresh seeds. Uses an RTX PRO 6000 offline. | All 32 episodes complete without errors; positive mean gain across both seeds, without gains depending only on one game. |
 | [Adaptive Generalist V2](https://www.kaggle.com/code/bayazidhs/gga-adaptive-generalist-v2) | Offline competition entry using the pretrained Qwen model with new action handling. | The saved run loaded the model in 333 seconds and produced `submission.parquet`. Only a competition rerun gives an official score. |
@@ -94,4 +95,4 @@ The four small game packs together are about **12.4 MB** before collecting frame
 | Feb 15 – Feb 26 | Verify the exact offline notebooks, startup time, dependency availability and source credits. Leave time for failed or slow competition reruns. |
 | By Feb 26 | Select up to two eligible, scored finalists. Favor the most reliable generalist and a second candidate with complementary strengths if it also passed the checks. Recheck the official deadline, currently March 1, 2027 at 23:59 UTC. |
 
-**Reproduction.** The [source directory](../agent/adaptive/) contains the controller, collection settings, scoring logic and a text-only notebook builder. Running `python3 agent/adaptive/build.py` from the repository root regenerates both standalone notebooks from the tracked V6 source. The builder does no training. The notebooks preserve credits to [ozertuu and the upstream contributors](https://www.kaggle.com/code/ozertuu/gga-agent-0-429). Generated examples, weight files and secrets stay outside Git.
+**Reproduction.** The [source directory](../agent/adaptive/) contains the controller, collection settings, scoring logic and a text-only notebook builder. Running `python3 agent/adaptive/build.py` from the repository root regenerates the submission and three practice notebooks from the tracked V6 source. The builder does no training. The notebooks preserve credits to [ozertuu and the upstream contributors](https://www.kaggle.com/code/ozertuu/gga-agent-0-429). Generated examples, weight files and secrets stay outside Git.
