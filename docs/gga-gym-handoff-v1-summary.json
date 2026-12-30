@@ -1,0 +1,151 @@
+{
+  "pairs": [
+    {
+      "game": "bullet_storm",
+      "seed": 2741,
+      "valid": true,
+      "v6": 0,
+      "v3": 150,
+      "delta": 150
+    },
+    {
+      "game": "vector_rocks",
+      "seed": 2741,
+      "valid": true,
+      "v6": 220,
+      "v3": 220,
+      "delta": 0
+    },
+    {
+      "game": "falling_blocks",
+      "seed": 2741,
+      "valid": true,
+      "v6": 20,
+      "v3": 260,
+      "delta": 240
+    },
+    {
+      "game": "brick_breaker",
+      "seed": 2741,
+      "valid": true,
+      "v6": 395,
+      "v3": 635,
+      "delta": 240
+    },
+    {
+      "game": "paddle_duel",
+      "seed": 2741,
+      "valid": true,
+      "v6": 0,
+      "v3": 0,
+      "delta": 0
+    },
+    {
+      "game": "fair_mines",
+      "seed": 2741,
+      "valid": true,
+      "v6": 72,
+      "v3": 80,
+      "delta": 8
+    },
+    {
+      "game": "bubble_merge",
+      "seed": 2741,
+      "valid": true,
+      "v6": 15,
+      "v3": 32,
+      "delta": 17
+    },
+    {
+      "game": "sunset_racer",
+      "seed": 2741,
+      "valid": true,
+      "v6": 1259,
+      "v3": 1259,
+      "delta": 0
+    },
+    {
+      "game": "bullet_storm",
+      "seed": 3187,
+      "valid": true,
+      "v6": 0,
+      "v3": 250,
+      "delta": 250
+    },
+    {
+      "game": "vector_rocks",
+      "seed": 3187,
+      "valid": true,
+      "v6": 80,
+      "v3": 80,
+      "delta": 0
+    },
+    {
+      "game": "falling_blocks",
+      "seed": 3187,
+      "valid": true,
+      "v6": 20,
+      "v3": 50,
+      "delta": 30
+    },
+    {
+      "game": "brick_breaker",
+      "seed": 3187,
+      "valid": true,
+      "v6": 560,
+      "v3": 230,
+      "delta": -330
+    },
+    {
+      "game": "paddle_duel",
+      "seed": 3187,
+      "valid": true,
+      "v6": 0,
+      "v3": 1,
+      "delta": 1
+    },
+    {
+      "game": "fair_mines",
+      "seed": 3187,
+      "valid": true,
+      "v6": 28,
+      "v3": 68,
+      "delta": 40
+    },
+    {
+      "game": "bubble_merge",
+      "seed": 3187,
+      "valid": true,
+      "v6": 11,
+      "v3": 23,
+      "delta": 12
+    },
+    {
+      "game": "sunset_racer",
+      "seed": 3187,
+      "valid": true,
+      "v6": 1259,
+      "v3": 1259,
+      "delta": 0
+    }
+  ],
+  "valid": 16,
+  "scored": 16,
+  "wins": 10,
+  "ties": 5,
+  "losses": 1,
+  "v6": {
+    "median_handoff": 10.2,
+    "no_handoff": 0,
+    "opening": 302,
+    "later": 55,
+    "positive": 12
+  },
+  "v3": {
+    "median_handoff": 1.6,
+    "no_handoff": 0,
+    "opening": 38,
+    "later": 0,
+    "positive": 15
+  }
+}

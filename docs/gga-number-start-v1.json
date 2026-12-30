@@ -1,0 +1,260 @@
+[
+  {
+    "game": "paddle_duel",
+    "seed": 4073,
+    "arm": "v3",
+    "handoff": 1.6,
+    "opening": 3,
+    "later": 0,
+    "first_positive": null,
+    "rejected": 0,
+    "steps": 77,
+    "error": null,
+    "automatic": [
+      0.4,
+      "sequence",
+      {
+        "steps": [
+          {
+            "keys": [
+              "Space"
+            ],
+            "buttons": [],
+            "duration_ms": 100
+          },
+          {
+            "keys": [],
+            "buttons": [],
+            "duration_ms": 0
+          }
+        ]
+      }
+    ],
+    "player": [
+      1.6,
+      "press_key",
+      {
+        "key": "1",
+        "hold_ms": 60
+      }
+    ],
+    "player_holds": 50,
+    "raw": 0,
+    "elapsed": 20.0
+  },
+  {
+    "game": "paddle_duel",
+    "seed": 4073,
+    "arm": "number",
+    "handoff": 1.6,
+    "opening": 3,
+    "later": 0,
+    "first_positive": null,
+    "rejected": 0,
+    "steps": 70,
+    "error": null,
+    "automatic": [
+      0.4,
+      "sequence",
+      {
+        "steps": [
+          {
+            "keys": [
+              "1"
+            ],
+            "buttons": [],
+            "duration_ms": 100
+          },
+          {
+            "keys": [],
+            "buttons": [],
+            "duration_ms": 0
+          }
+        ]
+      }
+    ],
+    "player": [
+      1.6,
+      "press_key",
+      {
+        "key": "1",
+        "hold_ms": 60
+      }
+    ],
+    "player_holds": 41,
+    "raw": 0,
+    "elapsed": 20.0
+  },
+  {
+    "game": "paddle_duel",
+    "seed": 4199,
+    "arm": "number",
+    "handoff": 1.6,
+    "opening": 3,
+    "later": 0,
+    "first_positive": null,
+    "rejected": 0,
+    "steps": 71,
+    "error": null,
+    "automatic": [
+      0.4,
+      "sequence",
+      {
+        "steps": [
+          {
+            "keys": [
+              "1"
+            ],
+            "buttons": [],
+            "duration_ms": 100
+          },
+          {
+            "keys": [],
+            "buttons": [],
+            "duration_ms": 0
+          }
+        ]
+      }
+    ],
+    "player": [
+      1.6,
+      "press_key",
+      {
+        "key": "1",
+        "hold_ms": 60
+      }
+    ],
+    "player_holds": 40,
+    "raw": 0,
+    "elapsed": 20.0
+  },
+  {
+    "game": "paddle_duel",
+    "seed": 4199,
+    "arm": "v3",
+    "handoff": 1.6,
+    "opening": 3,
+    "later": 0,
+    "first_positive": null,
+    "rejected": 0,
+    "steps": 74,
+    "error": null,
+    "automatic": [
+      0.4,
+      "sequence",
+      {
+        "steps": [
+          {
+            "keys": [
+              "Space"
+            ],
+            "buttons": [],
+            "duration_ms": 100
+          },
+          {
+            "keys": [],
+            "buttons": [],
+            "duration_ms": 0
+          }
+        ]
+      }
+    ],
+    "player": [
+      1.6,
+      "press_key",
+      {
+        "key": "1",
+        "hold_ms": 60
+      }
+    ],
+    "player_holds": 51,
+    "raw": 0,
+    "elapsed": 20.0
+  },
+  {
+    "game": "paddle_duel",
+    "seed": 4297,
+    "arm": "v3",
+    "handoff": 1.6,
+    "opening": 3,
+    "later": 0,
+    "first_positive": null,
+    "rejected": 0,
+    "steps": 74,
+    "error": null,
+    "automatic": [
+      0.4,
+      "sequence",
+      {
+        "steps": [
+          {
+            "keys": [
+              "Space"
+            ],
+            "buttons": [],
+            "duration_ms": 100
+          },
+          {
+            "keys": [],
+            "buttons": [],
+            "duration_ms": 0
+          }
+        ]
+      }
+    ],
+    "player": [
+      1.6,
+      "press_key",
+      {
+        "key": "1",
+        "hold_ms": 60
+      }
+    ],
+    "player_holds": 48,
+    "raw": 0,
+    "elapsed": 20.0
+  },
+  {
+    "game": "paddle_duel",
+    "seed": 4297,
+    "arm": "number",
+    "handoff": 1.6,
+    "opening": 3,
+    "later": 0,
+    "first_positive": null,
+    "rejected": 0,
+    "steps": 71,
+    "error": null,
+    "automatic": [
+      0.4,
+      "sequence",
+      {
+        "steps": [
+          {
+            "keys": [
+              "1"
+            ],
+            "buttons": [],
+            "duration_ms": 100
+          },
+          {
+            "keys": [],
+            "buttons": [],
+            "duration_ms": 0
+          }
+        ]
+      }
+    ],
+    "player": [
+      1.6,
+      "press_key",
+      {
+        "key": "1",
+        "hold_ms": 60
+      }
+    ],
+    "player_holds": 39,
+    "raw": 0,
+    "elapsed": 20.0
+  }
+]

@@ -16,6 +16,14 @@ The first priority is getting off the start screen, finding the controls and mak
 
 ### Current comparison status
 
+**December 30 update.** The [scripted player comparison](../agent/adaptive/README.md#scripted-player-results)
+on Kaggle CPU completed **16 pairs** with V3 ahead in 10, tied in 5 and behind in 1.
+Median time before the player could act fell from **10.2 to 1.6 seconds**.
+Four games improved on both seeds. Check V3 against V6 with Qwen on the
+14-game practice panel before considering a submission. These short scripted
+rounds cannot estimate the competition score. The separate number-key change
+tied at zero in all three follow-up pairs and remains excluded.
+
 The paired practice development run completed all **12** game/seed pairs with no errors. Its mean V2-minus-V6 score change was **+0.0218** across six games; seed means were both positive (**+0.0146** and **+0.0290**). The gains were concentrated in Black Hole Square (**+0.1250**) and Canvas Cruiser (**+0.0070**); the other four games were effectively flat. This passes the documented screening rule, but does not establish a broad or statistically reliable improvement. Practice notebook version 2 repeated the development panel because the uploaded notebook still contained the earlier settings. It completed with a mean change of **+0.0338**, including **+0.1667** in Black Hole Square. Repeated games provide no independent confirmation.
 
 [Practice version 3](https://www.kaggle.com/code/bayazidhs/gga-paired-practice-lab-v2/versions/3) selects eight reserved games on seeds 1171 and 1453. All 16 code cells were checked against the source returned by Kaggle after upload. [All 16 pairs](gga-confirmation-v3.json) completed without errors. V2 gained **0.02954** on average (+0.01060 and +0.04849 by seed). Six game means improved. Canvas TD fell by 0.064 and Zero Volt X by 0.00175. Removing both Bounce Back and 2048 leaves just +0.00045 on average across the other six. Keep V6 available.
