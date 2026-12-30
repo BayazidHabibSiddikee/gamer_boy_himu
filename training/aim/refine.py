@@ -43,7 +43,7 @@ def describe(rgb, points):
     return np.concatenate(features,axis=1)
 
 
-def examples(folder, rng):
+def examples(folder, rng, near_rng):
     counts = Counter()
     with (folder/'steps.jsonl').open() as stream:
         for line in stream:
@@ -67,11 +67,11 @@ def examples(folder, rng):
             # Use a continuous error distribution, independent of the search grid.
             shift = np.rint(rng.normal(0,12,size=2)).astype(int)
             noisy = (xy+shift).clip(0,size-1)
-            candidates = np.stack((xy,noisy))[:,None,:]+GRID
+            near = (xy+np.rint(near_rng.normal(0,3,size=2)).astype(int)).clip(0,size-1)
+            candidates = np.stack((xy,noisy,near))[:,None,:]+GRID
             valid = ((candidates>=0) & (candidates<size)).all(axis=-1)
-            distances = np.linalg.norm(candidates-xy,axis=-1)
-            desc = describe(rgb,candidates.reshape(-1,2)).reshape(2,len(GRID),-1)
-            yield desc, valid, distances
+            desc = describe(rgb,candidates.reshape(-1,2)).reshape(3,len(GRID),-1)
+            yield desc, valid, candidates-xy
 
 
 def train(features, valid, games):
@@ -92,7 +92,7 @@ def train(features, valid, games):
     return scaler,model
 
 
-def measure(fit, features, valid, distances):
+def measure(fit, features, valid, offsets):
     scaler,model = fit
     logits = model.decision_function(scaler.transform(
         features.reshape(-1,features.shape[-1]))).reshape(valid.shape)
@@ -100,13 +100,20 @@ def measure(fit, features, valid, distances):
     # Require an improvement of at least one logit over leaving the click alone.
     score[:,:,0] += 1
     choice = score.argmax(axis=-1)
-    error = np.take_along_axis(distances,choice[:,:,None],axis=-1)[:,:,0]
-    before = distances[:,1,0]
-    after = error[:,1]
-    return dict(noisy_px=float(before.mean()), refined_px=float(after.mean()),
-                noisy_hit=float((before<=10).mean()), refined_hit=float((after<=10).mean()),
-                exact_harmed=float((error[:,0]>10).mean()),
-                noisy_changed=float((choice[:,1]!=0).mean()))
+    start = offsets[:,:,0]
+    move = GRID[choice]
+    length = np.linalg.norm(move,axis=-1,keepdims=True)
+    # Bound each displacement before converting to integer coordinates.
+    # Truncating toward zero keeps the final move within six pixels.
+    bounded = np.trunc(move/np.maximum(1,length/6)).astype(int)
+    result = {}
+    for label,points in [('original',start),('v1',start+move),('limited',start+bounded)]:
+        exact, noisy, near = np.linalg.norm(points,axis=-1).T
+        result[label] = dict(noisy_px=float(noisy.mean()), noisy_hit=float((noisy<=10).mean()),
+                             near_px=float(near.mean()), near_hit=float((near<=10).mean()),
+                             near_hit_5=float((near<=5).mean()),
+                             exact_px=float(exact.mean()), exact_harmed=float((exact>10).mean()))
+    return result
 
 
 def main():
@@ -121,25 +128,27 @@ def main():
     rows = []
     for e in episodes:
         name = '{game}-{seed}-{arm}'.format(**e)
-        rng = np.random.default_rng(e['seed']+10000*games.index(e['game'])+int(e['arm'][1:]))
+        seed = e['seed']+10000*games.index(e['game'])+int(e['arm'][1:])
         folder = manifest.parent/'episodes'/name
-        rows.extend((e['game'],*r) for r in examples(folder,rng))
+        rows.extend((e['game'],*r) for r in examples(
+            folder,np.random.default_rng(seed),np.random.default_rng(seed+100000)))
         print(name,len(rows),'total clicks',flush=True)
-    groups, features, valid, distances = map(np.stack,zip(*rows))
+    groups, features, valid, offsets = map(np.stack,zip(*rows))
     results = {}
     for game in games:
         test = groups==game
         if not test.any():
             continue
         fit = train(features[~test],valid[~test],groups[~test])
-        metrics = measure(fit,features[test],valid[test],distances[test])
+        metrics = measure(fit,features[test],valid[test],offsets[test])
         results[game] = dict(clicks=int(test.sum()),**metrics)
         print(game,results[game],flush=True)
-    macro = {k:float(np.mean([m[k] for m in results.values()])) for k in metrics}
+    macro = {arm:{k:float(np.mean([m[arm][k] for m in results.values()]))
+                  for k in values} for arm,values in metrics.items()}
     print('macro',macro,flush=True)
     report = dict(episodes=len(episodes),clicks=len(rows),games=results,
                   no_clicks=sorted(set(games)-results.keys()),macro=macro)
-    (WORK/'refinement-report.json').write_text(json.dumps(report,indent=2)+'\n')
+    (WORK/'limited-report.json').write_text(json.dumps(report,indent=2)+'\n')
     scaler,model = train(features,valid,groups)
     weights = dict(mean=scaler.mean_.tolist(),scale=scaler.scale_.tolist(),
                    coef=model.coef_[0].tolist(),intercept=float(model.intercept_[0]))

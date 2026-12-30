@@ -80,6 +80,8 @@ The four small game packs together are about **12.4 MB** before collecting frame
 
 ### Training decisions
 
+- **Click correction.** [Two Kaggle CPU runs](../training/aim/README.md) used 1,069 clicks across eight games. Limiting corrections to six pixels helped with large simulated errors but reduced hit rates for near-accurate clicks. Keep the V6 pointer behavior. The [progress predictor](../training/progress/README.md) also stays out after a mean within-session AUC of 0.484.
+
 - **Small model result.** Of 3,258 training examples, 2,276 were skips. A separate 949-frame set from the same games had 397 active decisions and 194 pointer targets. Spatial V2 reached 56.59% overall tool accuracy, 40.05% on active decisions and only **10/194** correct pointer targets at the notebook's 8% tolerance. The previous temporal model got **27/194** and the simple baseline **21/194**. Idle examples alone account for 552/949, or 58.17%, of this set. Falling loss alone is insufficient.
 - **Collection first.** Use seeds 101 and 1237 for the scripted teacher and 509 for a deliberately perturbed rollout. Keep full-game validation separate. Reject duplicate and broken runs, review trajectories for genuine progress, and retain the applied input frame. Treat scores at receipt as delayed evidence. Keep negative examples for failure recognition. Avoid assigning an immediate reward to every click.
 - **Gym follow-up.** Keep the two validation games separate. Both completed experiments used the other six games. Collect new active demonstrations with varied inputs and measurable progress before repeating imitation training.

@@ -28,3 +28,24 @@ of exact clicks outside the tolerance. Average distance fell only from
 14.76 to 14.57 pixels. The two largest recovery gains came from Klondike
 and Bounce Back, with only 29 and 22 clicks respectively. On Pulsegrid
 recovery fell. This experiment measures synthetic error recovery only.
+
+## Six-pixel limit
+
+[Version 2](https://www.kaggle.com/code/bayazidhs/gga-click-refinement-v1/versions/2)
+repeated the original experiment and added a second set of shifts with a
+standard deviation of three pixels per axis. The limited variant moves
+toward the same winning point by at most six pixels. It uses the same learned
+weights. The [results](limited-report.json) reproduce the original noisy hit
+rates and exact-click damage in every game. The games were already used to
+design the follow-up, so this is a development comparison.
+
+| Initial error distribution | Hit radius | Unchanged | V1 | Limited |
+|---|---:|---:|---:|---:|
+| 12 pixels per axis | 10 px | 31.30% | 34.45% | 33.56% |
+| 3 pixels per axis | 10 px | 99.38% | 88.33% | 97.64% |
+| 3 pixels per axis | 5 px | 76.96% | 63.19% | 70.23% |
+
+The six-pixel limit protects exact clicks at the ten-pixel threshold by
+construction. On nearly accurate clicks the average error still grew from
+3.70 to 4.17 pixels. Leave pointer behavior unchanged until we have a
+reliable way to identify genuine misses and test corrections in live games.
