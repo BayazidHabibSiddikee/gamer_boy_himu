@@ -60,8 +60,17 @@ def build(practice, panel='confirmation'):
         'confirmation': ('practice', 'GGA Paired Practice Lab V2'),
         'sustain': ('sustain', 'GGA Paired Sustain Check V1'),
         'handoff': ('handoff', 'GGA Opening Comparison V3'),
+        'quick_sustain': ('quick_sustain', 'GGA Quick Start Endurance V3'),
     }
-    directory, title = targets[panel] if practice else ('submission', 'GGA Adaptive Generalist V2')
+    long_run = panel == 'quick_sustain'
+    quick_entry = not practice and panel == 'handoff'
+    use_v3 = panel == 'handoff' or long_run
+    if practice:
+        directory, title = targets[panel]
+    elif quick_entry:
+        directory, title = 'quick_entry', 'GGA Quick Start V3'
+    else:
+        directory, title = 'submission', 'GGA Adaptive Generalist V2'
     slug = title.lower().replace(' ','-')
     folder = HERE/directory
     folder.mkdir(exist_ok=True)
@@ -72,7 +81,14 @@ def build(practice, panel='confirmation'):
 """
     if practice:
         meta['dataset_sources'] = [*meta['dataset_sources'],'dabblingfrancis/gga-practice-pack-fixed']
-        if panel == 'handoff':
+        if long_run:
+            intro += """**Full-length comparison for [Quick Start V3](https://www.kaggle.com/code/bayazidhs/gga-quick-start-v3).** Run on Kaggle RTX PRO 6000 with internet off. The model and gameplay code match the candidate. Both arms use Qwen and the same eight practice games as the earlier sustain run. Seeds 3671 and 3967 are fresh. Allow 5 hours 20 minutes of gameplay plus model startup and browser overhead.
+
+Check `summary.json` and `paired.csv` at ten minutes before interpreting `timing.json`. The timing report shows whether early leads last and how many automatic inputs occur after 75 seconds. Check that V3 still gains points in games that need restarts. This is a development comparison on familiar games. It cannot submit an entry.
+
+Practice data from [Francis's fixed pack](https://www.kaggle.com/datasets/dabblingfrancis/gga-practice-pack-fixed), based on [teddybrown414](https://www.kaggle.com/datasets/teddybrown414/gga-practice-pack). Keep gameplay exports private while reviewing each game's license.
+"""
+        elif panel == 'handoff':
             intro += """**Compare V6 with V3 on Kaggle.** Both use the original V6 Qwen policy. V3 allows up to three automatic start attempts when the first option is a key and six when it is a click. Automatic inputs stop once the model takes over. The comparison uses 14 previously studied games, two fresh seeds and 75 seconds per episode. Allow 70 minutes of game time plus startup. Use RTX PRO 6000 with internet off.
 
 Check `summary.json` for the score change and time to model control. Inspect `paired.csv` for each game's first gain, score and latency. A faster start alone does not establish a win. This notebook produces practice data only.
@@ -97,6 +113,13 @@ Open **Output → summary.json** for the decision, **paired.csv** for individual
 
 Practice data from [Francis's fixed pack](https://www.kaggle.com/datasets/dabblingfrancis/gga-practice-pack-fixed), based on [teddybrown414](https://www.kaggle.com/datasets/teddybrown414/gga-practice-pack). Each game has its own license. Keep gameplay exports private while reviewing the sources.
 """
+    elif quick_entry:
+        intro += """**Competition candidate awaiting full Qwen evaluation.** Run [Opening Comparison V3](https://www.kaggle.com/code/bayazidhs/gga-opening-comparison-v3) first. Review both seeds and follow up with full-length games. The scripted Game Gym results alone cannot predict the competition score.
+
+Four released games retain their original solvers. On unfamiliar games the V6 Qwen player takes control after up to three automatic key-first attempts or six click-first attempts. Once it takes over, the wrapper stops sending extra inputs. This entry excludes experimental pointer corrections, numeric start handling and the V2 policy.
+
+Use an offline RTX PRO 6000 session with the attached inputs. Before a competition submission check for a successful saved run, `model=ready` and `submission.parquet`. A quick save leaves these checks outstanding.
+"""
     else:
         intro += """**Competition notebook.** Use the attached inputs, RTX PRO 6000 and internet off. Choose Save Version → Save & Run All. Check the log for **model=ready**. A normal run creates the required placeholder file. Only Submit to Competition produces an official score. Wait for a free daily submission and review the practice comparison first.
 
@@ -110,7 +133,10 @@ Adapted from [Bayazid's V6](https://www.kaggle.com/code/bayazidhs/gga-strong-gen
     cells = [md(intro)]
     if practice:
         settings = (HERE/'settings.py').read_text()
-        settings = change(settings, "PANEL = 'confirmation'", f"PANEL = '{panel}'")
+        selected = 'sustain' if long_run else panel
+        settings = change(settings, "PANEL = 'confirmation'", f"PANEL = '{selected}'")
+        if long_run:
+            settings = change(settings, "'sustain': (2027, 2369)", "'sustain': (3671, 3967)")
         cells += [md('## 1 · Configure the collection\n\nCheck the printed panel and game count before interpreting results.'),
                   code(settings)]
     cells += [md('## Offline runtime and model inputs'),code(CELLS[6])]
@@ -118,18 +144,23 @@ Adapted from [Bayazid's V6](https://www.kaggle.com/code/bayazidhs/gga-strong-gen
         cells += [code((HERE/'install.py').read_text())]
     cells += [md('## Start the model server\n\nThe server loads the offline weights in the background. Startup time counts against the budget.'),
               code(CELLS[8]), md('## Model interface'), code(CELLS[10]), md(CELLS[12]),
-              code(core()),md('## V2 · Decide whether a planned action is still valid\n\nThe planner can take several seconds. Compare the screen it saw with the current view before executing a turn. Treat a repeated route as a signal to replan. Movement by itself does not measure success.'),
-              code((HERE/'decision.py').read_text()),
-              md('## Start screens and control options')]
+              code(core())]
+    if not (quick_entry or long_run):
+        cells += [md('## V2 · Decide whether a planned action is still valid\n\nThe planner can take several seconds. Compare the screen it saw with the current view before executing a turn. Treat a repeated route as a signal to replan. Movement by itself does not measure success.'),
+                  code((HERE/'decision.py').read_text())]
+    cells += [md('## Start screens and control options')]
     cells += [code(CELLS[i]) for i in range(14,19)]
-    opener = change(CELLS[19], 'MODEL_AGENT = QwenAgent', 'MODEL_AGENT = AdaptiveQwen')
+    opener = CELLS[19]
+    if not (quick_entry or long_run):
+        opener = change(opener, 'MODEL_AGENT = QwenAgent', 'MODEL_AGENT = AdaptiveQwen')
     opener = change(opener, 'def __init__(self):','def __init__(self, model_cls=MODEL_AGENT):')
     opener = change(opener, 'self.gemma = MODEL_AGENT()', 'self.gemma = model_cls()')
     cells += [code(opener)]
+    if use_v3:
+        cells += [md('## V3 · Hand control to the model earlier'),
+                  code((HERE/'quick_start.py').read_text())]
     if practice:
-        if panel == 'handoff':
-            cells += [md('## V3 · Hand control to the model earlier'),
-                      code((HERE/'quick_start.py').read_text())]
+        if use_v3:
             players = "PLAYERS = {'v6': (Agent, QwenAgent), 'v3': (QuickStartAgent, QwenAgent)}"
         else:
             players = "PLAYERS = {'v6': (Agent, QwenAgent), 'v2': (Agent, AdaptiveQwen)}"
@@ -138,8 +169,19 @@ Adapted from [Bayazid's V6](https://www.kaggle.com/code/bayazidhs/gga-strong-gen
                   code((HERE/'practice.py').read_text()),
                   md('## Compare raw values and normalized scores\n\nBoth seeds must improve on average. A gain driven entirely by one game is insufficient.'),
                   code((HERE/'report.py').read_text())]
+        if long_run:
+            timing = (HERE/'horizons/timing.py').read_text()
+            timing, _ = timing.split("if __name__=='__main__':")
+            timing += """if complete:
+    audit_timing(WORKING_DIR/'episodes.json', WORKING_DIR, tuple(PLAYERS), SEEDS)
+"""
+            cells += [md('## Compare early leads with the final result'), code(timing)]
     else:
-        cells += [cell(BASE['cells'][i]['cell_type'], CELLS[i]) for i in range(20,32)]
+        cells += [cell(BASE['cells'][i]['cell_type'], CELLS[i]) for i in range(20,31)]
+        router = CELLS[31]
+        if quick_entry:
+            router = change(router, 'StartStepAgent = Agent', 'StartStepAgent = QuickStartAgent')
+        cells += [code(router)]
     cells += [md('## Appendix · Source credits and historical experiments\n\n'+
                  CELLS[0].split('---\n',1)[-1]+'\n'+'\n'.join(CELLS[1:5]))]
     if not practice:
@@ -161,3 +203,5 @@ if __name__=='__main__':
     build(True)
     build(True, 'sustain')
     build(True, 'handoff')
+    build(False, 'handoff')
+    build(True, 'quick_sustain')

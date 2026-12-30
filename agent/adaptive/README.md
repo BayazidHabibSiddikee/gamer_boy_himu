@@ -1,9 +1,11 @@
-# GGA Adaptive Generalist V2
+# GGA generalist comparisons
 
 [Competition plan](../../docs/GGA_FIRST_PLACE_PLAN.md) · [Dataset inventory](../../docs/gga-collection.csv)
 
 | File | Purpose |
 |---|---|
+| [Quick Start Endurance V3](quick_sustain/gga-quick-start-endurance-v3.ipynb) | Compare V6 and Quick Start over 600 seconds on eight games with seeds 3671 and 3967. Allow 5 hours 20 minutes of gameplay plus startup and browser overhead. |
+| [Quick Start V3](quick_entry/gga-quick-start-v3.ipynb) | Private competition candidate. Four sample solvers and the Quick Start wrapper around V6 Qwen for other games. Saved without execution. |
 | [Gym Handoff](gym/gga-gym-handoff-v1.ipynb) | Compare the opening policies with one scripted Game Gym player on Kaggle CPU. |
 | [Number Start](number/gga-number-start-v1.ipynb) | Check the first automatic input and the player's first action on Paddle Duel. |
 | [Opening comparison V3](handoff/gga-opening-comparison-v3.ipynb) | Compare V6 and [QuickStartAgent](quick_start.py) across 14 games with seeds 2741 and 3187. Both use the V6 QwenAgent. Budget 70 minutes of gameplay plus startup. |
@@ -14,7 +16,7 @@
 | [settings.py](settings.py) | Game selection, random seeds and time limits. |
 | [practice.py](practice.py) and [report.py](report.py) | Matched gameplay collection and per-game comparisons. |
 
-The notebooks are self-contained. Their corresponding `kernel-metadata.json` files describe the inputs. Use an offline Kaggle RTX PRO 6000 session for the practice and submission notebooks. The sustain check uses about 5 hours 20 minutes of game time, plus startup and browser overhead. To rebuild from the tracked V6 notebook after editing the Python sources, run `python3 agent/adaptive/build.py` at the repository root. This command assembles JSON only and does not train a model.
+Each notebook's `kernel-metadata.json` describes its inputs. Use offline Kaggle RTX PRO 6000 sessions for the Qwen notebooks. Both endurance checks use about 5 hours 20 minutes of game time each, plus startup and browser overhead. To rebuild from the tracked V6 notebook, run `python3 agent/adaptive/build.py` at the repository root. This command assembles JSON only.
 
 ## Sustain result
 
@@ -24,6 +26,34 @@ two seeds, Adaptive V2 averaged 0.260 and V6 averaged 0.298. The mean paired
 delta was -0.0380. Large V2 losses on Zero Volt X and Pulsegrid outweighed its
 gains on Canvas TD. Keep V6 as the fallback. The score table is
 [`paired.csv`](../../docs/gga-sustain-v1-paired.csv).
+
+### When the lead changed
+
+The [Kaggle timing analysis](https://www.kaggle.com/code/bayazidhs/gga-sustain-timing-v1/versions/2)
+read the same 32 ten-minute recordings at five time points. The
+[report](../../docs/gga-sustain-timing-v1.json) covers V2 and V6 only.
+
+| Elapsed | Mean V2 minus V6 | Same winner as at 600 s | Opposite winner | Tied at either time |
+|---|---:|---:|---:|---:|
+| 75 s | +0.0266 | 5 | 6 | 5 |
+| 150 s | +0.0150 | 8 | 6 | 2 |
+| 300 s | +0.0139 | 11 | 3 | 2 |
+| 450 s | −0.0638 | 12 | 2 | 2 |
+| 600 s | −0.0380 | 15 | 0 | 1 |
+
+The [analysis script](horizons/timing.py) counts a score reading only once
+the next observation has arrived. At 75 seconds all recordings had readings
+and the most recent observation used was at most 0.4 seconds earlier.
+Final scores come from the harness. All 32 matched the saved paired CSV.
+These are overlapping portions of the same games. A separate 75-second
+run can behave differently because the model sees the time remaining.
+
+V6 sent 315 automatic inputs after the player took control. Of these, 301
+occurred after 75 seconds across seven episodes. Some could help restart a
+game. The V3 comparison needs full rounds to measure the net effect of
+removing them. Inspect `timing.json` alongside `paired.csv` and
+`summary.json`. Both V3 notebooks on Kaggle are quick saves. A Completed
+label on a quick save does not demonstrate successful gameplay or serving.
 
 ## Opening comparison
 

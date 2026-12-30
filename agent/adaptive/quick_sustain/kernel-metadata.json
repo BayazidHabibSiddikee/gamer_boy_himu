@@ -1,0 +1,29 @@
+{
+  "id": "bayazidhs/gga-quick-start-endurance-v3",
+  "title": "GGA Quick Start Endurance V3",
+  "code_file": "gga-quick-start-endurance-v3.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "dfranzen/pennyroyal-v253",
+    "dabblingfrancis/gga-practice-pack-fixed"
+  ],
+  "kernel_sources": [
+    "ozertuu/gga-0-414-sglang-cache-builder"
+  ],
+  "competition_sources": [
+    "generalist-gaming-agent"
+  ],
+  "model_sources": [
+    "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+    "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+  ],
+  "machine_shape": "NvidiaRtxPro6000"
+}
