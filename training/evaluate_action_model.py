@@ -32,9 +32,12 @@ def main() -> int:
     checkpoint = torch.load(args.checkpoint, map_location="cpu", weights_only=False)
     if tuple(checkpoint.get("tools", ())) != tuple(TOOLS):
         raise SystemExit("Checkpoint tool vocabulary differs from this evaluator")
-    if tuple(checkpoint.get("keys", ())) != tuple(KEYS):
+    keys = tuple(checkpoint.get("keys", ()))
+    if not keys or keys != KEYS[:len(keys)]:
         raise SystemExit("Checkpoint key vocabulary differs from this evaluator")
-    model = ActionCNN()
+    if len(keys) < len(KEYS):
+        print(f"Older checkpoint. Ignoring {KEYS[len(keys):]} in key loss only.")
+    model = ActionCNN(num_keys=len(keys))
     model.load_state_dict(checkpoint["model"])
     model.to(device).eval()
 
@@ -42,6 +45,7 @@ def main() -> int:
         expand_shards(args.shards), image_size=args.image_size, games=args.games,
         include_policies=args.include_policies,
         exclude_policies=args.exclude_policies,
+        num_keys=len(keys),
     )
     loader = DataLoader(dataset, batch_size=args.batch_size,
                         num_workers=args.workers, drop_last=False)

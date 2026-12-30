@@ -353,9 +353,9 @@ marks 12 training episodes across six games as reviewable, covering 3,296
 decisions. The held-out Bubble Merge and Paddle Duel split has three reviewable
 episodes and 836 decisions. Six episodes are incomplete, all from Rooftop
 Runner and Tower Guard; exclude them. `skip` accounts for 1,857 of the 3,296
-training decisions. The action model also lacks the `z` key present in 150
-training labels, so expand its key vocabulary and load old checkpoints with an
-explicit key-head reset before fitting these data. Keep Bubble Merge and Paddle
+training decisions. The action model now includes the `z` key present in 150
+training labels. The Gym trainer resets the old checkpoint's key head before
+fitting these data. Keep Bubble Merge and Paddle
 Duel out of training and require a full-game comparison before considering the
 model for the competition agent. See [the data audit](../docs/GGA_DATASET_AUDIT.md)
 for the storage and rights review.
@@ -369,5 +369,8 @@ tool weights and selected by held-out macro accuracy per game. It still reached
 56.3% training accuracy and matched the baseline on both held-out games:
 Paddle Duel 85/238 and Bubble Merge 0/598. The macro delta was 0.0. Keep this
 checkpoint out of the competition agent. The [V2 run](https://www.kaggle.com/code/bayazidhs/gga-gym-action-fine-tune-v2)
-and its [report](kaggle-gym-action-v1/report-v2.json) are recorded. The generated notebook and source are in
-[`kaggle-gym-action-v1/`](kaggle-gym-action-v1/).
+and its [original report](kaggle-gym-action-v1/report-v2.json) are recorded.
+The original report overwrote the first Bubble Merge episode with the second,
+showing 0/299. The epoch log counted both episodes (0/598). The corrected
+[builder](kaggle-gym-action-v1/build.py) aggregates by game and checks the
+validation count against the packed rows. The macro score is unchanged.

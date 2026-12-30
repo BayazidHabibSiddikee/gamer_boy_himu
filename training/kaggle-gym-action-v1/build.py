@@ -119,29 +119,29 @@ train_shards, val_shards = [], []
 for row in train_episodes:
     shard, count = pack_episode(row, 'train')
     train_shards.append(shard)
+validation_count = 0
 for row in val_episodes:
     shard, count = pack_episode(row, 'val')
     val_shards.append(shard)
+    validation_count += count
 print('train shards=', len(train_shards), 'validation shards=', len(val_shards))
 print('packed bytes=', sum(p.stat().st_size for p in train_shards + val_shards))
 """),
     cell('markdown', '## Baseline and fine-tuning'),
-    code("""from action_model import ActionCNN, TarActionDataset
+    code("""from action_model import ActionCNN, TarActionDataset, tool_accuracy_by_game
 
 IMAGE_SIZE = 96
 BATCH_SIZE = 32
 
-def tool_score(model, shard):
-    dataset = TarActionDataset([str(shard)], image_size=IMAGE_SIZE)
+def scores_by_game(model, label):
+    dataset = TarActionDataset(val_shards, image_size=IMAGE_SIZE)
     loader = DataLoader(dataset, batch_size=BATCH_SIZE, num_workers=0)
-    model.eval()
-    correct = total = 0
-    with torch.no_grad():
-        for batch in loader:
-            output = model(batch['image'], batch['game'])
-            correct += int((output['tool'].argmax(dim=1) == batch['tool']).sum())
-            total += int(batch['tool'].numel())
-    return correct, total
+    scores = tool_accuracy_by_game(model, loader, torch.device('cpu'))
+    if sum(n for _, n in scores.values()) != validation_count:
+        raise RuntimeError('Validation report omitted decisions')
+    for game, (correct, total) in scores.items():
+        print(f'{label}_game={game} tool_accuracy={correct / total:.4f} samples={total}')
+    return scores
 
 def load_baseline(path):
     checkpoint = torch.load(path, map_location='cpu', weights_only=False)
@@ -150,14 +150,9 @@ def load_baseline(path):
     return model
 
 baseline = load_baseline(init_checkpoint)
-baseline_scores = {}
-for shard in val_shards:
-    correct, total = tool_score(baseline, shard)
-    game = shard.name.split('-', 2)[1]
-    baseline_scores[game] = [correct, total]
-    print(f'baseline_game={game} tool_accuracy={correct / max(1,total):.4f} samples={total}')
+baseline_scores = scores_by_game(baseline, 'baseline')
 
-command = [sys.executable, '/kaggle/working/train_action_model.py',
+command = [sys.executable, '-u', '/kaggle/working/train_action_model.py',
            '--train-shards', *map(str, train_shards),
            '--val-shards', *map(str, val_shards),
            '--init-checkpoint', str(init_checkpoint), '--reset-key-head',
@@ -171,12 +166,7 @@ subprocess.run(command, check=True)
 candidate_path = WORK / 'gga-gym-action-v2.pt'
 candidate = ActionCNN()
 candidate.load_state_dict(torch.load(candidate_path, map_location='cpu', weights_only=False)['model'])
-candidate_scores = {}
-for shard in val_shards:
-    correct, total = tool_score(candidate, shard)
-    game = shard.name.split('-', 2)[1]
-    candidate_scores[game] = [correct, total]
-    print(f'candidate_game={game} tool_accuracy={correct / max(1,total):.4f} samples={total}')
+candidate_scores = scores_by_game(candidate, 'candidate')
 
 def macro(scores):
     return sum(correct / max(1, total) for correct, total in scores.values()) / max(1, len(scores))

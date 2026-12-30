@@ -97,7 +97,8 @@ class TarActionDataset(IterableDataset):
                  max_samples: int = 0, games: Sequence[str] | None = None,
                  include_policies: Sequence[str] | None = None,
                  exclude_policies: Sequence[str] = ("random",),
-                 include_policy_versions: Sequence[str] | None = None) -> None:
+                 include_policy_versions: Sequence[str] | None = None,
+                 *, num_keys: int = len(KEYS)) -> None:
         super().__init__()
         self.shards = [str(Path(s)) for s in shards]
         self.image_size = image_size
@@ -106,6 +107,7 @@ class TarActionDataset(IterableDataset):
         self.include_policies = set(include_policies or ())
         self.exclude_policies = set(exclude_policies)
         self.include_policy_versions = set(include_policy_versions or ())
+        self.num_keys = num_keys
 
     def _assigned_shards(self) -> list[str]:
         info = get_worker_info()
@@ -171,7 +173,7 @@ class TarActionDataset(IterableDataset):
                             "x": target["x"],
                             "y": target["y"],
                             "has_point": target["has_point"],
-                            "key": target["key_id"],
+                            "key": target["key_id"] if target["key_id"] < self.num_keys else -1,
                             "button": target["button_id"],
                             "duration": target["duration"],
                             "game": GAME_TO_ID.get(game_id, GAME_TO_ID["unknown"]),

@@ -31,11 +31,9 @@ recorded 30 one-minute episodes across ten games. Its output manifest reports:
 - Six incomplete episodes, all from Rooftop Runner and Tower Guard. They are excluded.
 - No exact duplicate episodes and no rejected inputs in the manifest.
 
-The current `ActionCNN` key vocabulary does not include `z`, which appears in
-150 training key labels. Add it with an explicit checkpoint-vocabulary update
-before using these demonstrations for supervised training. Do not treat the
-small held-out action agreement as proof of a competition-score gain; compare
-full-game progress against the frozen generalist on the two reserved games.
+The current `ActionCNN` vocabulary includes `z`, which appears in 150 training
+labels. Both Kaggle fine-tunes reset the key head. Neither improved held-out
+tool agreement over the baseline. See the [results and reporting correction](../training/README.md#gym-action-fine-tuning-result).
 
 ## Competition result
 
