@@ -42,14 +42,19 @@ either fails. It records all attempts in `calibration.json`. Check for missing
 readings, truncated episodes and changes from the published idle score.
 A random player can fail to start a game with a working reader.
 
-The [reserved GPU comparison](https://www.kaggle.com/code/bayazidhs/gga-open-jam-holdout-v3)
+The [reserved GPU comparison, version 2](https://www.kaggle.com/code/bayazidhs/gga-open-jam-holdout-v3/versions/2)
 is a private quick save. All 16 code cells matched the downloaded copy.
 It runs 92 episodes on seeds 5501 and 5801, alternating the order of V6
 and V3 within pairs. Allow 3 hours 4 minutes of game time, plus model
 startup and browser overhead. The player's inputs exclude game identity
 and score readings. Compare raw points within a game and count one outcome
 per game based on its mean paired difference. Review both seeds separately.
-Missing raw readings stay unresolved. Normalized results are secondary
+Missing raw readings stay unresolved. When the reader records menu time,
+no play, no runtime failure and a valid normalized zero, the report marks
+that episode `menu_only`. It retains the zero in the normalized comparison
+and leaves the raw difference blank. An unexplained missing reading or
+reader failure prevents a normalized comparison too. Inspect `complete`
+and `normalized_complete` separately. Normalized results are secondary
 because the references are weak and different scores can both reach 1.
 The full ten-minute comparison measures sustained play separately.
 

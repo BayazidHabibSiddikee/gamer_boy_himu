@@ -218,6 +218,8 @@ Adapted from [Bayazid's V6](https://www.kaggle.com/code/bayazidhs/gga-strong-gen
         collector = (HERE/'practice.py').read_text()
         if jam:
             collector = change(collector, "['scoring'].get('floor',0)", "['scoring']['idle']")
+            collector = change(collector, 'row.update(raw=game.best_value,',
+                               "row.update(states=stats.get('state_s') or {}, raw=game.best_value,")
         cells += [code(players + '\n'),
                   md('## Collect paired gameplay\n\nEach arm uses the generalist, with titles and identifiers withheld. Reference values are used for reporting only.'),
                   code(collector),
