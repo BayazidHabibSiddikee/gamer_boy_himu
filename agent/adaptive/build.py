@@ -93,9 +93,11 @@ def build(practice, panel='confirmation', *, second_seed_dir=None):
         'handoff': ('handoff', 'GGA Opening Comparison V3'),
         'quick_sustain': ('quick_sustain', 'GGA Quick Start Endurance V3'),
         'jam': ('jam', 'GGA Open Jam Holdout V3'),
+        'holds': ('hold_screen', 'GGA Key Hold Comparison V4'),
     }
     long_run = panel == 'quick_sustain'
     jam = panel == 'jam'
+    holds = panel == 'holds'
     quick_entry = not practice and panel == 'handoff'
     use_v3 = panel == 'handoff' or long_run or jam
     if practice:
@@ -132,6 +134,13 @@ The other notebook runs seed {SEEDS[1-seed_index]} in the opposite order. The in
 Compare raw scores within each game. The reference policies are simple scripts, so both agents may hit the normalized ceiling. Read `paired.csv` alongside `summary.json`. Review missing readings and seed disagreements. Keep these games out of training. A two-minute comparison cannot establish ten-minute performance or a competition ranking.
 
 Games and readers come from [Alex Chilton's GGA Open Jam Games Test Set](https://www.kaggle.com/datasets/alexchilton/gga-open-jam-games-test-set). The pack has its own scoring and licenses. This private notebook does not submit to the competition.
+"""
+        elif holds:
+            intro += """**Check whether long key holds need planner feedback.** V6 and V4 use the original opening policy, Qwen model and controller. V4 reminds the planner when a key has stayed down for 20 seconds. The planner decides whether to keep holding it. The two practice games had the longest repeated holds in the [previous analysis](https://www.kaggle.com/code/bayazidhs/gga-sequence-timing-v1).
+
+Run offline on Kaggle RTX PRO 6000. Twelve ten-minute rounds take two hours of game time plus startup and browser overhead. Check `events.hold_reminders` in episodes.json before attributing differences to this change. Inspect raw points by seed and game. This targeted development run cannot establish generalization or authorize submission.
+
+Practice data from [Francis's fixed pack](https://www.kaggle.com/datasets/dabblingfrancis/gga-practice-pack-fixed). Keep gameplay exports private.
 """
         elif long_run:
             intro += """**Full-length comparison for [Quick Start V3](https://www.kaggle.com/code/bayazidhs/gga-quick-start-v3).** Run on Kaggle RTX PRO 6000 with internet off. The model and gameplay code match the candidate. Both arms use Qwen and the same eight practice games as the earlier sustain run. Seeds 3671 and 3967 are fresh. Allow 5 hours 20 minutes of gameplay plus model startup and browser overhead.
@@ -188,6 +197,10 @@ Adapted from [Bayazid's V6](https://www.kaggle.com/code/bayazidhs/gga-strong-gen
                   code(f"GAME_IDS = {games!r}\nSEEDS = ({seed},)\nSEED_INDEX = {seed_index}\n"
                        f"SECONDS = {SECONDS}\nFRAME_SPACING = 4.0\nWALL_LIMITS = {limits!r}\n"
                        f"JAM_SCALES = {scales!r}\n")]
+    elif holds:
+        cells += [md('## Matched ten-minute rounds'),
+                  code("GAME_IDS = ('zero_volt_x', 'bounce_back')\nSEEDS = (6113, 6343, 6571)\n"
+                       "SECONDS = 600\nFRAME_SPACING = 2.0\n")]
     elif practice:
         settings = (HERE/'settings.py').read_text()
         selected = 'sustain' if long_run else panel
@@ -202,13 +215,17 @@ Adapted from [Bayazid's V6](https://www.kaggle.com/code/bayazidhs/gga-strong-gen
     cells += [md('## Start the model server\n\nThe server loads the offline weights in the background. Startup time counts against the budget.'),
               code(CELLS[8]), md('## Model interface'), code(CELLS[10]), md(CELLS[12]),
               code(core())]
-    if not (quick_entry or long_run or jam):
+    if holds:
+        cells += [md('## Track held inputs using observations only'),
+                  code((HERE/'sequences/held_keys.py').read_text()),
+                  code((HERE/'sequences/coach.py').read_text())]
+    elif not (quick_entry or long_run or jam):
         cells += [md('## V2 · Decide whether a planned action is still valid\n\nThe planner can take several seconds. Compare the screen it saw with the current view before executing a turn. Treat a repeated route as a signal to replan. Movement by itself does not measure success.'),
                   code((HERE/'decision.py').read_text())]
     cells += [md('## Start screens and control options')]
     cells += [code(CELLS[i]) for i in range(14,19)]
     opener = CELLS[19]
-    if not (quick_entry or long_run or jam):
+    if not (quick_entry or long_run or jam or holds):
         opener = change(opener, 'MODEL_AGENT = QwenAgent', 'MODEL_AGENT = AdaptiveQwen')
     opener = change(opener, 'def __init__(self):','def __init__(self, model_cls=MODEL_AGENT):')
     opener = change(opener, 'self.gemma = MODEL_AGENT()', 'self.gemma = model_cls()')
@@ -217,12 +234,19 @@ Adapted from [Bayazid's V6](https://www.kaggle.com/code/bayazidhs/gga-strong-gen
         cells += [md('## V3 · Hand control to the model earlier'),
                   code((HERE/'quick_start.py').read_text())]
     if practice:
-        if use_v3:
+        if holds:
+            players = "PLAYERS = {'v6': (Agent, QwenAgent), 'v4': (Agent, HoldAwareQwen)}"
+        elif use_v3:
             players = "PLAYERS = {'v6': (Agent, QwenAgent), 'v3': (QuickStartAgent, QwenAgent)}"
         else:
             players = "PLAYERS = {'v6': (Agent, QwenAgent), 'v2': (Agent, AdaptiveQwen)}"
         collector = (HERE/'practice.py').read_text()
         report = (HERE/('jam_report.py' if jam else 'report.py')).read_text()
+        if holds:
+            collector = change(collector, "    row.update(raw=game.best_value,",
+                               "    row.update(reminder_times=getattr(player.gemma,'reminder_times',[]), raw=game.best_value,")
+            report = change(report, 'print(json.dumps(summary,indent=2))',
+                            (HERE/'sequences/report.py').read_text() + '\nprint(json.dumps(summary,indent=2))')
         if jam:
             collector = change(collector, 'SECONDS*2 + 70', 'WALL_LIMITS[game_id]')
             collector = change(collector, '(i+j)%2', '(i+SEED_INDEX)%2')
@@ -278,5 +302,6 @@ if __name__=='__main__':
     build(False, 'handoff')
     build(True, 'quick_sustain')
     build(True, 'jam')
+    build(True, 'holds')
     if options.second_seed_dir:
         build(True, 'jam', second_seed_dir=options.second_seed_dir)
