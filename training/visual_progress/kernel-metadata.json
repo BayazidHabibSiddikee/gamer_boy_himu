@@ -1,0 +1,18 @@
+{
+  "id": "bayazidhs/gga-visual-progress-v1",
+  "title": "GGA Visual Progress V1",
+  "code_file": "detect.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "kernel_sources": [
+    "bayazidhs/gga-paired-sustain-check-v1",
+    "bayazidhs/gga-gym-demonstrations-v1"
+  ],
+  "dataset_sources": [],
+  "competition_sources": [],
+  "model_sources": []
+}

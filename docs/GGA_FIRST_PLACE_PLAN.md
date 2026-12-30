@@ -99,6 +99,8 @@ The four small game packs together are about **12.4 MB** before collecting frame
 
 ### Training decisions
 
+- **Recent progress detection.** The [Kaggle CPU experiment](../training/visual_progress/README.md) reached 0.596 AUC against 0.690 for raw motion on held-out Sustain games. On separate Gym games it beat motion on only three of seven measurable games. Keep it out of the entry.
+
 - **Click correction.** [Two Kaggle CPU runs](../training/aim/README.md) used 1,069 clicks across eight games. Limiting corrections to six pixels helped with large simulated errors but reduced hit rates for near-accurate clicks. Keep the V6 pointer behavior. The [progress predictor](../training/progress/README.md) also stays out after a mean within-session AUC of 0.484.
 
 - **Small model result.** Of 3,258 training examples, 2,276 were skips. A separate 949-frame set from the same games had 397 active decisions and 194 pointer targets. Spatial V2 reached 56.59% overall tool accuracy, 40.05% on active decisions and only **10/194** correct pointer targets at the notebook's 8% tolerance. The previous temporal model got **27/194** and the simple baseline **21/194**. Idle examples alone account for 552/949, or 58.17%, of this set. Falling loss alone is insufficient.

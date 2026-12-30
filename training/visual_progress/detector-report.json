@@ -1,0 +1,185 @@
+{
+  "sustain": {
+    "intervals": 5116,
+    "gains": 598,
+    "games": {
+      "a_dark_room": {
+        "intervals": 607,
+        "gains": 56,
+        "ranked_minutes": 26,
+        "one_class_minutes": 14,
+        "ranked_runs": 4,
+        "model": 0.622973833764275,
+        "motion": 0.7240369597722538,
+        "earlier": 0.5050059448313124
+      },
+      "bounce_back": {
+        "intervals": 627,
+        "gains": 9,
+        "ranked_minutes": 8,
+        "one_class_minutes": 32,
+        "ranked_runs": 4,
+        "model": 0.3531624199387357,
+        "motion": 0.6710682957393483,
+        "earlier": 0.3358030492898914
+      },
+      "canvas_td": {
+        "intervals": 546,
+        "gains": 162,
+        "ranked_minutes": 18,
+        "one_class_minutes": 22,
+        "ranked_runs": 4,
+        "model": 0.6436965760274584,
+        "motion": 0.6006344627594628,
+        "earlier": 0.4790635265469825
+      },
+      "g2048": {
+        "intervals": 675,
+        "gains": 105,
+        "ranked_minutes": 18,
+        "one_class_minutes": 22,
+        "ranked_runs": 4,
+        "model": 0.675426537095945,
+        "motion": 0.6254261053274212,
+        "earlier": 0.4696040527455001
+      },
+      "klondike": {
+        "intervals": 769,
+        "gains": 17,
+        "ranked_minutes": 11,
+        "one_class_minutes": 29,
+        "ranked_runs": 4,
+        "model": 0.8364418501318656,
+        "motion": 0.8353973168214655,
+        "earlier": 0.6469083247334021
+      },
+      "progress_knight": {
+        "intervals": 565,
+        "gains": 138,
+        "ranked_minutes": 39,
+        "one_class_minutes": 1,
+        "ranked_runs": 4,
+        "model": 0.7510717408877132,
+        "motion": 0.6978361940271663,
+        "earlier": 0.43872653696612024
+      },
+      "pulsegrid": {
+        "intervals": 574,
+        "gains": 70,
+        "ranked_minutes": 18,
+        "one_class_minutes": 22,
+        "ranked_runs": 4,
+        "model": 0.45345919801648965,
+        "motion": 0.7251727140529225,
+        "earlier": 0.5121907548470048
+      },
+      "zero_volt_x": {
+        "intervals": 753,
+        "gains": 41,
+        "ranked_minutes": 13,
+        "one_class_minutes": 27,
+        "ranked_runs": 4,
+        "model": 0.43129660014334936,
+        "motion": 0.6413927756468392,
+        "earlier": 0.5062400635784924
+      }
+    },
+    "games_ranked": 8,
+    "better_than_motion": 4,
+    "macro_auc": {
+      "model": 0.5959410945007291,
+      "motion": 0.69012060301836,
+      "earlier": 0.48669278169233826
+    }
+  },
+  "gym": {
+    "intervals": 395,
+    "gains": 211,
+    "games": {
+      "brick_breaker": {
+        "intervals": 41,
+        "gains": 14,
+        "ranked_minutes": 3,
+        "one_class_minutes": 0,
+        "ranked_runs": 3,
+        "model": 0.5654040404040405,
+        "motion": 0.574963924963925,
+        "earlier": 0.7527417027417028
+      },
+      "bubble_merge": {
+        "intervals": 51,
+        "gains": 51,
+        "ranked_minutes": 0,
+        "one_class_minutes": 3,
+        "ranked_runs": 0
+      },
+      "bullet_storm": {
+        "intervals": 51,
+        "gains": 23,
+        "ranked_minutes": 3,
+        "one_class_minutes": 0,
+        "ranked_runs": 3,
+        "model": 0.5420875420875421,
+        "motion": 0.6266835016835017,
+        "earlier": 0.6851851851851851
+      },
+      "fair_mines": {
+        "intervals": 51,
+        "gains": 16,
+        "ranked_minutes": 3,
+        "one_class_minutes": 0,
+        "ranked_runs": 3,
+        "model": 0.8846153846153846,
+        "motion": 0.7756410256410257,
+        "earlier": 0.9615384615384616
+      },
+      "falling_blocks": {
+        "intervals": 51,
+        "gains": 41,
+        "ranked_minutes": 2,
+        "one_class_minutes": 1,
+        "ranked_runs": 2,
+        "model": 0.42708333333333337,
+        "motion": 0.3993055555555556,
+        "earlier": 0.6284722222222222
+      },
+      "paddle_duel": {
+        "intervals": 48,
+        "gains": 2,
+        "ranked_minutes": 1,
+        "one_class_minutes": 2,
+        "ranked_runs": 1,
+        "model": 1.0,
+        "motion": 0.9285714285714286,
+        "earlier": 0.4642857142857143
+      },
+      "sunset_racer": {
+        "intervals": 51,
+        "gains": 44,
+        "ranked_minutes": 1,
+        "one_class_minutes": 2,
+        "ranked_runs": 1,
+        "model": 0.6285714285714286,
+        "motion": 0.6571428571428571,
+        "earlier": 1.0
+      },
+      "vector_rocks": {
+        "intervals": 51,
+        "gains": 20,
+        "ranked_minutes": 3,
+        "one_class_minutes": 0,
+        "ranked_runs": 3,
+        "model": 0.4945767195767195,
+        "motion": 0.5439153439153439,
+        "earlier": 0.6333333333333333
+      }
+    },
+    "games_ranked": 7,
+    "better_than_motion": 3,
+    "macro_auc": {
+      "model": 0.6489054926554926,
+      "motion": 0.6437462339248053,
+      "earlier": 0.7322223741866599
+    }
+  }
+}
