@@ -1,4 +1,5 @@
 """Kaggle practice collection only. No practice modules enter the submission."""
+from collections import Counter
 import csv
 from gga.game import Game
 from gga.protocol import EpisodeEnded

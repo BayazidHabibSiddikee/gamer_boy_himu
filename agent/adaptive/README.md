@@ -4,6 +4,8 @@
 
 | File | Purpose |
 |---|---|
+| [Open Jam calibration](jam_audit/calibrate.py) | Check the score readers on the 23 reserved games with idle and random inputs on Kaggle CPU. |
+| [Open Jam holdout](jam/gga-open-jam-holdout-v3.ipynb) | Compare the frozen V6 and V3 agents across those 23 games. Save the panel for an independent evaluation after development. |
 | [Quick Start Endurance V3](quick_sustain/gga-quick-start-endurance-v3.ipynb) | Compare V6 and Quick Start over 600 seconds on eight games with seeds 3671 and 3967. Allow 5 hours 20 minutes of gameplay plus startup and browser overhead. |
 | [Quick Start V3](quick_entry/gga-quick-start-v3.ipynb) | Private competition candidate. Four sample solvers and the Quick Start wrapper around V6 Qwen for other games. Saved without execution. |
 | [Gym Handoff](gym/gga-gym-handoff-v1.ipynb) | Compare the opening policies with one scripted Game Gym player on Kaggle CPU. |
@@ -17,6 +19,39 @@
 | [practice.py](practice.py) and [report.py](report.py) | Matched gameplay collection and per-game comparisons. |
 
 Each notebook's `kernel-metadata.json` describes its inputs. Use offline Kaggle RTX PRO 6000 sessions for the Qwen notebooks. Both endurance checks use about 5 hours 20 minutes of game time each, plus startup and browser overhead. To rebuild from the tracked V6 notebook, run `python3 agent/adaptive/build.py` at the repository root. This command assembles JSON only.
+
+Use [Quick Start Endurance version 2](https://www.kaggle.com/code/bayazidhs/gga-quick-start-endurance-v3/versions/2)
+or later. Version 1 omitted the collector's `Counter` import. The builder now
+checks for missing global names in notebook code and separately in each
+Python file it writes. This static check cannot verify runtime inputs or GPU
+behavior. All 17 code cells in the second quick save matched the local source.
+
+## Independent Open Jam comparison
+
+The [inventory](../../docs/gga-collection.csv) reserves the scored games in
+[Alex Chilton's Open Jam pack](https://www.kaggle.com/datasets/alexchilton/gga-open-jam-games-test-set)
+after excluding trivial games, Off-Line and Radius Raid. The 23 game keys
+matched the current registry. These games stay out of training. Keep their
+recordings private and check the individual game licenses before sharing.
+
+The [CPU calibration](https://www.kaggle.com/code/bayazidhs/gga-open-jam-calibration-v1)
+plays two minutes per game with no input and with the pack's random player.
+Both use browser seed 5101. Each random player starts with input seed 0.
+The job requests two browsers at a time and repeats both runs serially if
+either fails. It records all attempts in `calibration.json`. Check for missing
+readings, truncated episodes and changes from the published idle score.
+A random player can fail to start a game with a working reader.
+
+The [reserved GPU comparison](https://www.kaggle.com/code/bayazidhs/gga-open-jam-holdout-v3)
+is a private quick save. All 16 code cells matched the downloaded copy.
+It runs 92 episodes on seeds 5501 and 5801, alternating the order of V6
+and V3 within pairs. Allow 3 hours 4 minutes of game time, plus model
+startup and browser overhead. The player's inputs exclude game identity
+and score readings. Compare raw points within a game and count one outcome
+per game based on its mean paired difference. Review both seeds separately.
+Missing raw readings stay unresolved. Normalized results are secondary
+because the references are weak and different scores can both reach 1.
+The full ten-minute comparison measures sustained play separately.
 
 ## Sustain result
 

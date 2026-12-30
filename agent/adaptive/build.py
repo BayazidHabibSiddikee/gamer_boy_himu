@@ -1,5 +1,8 @@
 """Package standalone Kaggle notebooks. This only transforms source text."""
+import builtins
+import csv
 import json
+import symtable
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -28,6 +31,35 @@ def code(src):
 
 def md(src):
     return cell('markdown',src)
+
+
+def check_globals(cells):
+    """Catch names lost when a notebook omits a cell from the source agent."""
+    def check(source, name):
+        module = symtable.symtable(source, name, 'exec')
+        bound = set(dir(builtins)) | {'__file__'}
+        bound.update(s.get_name() for s in module.get_symbols()
+                     if s.is_imported() or s.is_assigned() or s.is_namespace())
+        pending, missing = [module], set()
+        while pending:
+            scope = pending.pop()
+            pending.extend(scope.get_children())
+            missing.update(s.get_name() for s in scope.get_symbols()
+                           if s.is_global() and s.is_referenced() and s.get_name() not in bound)
+        if missing:
+            raise ValueError(f'Unbound globals in {name}: {sorted(missing)}')
+
+    shared = []
+    for item in cells:
+        if item['cell_type'] != 'code':
+            continue
+        source = ''.join(item['source'])
+        if source.startswith('%%writefile '):
+            header, body = source.split('\n', 1)
+            check(body, header)
+        else:
+            shared.append(source)
+    check('\n'.join(shared), 'notebook')
 
 
 def core():
@@ -61,10 +93,12 @@ def build(practice, panel='confirmation'):
         'sustain': ('sustain', 'GGA Paired Sustain Check V1'),
         'handoff': ('handoff', 'GGA Opening Comparison V3'),
         'quick_sustain': ('quick_sustain', 'GGA Quick Start Endurance V3'),
+        'jam': ('jam', 'GGA Open Jam Holdout V3'),
     }
     long_run = panel == 'quick_sustain'
+    jam = panel == 'jam'
     quick_entry = not practice and panel == 'handoff'
-    use_v3 = panel == 'handoff' or long_run
+    use_v3 = panel == 'handoff' or long_run or jam
     if practice:
         directory, title = targets[panel]
     elif quick_entry:
@@ -80,8 +114,17 @@ def build(practice, panel='confirmation'):
 
 """
     if practice:
-        meta['dataset_sources'] = [*meta['dataset_sources'],'dabblingfrancis/gga-practice-pack-fixed']
-        if long_run:
+        pack = ('alexchilton/gga-open-jam-games-test-set' if jam
+                else 'dabblingfrancis/gga-practice-pack-fixed')
+        meta['dataset_sources'] = [*meta['dataset_sources'],pack]
+        if jam:
+            intro += """**Reserved games for a frozen candidate.** Compare the V6 generalist with the Quick Start V3 wrapper using the same model. Run only after checking [the reader calibration](https://www.kaggle.com/code/bayazidhs/gga-open-jam-calibration-v1) and completing the development comparisons. Each arm plays 23 games for 120 seconds on two seeds. Allow 3 hours 4 minutes of gameplay plus startup and browser overhead. Use an offline Kaggle RTX PRO 6000.
+
+Compare raw scores within each game. The reference policies are simple scripts, so both agents may hit the normalized ceiling. Read `paired.csv` alongside `summary.json`. Review missing readings and seed disagreements. Keep these games out of training. A two-minute comparison cannot establish ten-minute performance or a competition ranking.
+
+Games and readers come from [Alex Chilton's GGA Open Jam Games Test Set](https://www.kaggle.com/datasets/alexchilton/gga-open-jam-games-test-set). The pack has its own scoring and licenses. This private notebook does not submit to the competition.
+"""
+        elif long_run:
             intro += """**Full-length comparison for [Quick Start V3](https://www.kaggle.com/code/bayazidhs/gga-quick-start-v3).** Run on Kaggle RTX PRO 6000 with internet off. The model and gameplay code match the candidate. Both arms use Qwen and the same eight practice games as the earlier sustain run. Seeds 3671 and 3967 are fresh. Allow 5 hours 20 minutes of gameplay plus model startup and browser overhead.
 
 Check `summary.json` and `paired.csv` at ten minutes before interpreting `timing.json`. The timing report shows whether early leads last and how many automatic inputs occur after 75 seconds. Check that V3 still gains points in games that need restarts. This is a development comparison on familiar games. It cannot submit an entry.
@@ -131,7 +174,15 @@ The agent uses a vision-language model with an asynchronous planner and a fast c
 Adapted from [Bayazid's V6](https://www.kaggle.com/code/bayazidhs/gga-strong-generalist-candidate-v1/versions/6), derived from [Ertuğrul Özer's public notebook](https://www.kaggle.com/code/ozertuu/gga-agent-0-429). Upstream scores are historical results by their authors. The public baseline's credits and implementation notes follow in the appendix. Code changes here cover input parsing, control, planner feedback and evaluation. The spatial training experiment is separate.
 """
     cells = [md(intro)]
-    if practice:
+    if jam:
+        with (HERE.parents[1]/'docs/gga-collection.csv').open() as f:
+            games = sorted(r['game_key'] for r in csv.DictReader(f)
+                           if r['assignment']=='06 external reserve')
+        if len(games)!=23 or len(set(games))!=23:
+            raise ValueError('Unexpected Open Jam inventory')
+        cells += [md('## Fixed game and seed list'),
+                  code(f"GAME_IDS = {games!r}\nSEEDS = (5501, 5801)\nSECONDS = 120\nFRAME_SPACING = 4.0\n")]
+    elif practice:
         settings = (HERE/'settings.py').read_text()
         selected = 'sustain' if long_run else panel
         settings = change(settings, "PANEL = 'confirmation'", f"PANEL = '{selected}'")
@@ -141,17 +192,17 @@ Adapted from [Bayazid's V6](https://www.kaggle.com/code/bayazidhs/gga-strong-gen
                   code(settings)]
     cells += [md('## Offline runtime and model inputs'),code(CELLS[6])]
     if practice:
-        cells += [code((HERE/'install.py').read_text())]
+        cells += [code((HERE/('jam_install.py' if jam else 'install.py')).read_text())]
     cells += [md('## Start the model server\n\nThe server loads the offline weights in the background. Startup time counts against the budget.'),
               code(CELLS[8]), md('## Model interface'), code(CELLS[10]), md(CELLS[12]),
               code(core())]
-    if not (quick_entry or long_run):
+    if not (quick_entry or long_run or jam):
         cells += [md('## V2 · Decide whether a planned action is still valid\n\nThe planner can take several seconds. Compare the screen it saw with the current view before executing a turn. Treat a repeated route as a signal to replan. Movement by itself does not measure success.'),
                   code((HERE/'decision.py').read_text())]
     cells += [md('## Start screens and control options')]
     cells += [code(CELLS[i]) for i in range(14,19)]
     opener = CELLS[19]
-    if not (quick_entry or long_run):
+    if not (quick_entry or long_run or jam):
         opener = change(opener, 'MODEL_AGENT = QwenAgent', 'MODEL_AGENT = AdaptiveQwen')
     opener = change(opener, 'def __init__(self):','def __init__(self, model_cls=MODEL_AGENT):')
     opener = change(opener, 'self.gemma = MODEL_AGENT()', 'self.gemma = model_cls()')
@@ -164,11 +215,15 @@ Adapted from [Bayazid's V6](https://www.kaggle.com/code/bayazidhs/gga-strong-gen
             players = "PLAYERS = {'v6': (Agent, QwenAgent), 'v3': (QuickStartAgent, QwenAgent)}"
         else:
             players = "PLAYERS = {'v6': (Agent, QwenAgent), 'v2': (Agent, AdaptiveQwen)}"
+        collector = (HERE/'practice.py').read_text()
+        if jam:
+            collector = change(collector, "['scoring'].get('floor',0)", "['scoring']['idle']")
         cells += [code(players + '\n'),
                   md('## Collect paired gameplay\n\nEach arm uses the generalist, with titles and identifiers withheld. Reference values are used for reporting only.'),
-                  code((HERE/'practice.py').read_text()),
-                  md('## Compare raw values and normalized scores\n\nBoth seeds must improve on average. A gain driven entirely by one game is insufficient.'),
-                  code((HERE/'report.py').read_text())]
+                  code(collector),
+                  md('## Compare raw wins and identify clipped scores' if jam else
+                     '## Compare raw values and normalized scores\n\nBoth seeds must improve on average. A gain driven entirely by one game is insufficient.'),
+                  code((HERE/('jam_report.py' if jam else 'report.py')).read_text())]
         if long_run:
             timing = (HERE/'horizons/timing.py').read_text()
             timing, _ = timing.split("if __name__=='__main__':")
@@ -190,6 +245,7 @@ Adapted from [Bayazid's V6](https://www.kaggle.com/code/bayazidhs/gga-strong-gen
     if not RERUN and not ready:
         raise RuntimeError('Model failed to load before startup deadline. Inspect serve.log.')""")
         cells += [md('## Serve the competition agent'),code(serve)]
+    check_globals(cells)
     notebook = dict(nbformat=4,nbformat_minor=4,cells=cells,metadata={
         'kernelspec':dict(display_name='Python 3',language='python',name='python3'),
         'language_info':dict(name='python')})
@@ -205,3 +261,4 @@ if __name__=='__main__':
     build(True, 'handoff')
     build(False, 'handoff')
     build(True, 'quick_sustain')
+    build(True, 'jam')

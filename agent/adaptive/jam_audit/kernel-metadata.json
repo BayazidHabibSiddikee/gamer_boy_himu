@@ -1,0 +1,15 @@
+{
+  "id": "bayazidhs/gga-open-jam-calibration-v1",
+  "title": "GGA Open Jam Calibration V1",
+  "code_file": "calibrate.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "kernel_sources": [],
+  "dataset_sources": ["alexchilton/gga-open-jam-games-test-set"],
+  "competition_sources": ["generalist-gaming-agent"],
+  "model_sources": []
+}
