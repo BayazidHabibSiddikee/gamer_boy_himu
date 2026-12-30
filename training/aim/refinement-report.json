@@ -1,0 +1,87 @@
+{
+  "episodes": 32,
+  "clicks": 1069,
+  "games": {
+    "a_dark_room": {
+      "clicks": 333,
+      "noisy_px": 15.327122123294897,
+      "refined_px": 15.424093944652475,
+      "noisy_hit": 0.3033033033033033,
+      "refined_hit": 0.3213213213213213,
+      "exact_harmed": 0.10810810810810811,
+      "noisy_changed": 0.36036036036036034
+    },
+    "bounce_back": {
+      "clicks": 22,
+      "noisy_px": 12.137725101901657,
+      "refined_px": 11.834888034638835,
+      "noisy_hit": 0.4090909090909091,
+      "refined_hit": 0.5,
+      "exact_harmed": 0.13636363636363635,
+      "noisy_changed": 0.5909090909090909
+    },
+    "canvas_td": {
+      "clicks": 211,
+      "noisy_px": 15.660413638787103,
+      "refined_px": 15.754471544531535,
+      "noisy_hit": 0.27014218009478674,
+      "refined_hit": 0.2796208530805687,
+      "exact_harmed": 0.09004739336492891,
+      "noisy_changed": 0.25118483412322273
+    },
+    "g2048": {
+      "clicks": 54,
+      "noisy_px": 14.708335802755384,
+      "refined_px": 14.023375817030074,
+      "noisy_hit": 0.37037037037037035,
+      "refined_hit": 0.4074074074074074,
+      "exact_harmed": 0.0,
+      "noisy_changed": 0.14814814814814814
+    },
+    "klondike": {
+      "clicks": 29,
+      "noisy_px": 15.026846311698772,
+      "refined_px": 14.225376358375321,
+      "noisy_hit": 0.27586206896551724,
+      "refined_hit": 0.3793103448275862,
+      "exact_harmed": 0.06896551724137931,
+      "noisy_changed": 0.3103448275862069
+    },
+    "progress_knight": {
+      "clicks": 248,
+      "noisy_px": 15.612527700901637,
+      "refined_px": 16.13795129381995,
+      "noisy_hit": 0.29435483870967744,
+      "refined_hit": 0.3024193548387097,
+      "exact_harmed": 0.14516129032258066,
+      "noisy_changed": 0.5
+    },
+    "pulsegrid": {
+      "clicks": 139,
+      "noisy_px": 13.778448358161386,
+      "refined_px": 14.151906747625565,
+      "noisy_hit": 0.3381294964028777,
+      "refined_hit": 0.3237410071942446,
+      "exact_harmed": 0.07194244604316546,
+      "noisy_changed": 0.2517985611510791
+    },
+    "zero_volt_x": {
+      "clicks": 33,
+      "noisy_px": 15.837502771801958,
+      "refined_px": 15.026032631098746,
+      "noisy_hit": 0.24242424242424243,
+      "refined_hit": 0.24242424242424243,
+      "exact_harmed": 0.06060606060606061,
+      "noisy_changed": 0.24242424242424243
+    }
+  },
+  "no_clicks": [],
+  "macro": {
+    "noisy_px": 14.761115226162849,
+    "refined_px": 14.572262046471563,
+    "noisy_hit": 0.31295967617021053,
+    "refined_hit": 0.34453056638676005,
+    "exact_harmed": 0.08514930650623243,
+    "noisy_changed": 0.3318962580877938
+  }
+}
