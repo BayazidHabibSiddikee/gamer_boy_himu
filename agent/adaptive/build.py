@@ -73,7 +73,7 @@ def build(practice, panel='confirmation'):
     if practice:
         meta['dataset_sources'] = [*meta['dataset_sources'],'dabblingfrancis/gga-practice-pack-fixed']
         if panel == 'handoff':
-            intro += """**Compare V2 with V3 on Kaggle.** Both use the same adaptive Qwen policy. V3 allows up to three automatic start attempts when the first option is a key and six when it is a click. Automatic inputs stop once the model takes over. The comparison uses 14 previously studied games, two fresh seeds and 75 seconds per episode. Allow 70 minutes of game time plus startup. Use RTX PRO 6000 with internet off.
+            intro += """**Compare V6 with V3 on Kaggle.** Both use the original V6 Qwen policy. V3 allows up to three automatic start attempts when the first option is a key and six when it is a click. Automatic inputs stop once the model takes over. The comparison uses 14 previously studied games, two fresh seeds and 75 seconds per episode. Allow 70 minutes of game time plus startup. Use RTX PRO 6000 with internet off.
 
 Check `summary.json` for the score change and time to model control. Inspect `paired.csv` for each game's first gain, score and latency. A faster start alone does not establish a win. This notebook produces practice data only.
 
@@ -130,7 +130,7 @@ Adapted from [Bayazid's V6](https://www.kaggle.com/code/bayazidhs/gga-strong-gen
         if panel == 'handoff':
             cells += [md('## V3 · Hand control to the model earlier'),
                       code((HERE/'quick_start.py').read_text())]
-            players = "PLAYERS = {'v2': (Agent, AdaptiveQwen), 'v3': (QuickStartAgent, AdaptiveQwen)}"
+            players = "PLAYERS = {'v6': (Agent, QwenAgent), 'v3': (QuickStartAgent, QwenAgent)}"
         else:
             players = "PLAYERS = {'v6': (Agent, QwenAgent), 'v2': (Agent, AdaptiveQwen)}"
         cells += [code(players + '\n'),

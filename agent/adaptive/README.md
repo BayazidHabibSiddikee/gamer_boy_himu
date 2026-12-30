@@ -4,7 +4,7 @@
 
 | File | Purpose |
 |---|---|
-| [Opening comparison V3](handoff/gga-opening-comparison-v3.ipynb) | Compare V2 and [QuickStartAgent](quick_start.py) across 14 games with seeds 2741 and 3187. Both use AdaptiveQwen. Budget 70 minutes of gameplay plus startup. |
+| [Opening comparison V3](handoff/gga-opening-comparison-v3.ipynb) | Compare V6 and [QuickStartAgent](quick_start.py) across 14 games with seeds 2741 and 3187. Both use the V6 QwenAgent. Budget 70 minutes of gameplay plus startup. |
 | [Practice notebook](practice/gga-paired-practice-lab-v2.ipynb) | Run paired comparisons on Kaggle. Review `summary.json`, `paired.csv` and `episodes.json` in Output. |
 | [Sustain check](sustain/gga-paired-sustain-check-v1.ipynb) | Follow up the short confirmation with 600-second episodes on the same eight games and fresh seeds. This is a durability check, not an independent holdout. |
 | [Submission notebook](submission/gga-adaptive-generalist-v2.ipynb) | Offline agent for a Kaggle competition rerun. |
@@ -18,7 +18,7 @@ The notebooks are self-contained. Their corresponding `kernel-metadata.json` fil
 
 The [Kaggle sustain run](https://www.kaggle.com/code/bayazidhs/gga-paired-sustain-check-v1)
 completed 32 ten-minute episodes without errors. On the same eight games and
-two seeds, Adaptive V2 averaged 0.184 and V6 averaged 0.222. The mean paired
+two seeds, Adaptive V2 averaged 0.260 and V6 averaged 0.298. The mean paired
 delta was -0.0380. Large V2 losses on Zero Volt X and Pulsegrid outweighed its
 gains on Canvas TD. Keep V6 as the fallback. The score table is
 [`paired.csv`](../../docs/gga-sustain-v1-paired.csv).

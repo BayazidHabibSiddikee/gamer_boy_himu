@@ -1,6 +1,9 @@
 """Paired report, one vote per game regardless of the number of turns."""
 by_id = {(r['game'],r['seed'],r['arm']):r for r in records}
 control, candidate = PLAYERS
+expected = {(game, seed, arm) for game in GAME_IDS for seed in SEEDS for arm in PLAYERS}
+if set(by_id) != expected or len(records) != len(expected):
+    raise ValueError('Missing, duplicate or unexpected episodes in paired results')
 pairs = []
 for title in GAME_IDS:
     for seed in SEEDS:
@@ -26,7 +29,7 @@ for name in GAME_IDS:
     if None in values:
         print(f'{name:22} incomplete')
         continue
-    per_game[name] = round(float(np.mean(values)),6)
+    per_game[name] = float(np.mean(values))
     print(f'{name:22} {per_game[name]:+.4f}  {values}')
 complete = len(per_game)==len(GAME_IDS)
 summary = dict(complete=complete, control=control, candidate=candidate, seconds=SECONDS, seeds=SEEDS,
@@ -42,6 +45,11 @@ for arm in PLAYERS:
         later_probes=sum(r['later_probes'] for r in rows),
         episodes_with_gain=sum(r['first_gain_s'] is not None for r in rows))
 if complete:
+    summary['mean_score'] = {arm: float(np.mean([p[arm] for p in pairs])) for arm in PLAYERS}
+    summary['pair_outcomes'] = dict(
+        wins=sum(p['delta'] > 0 for p in pairs),
+        ties=sum(p['delta'] == 0 for p in pairs),
+        losses=sum(p['delta'] < 0 for p in pairs))
     gains = list(per_game.values())
     seed_delta = [np.mean([p['delta'] for p in pairs if p['seed']==s]) for s in SEEDS]
     # Even if one outlier is removed, does the direction of the gain survive?
