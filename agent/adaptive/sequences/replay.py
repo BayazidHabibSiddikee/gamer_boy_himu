@@ -53,4 +53,15 @@ def verify(folder):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('folder', type=Path)
-    print(json.dumps(verify(parser.parse_args().folder), indent=2))
+    parser.add_argument('--check', type=Path, help='Compare the full replay with a saved report')
+    args = parser.parse_args()
+    results = verify(args.folder)
+    if args.check is None:
+        print(json.dumps(results, indent=2))
+    else:
+        saved = json.loads(args.check.read_text())
+        changed = sorted(name for name in set(saved) | set(results)
+                         if saved.get(name) != results.get(name) or name not in results)
+        if changed:
+            raise SystemExit(f'Replay mismatch in {changed}')
+        print(f'Kaggle counts and replay fields verified for {len(results)} episodes.')

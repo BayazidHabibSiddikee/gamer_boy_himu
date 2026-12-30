@@ -81,6 +81,32 @@ and `normalized_complete` separately. Normalized results are secondary
 because the references are weak and different scores can both reach 1.
 The full ten-minute comparison measures sustained play separately.
 
+## Long key holds
+
+The [Kaggle sequence audit](https://www.kaggle.com/code/bayazidhs/gga-sequence-timing-v1/versions/2)
+exports sequence counts and a compressed archive of commands. To verify the
+[combined report](../../docs/gga-sequence-timing.json) from the repository root,
+place `sequence-timing.json` and `commands.jsonl.gz` in the same directory and run
+
+```sh
+python3 agent/adaptive/sequences/replay.py PATH_TO_DIRECTORY --check docs/gga-sequence-timing.json
+```
+
+The verifier recomputes the Kaggle counts before adding `holds` and
+`reminder_opportunities`. These fields estimate key activity from simple
+1.6-second commands. The recordings lack a full history of physical key events.
+Five of 32 episodes contained repeated requests spanning at least 20 seconds.
+On Zero Volt X seed 2369, V6 reached 190 points at 33 seconds. Repeated Z requests
+spanned 132.2 to 599.8 seconds. That timing cannot explain the initial stall.
+
+[Key Hold Comparison V4](https://www.kaggle.com/code/bayazidhs/gga-key-hold-comparison-v4)
+is a private GPU draft. It compares V6 and V4 on Zero Volt X and Bounce Back
+over three fresh seeds, totaling two hours of game time. V4 checks the live held
+keys and current input program. It reminds the planner after 20 seconds and
+at most once per minute thereafter during the same hold. Check `reminder_times`
+in `episodes.json` before attributing a score change to this intervention.
+The two games were selected from earlier results and require broader follow-up.
+
 ## Sustain result
 
 The [Kaggle sustain run](https://www.kaggle.com/code/bayazidhs/gga-paired-sustain-check-v1)
