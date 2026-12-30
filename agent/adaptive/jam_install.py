@@ -14,6 +14,8 @@ if set(GAME_IDS) != eligible or len(GAME_IDS) != 23:
     raise RuntimeError('The current pack differs from the preselected 23 games.')
 for name in GAME_IDS:
     scale = jam_games[name]['scoring']
+    if any(scale[key] != value for key,value in JAM_SCALES[name].items()):
+        raise ValueError(f'Open Jam calibration changed for {name}')
     if (jam_games[name]['published'] or name not in extra_games.readers.READERS
             or scale['direction'] != 'maximize' or scale['reference'] <= scale['idle']):
         raise ValueError(f'Check reader, score scale and metadata for {name}')

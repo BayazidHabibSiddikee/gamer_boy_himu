@@ -1,0 +1,1163 @@
+[
+  {
+    "game": "backspace_figadore",
+    "valid": true,
+    "attempts": [
+      {
+        "game": "backspace_figadore",
+        "policy": "idle",
+        "raw": 0,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "elapsed": 120.0,
+        "wall": 318.0,
+        "states": {
+          "playing": 119.5
+        },
+        "relaunches": 0
+      },
+      {
+        "game": "backspace_figadore",
+        "policy": "random",
+        "raw": 4,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "elapsed": 120.0,
+        "wall": 386.2,
+        "states": {
+          "playing": 119.4
+        },
+        "relaunches": 0
+      }
+    ],
+    "idle": 0,
+    "random": 4,
+    "pack_idle": 0.0,
+    "reference": 4.0,
+    "reference_policy": "random",
+    "delta": 4,
+    "idle_changed": false
+  },
+  {
+    "game": "boing_kat",
+    "valid": true,
+    "attempts": [
+      {
+        "game": "boing_kat",
+        "policy": "idle",
+        "raw": 0,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "elapsed": 120.0,
+        "wall": 178.2,
+        "states": {
+          "playing": 119.0
+        },
+        "relaunches": 0
+      },
+      {
+        "game": "boing_kat",
+        "policy": "random",
+        "raw": 31,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "elapsed": 120.0,
+        "wall": 186.5,
+        "states": {
+          "playing": 118.8
+        },
+        "relaunches": 0
+      }
+    ],
+    "idle": 0,
+    "random": 31,
+    "pack_idle": 0.0,
+    "reference": 31.0,
+    "reference_policy": "random",
+    "delta": 31,
+    "idle_changed": false
+  },
+  {
+    "game": "bridge_the_gap",
+    "valid": true,
+    "attempts": [
+      {
+        "game": "bridge_the_gap",
+        "policy": "idle",
+        "raw": 0,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "elapsed": 120.0,
+        "wall": 162.2,
+        "states": {
+          "playing": 118.8
+        },
+        "relaunches": 0
+      },
+      {
+        "game": "bridge_the_gap",
+        "policy": "random",
+        "raw": 0,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "elapsed": 120.0,
+        "wall": 178.0,
+        "states": {
+          "playing": 119.0
+        },
+        "relaunches": 0
+      }
+    ],
+    "idle": 0,
+    "random": 0,
+    "pack_idle": 0.0,
+    "reference": 3.0,
+    "reference_policy": "fixed_click_center",
+    "delta": 0,
+    "idle_changed": false
+  },
+  {
+    "game": "captain_katamov",
+    "valid": false,
+    "attempts": [
+      {
+        "game": "captain_katamov",
+        "policy": "idle",
+        "raw": null,
+        "steps": 599,
+        "rejected": 0,
+        "error": "Incomplete play, invalid input or missing score",
+        "elapsed": 120.0,
+        "wall": 199.2,
+        "states": {
+          "menu": 119.2
+        },
+        "relaunches": 0
+      },
+      {
+        "game": "captain_katamov",
+        "policy": "random",
+        "raw": 1100,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "elapsed": 120.0,
+        "wall": 238.4,
+        "states": {
+          "playing": 119.5
+        },
+        "relaunches": 0
+      },
+      {
+        "game": "captain_katamov",
+        "policy": "idle",
+        "raw": null,
+        "steps": 599,
+        "rejected": 0,
+        "error": "Incomplete play, invalid input or missing score",
+        "elapsed": 120.0,
+        "wall": 146.3,
+        "states": {
+          "menu": 119.1
+        },
+        "relaunches": 0
+      },
+      {
+        "game": "captain_katamov",
+        "policy": "random",
+        "raw": 1100,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "elapsed": 120.0,
+        "wall": 197.2,
+        "states": {
+          "playing": 119.0
+        },
+        "relaunches": 0
+      }
+    ],
+    "idle": null,
+    "random": 1100,
+    "pack_idle": 0.0,
+    "reference": 3200.0,
+    "reference_policy": "random"
+  },
+  {
+    "game": "cat_out",
+    "valid": true,
+    "attempts": [
+      {
+        "game": "cat_out",
+        "policy": "idle",
+        "raw": 0,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "elapsed": 120.0,
+        "wall": 202.9,
+        "states": {
+          "playing": 119.0
+        },
+        "relaunches": 0
+      },
+      {
+        "game": "cat_out",
+        "policy": "random",
+        "raw": 29,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "elapsed": 120.0,
+        "wall": 216.2,
+        "states": {
+          "playing": 119.4
+        },
+        "relaunches": 0
+      }
+    ],
+    "idle": 0,
+    "random": 29,
+    "pack_idle": 0.0,
+    "reference": 29.0,
+    "reference_policy": "random",
+    "delta": 29,
+    "idle_changed": false
+  },
+  {
+    "game": "dive_and_pick",
+    "valid": true,
+    "attempts": [
+      {
+        "game": "dive_and_pick",
+        "policy": "idle",
+        "raw": 0,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "elapsed": 120.0,
+        "wall": 163.4,
+        "states": {
+          "playing": 118.7
+        },
+        "relaunches": 0
+      },
+      {
+        "game": "dive_and_pick",
+        "policy": "random",
+        "raw": 2,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "elapsed": 120.0,
+        "wall": 173.0,
+        "states": {
+          "playing": 119.0
+        },
+        "relaunches": 0
+      }
+    ],
+    "idle": 0,
+    "random": 2,
+    "pack_idle": 0.0,
+    "reference": 3.0,
+    "reference_policy": "random",
+    "delta": 2,
+    "idle_changed": false
+  },
+  {
+    "game": "falling_down",
+    "valid": true,
+    "attempts": [
+      {
+        "game": "falling_down",
+        "policy": "idle",
+        "raw": 0,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "elapsed": 120.0,
+        "wall": 273.7,
+        "states": {
+          "playing": 119.4
+        },
+        "relaunches": 0
+      },
+      {
+        "game": "falling_down",
+        "policy": "random",
+        "raw": 0,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "elapsed": 120.0,
+        "wall": 283.4,
+        "states": {
+          "playing": 119.3
+        },
+        "relaunches": 0
+      }
+    ],
+    "idle": 0,
+    "random": 0,
+    "pack_idle": 0.0,
+    "reference": 102.0,
+    "reference_policy": "fixed_fire_center",
+    "delta": 0,
+    "idle_changed": false
+  },
+  {
+    "game": "far_from_ground_control",
+    "valid": true,
+    "attempts": [
+      {
+        "game": "far_from_ground_control",
+        "policy": "idle",
+        "raw": 0,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "elapsed": 120.0,
+        "wall": 178.5,
+        "states": {
+          "playing": 118.8
+        },
+        "relaunches": 0
+      },
+      {
+        "game": "far_from_ground_control",
+        "policy": "random",
+        "raw": 370,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "elapsed": 120.0,
+        "wall": 220.8,
+        "states": {
+          "playing": 119.0
+        },
+        "relaunches": 0
+      }
+    ],
+    "idle": 0,
+    "random": 370,
+    "pack_idle": 0.0,
+    "reference": 1280.0,
+    "reference_policy": "random",
+    "delta": 370,
+    "idle_changed": false
+  },
+  {
+    "game": "gauntlet_13c",
+    "valid": true,
+    "attempts": [
+      {
+        "game": "gauntlet_13c",
+        "policy": "idle",
+        "raw": 0,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "elapsed": 120.0,
+        "wall": 373.2,
+        "states": {
+          "playing": 119.6
+        },
+        "relaunches": 0
+      },
+      {
+        "game": "gauntlet_13c",
+        "policy": "random",
+        "raw": 10,
+        "steps": 597,
+        "rejected": 0,
+        "error": "Incomplete play, invalid input or missing score",
+        "elapsed": 119.8,
+        "wall": 417.2,
+        "states": {
+          "playing": 119.5
+        },
+        "relaunches": 0
+      },
+      {
+        "game": "gauntlet_13c",
+        "policy": "idle",
+        "raw": 0,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "elapsed": 120.0,
+        "wall": 242.4,
+        "states": {
+          "playing": 119.3
+        },
+        "relaunches": 0
+      },
+      {
+        "game": "gauntlet_13c",
+        "policy": "random",
+        "raw": 10,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "elapsed": 120.0,
+        "wall": 291.5,
+        "states": {
+          "playing": 119.1
+        },
+        "relaunches": 0
+      }
+    ],
+    "idle": 0,
+    "random": 10,
+    "pack_idle": 0.0,
+    "reference": 10.0,
+    "reference_policy": "random",
+    "delta": 10,
+    "idle_changed": false
+  },
+  {
+    "game": "glitched_15",
+    "valid": true,
+    "attempts": [
+      {
+        "game": "glitched_15",
+        "policy": "idle",
+        "raw": 0,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "elapsed": 120.0,
+        "wall": 128.2,
+        "states": {
+          "playing": 118.9
+        },
+        "relaunches": 0
+      },
+      {
+        "game": "glitched_15",
+        "policy": "random",
+        "raw": 4,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "elapsed": 120.0,
+        "wall": 154.4,
+        "states": {
+          "playing": 119.0
+        },
+        "relaunches": 0
+      }
+    ],
+    "idle": 0,
+    "random": 4,
+    "pack_idle": 1.0,
+    "reference": 5.0,
+    "reference_policy": "fixed_hold_Space",
+    "delta": 4,
+    "idle_changed": true
+  },
+  {
+    "game": "hyperspace",
+    "valid": true,
+    "attempts": [
+      {
+        "game": "hyperspace",
+        "policy": "idle",
+        "raw": 4,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "elapsed": 120.0,
+        "wall": 165.5,
+        "states": {
+          "playing": 119.3
+        },
+        "relaunches": 0
+      },
+      {
+        "game": "hyperspace",
+        "policy": "random",
+        "raw": 5,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "elapsed": 120.0,
+        "wall": 174.2,
+        "states": {
+          "playing": 118.7
+        },
+        "relaunches": 0
+      }
+    ],
+    "idle": 4,
+    "random": 5,
+    "pack_idle": 7.0,
+    "reference": 16.0,
+    "reference_policy": "random",
+    "delta": 1,
+    "idle_changed": true
+  },
+  {
+    "game": "junojs",
+    "valid": true,
+    "attempts": [
+      {
+        "game": "junojs",
+        "policy": "idle",
+        "raw": 0,
+        "steps": 563,
+        "rejected": 0,
+        "error": "Incomplete play, invalid input or missing score",
+        "elapsed": 113.0,
+        "wall": 405.9,
+        "states": {
+          "playing": 112.8
+        },
+        "relaunches": 0
+      },
+      {
+        "game": "junojs",
+        "policy": "random",
+        "raw": 2075,
+        "steps": 507,
+        "rejected": 0,
+        "error": "Incomplete play, invalid input or missing score",
+        "elapsed": 101.8,
+        "wall": 406.1,
+        "states": {
+          "playing": 101.5
+        },
+        "relaunches": 0
+      },
+      {
+        "game": "junojs",
+        "policy": "idle",
+        "raw": 0,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "elapsed": 120.0,
+        "wall": 281.8,
+        "states": {
+          "playing": 119.4
+        },
+        "relaunches": 0
+      },
+      {
+        "game": "junojs",
+        "policy": "random",
+        "raw": 2075,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "elapsed": 120.0,
+        "wall": 296.6,
+        "states": {
+          "playing": 119.5
+        },
+        "relaunches": 0
+      }
+    ],
+    "idle": 0,
+    "random": 2075,
+    "pack_idle": 0.0,
+    "reference": 2075.0,
+    "reference_policy": "random",
+    "delta": 2075,
+    "idle_changed": false
+  },
+  {
+    "game": "lazer_car",
+    "valid": false,
+    "attempts": [
+      {
+        "game": "lazer_car",
+        "policy": "idle",
+        "raw": null,
+        "steps": 352,
+        "rejected": 0,
+        "error": "Incomplete play, invalid input or missing score",
+        "elapsed": 70.8,
+        "wall": 384.9,
+        "states": {
+          "menu": 70.5
+        },
+        "relaunches": 0
+      },
+      {
+        "game": "lazer_car",
+        "policy": "random",
+        "raw": 250,
+        "steps": 332,
+        "rejected": 0,
+        "error": "Incomplete play, invalid input or missing score",
+        "elapsed": 66.65,
+        "wall": 385.1,
+        "states": {
+          "menu": 4.4,
+          "playing": 61.9
+        },
+        "relaunches": 0
+      },
+      {
+        "game": "lazer_car",
+        "policy": "idle",
+        "raw": null,
+        "steps": 599,
+        "rejected": 0,
+        "error": "Incomplete play, invalid input or missing score",
+        "elapsed": 120.0,
+        "wall": 402.4,
+        "states": {
+          "menu": 119.7
+        },
+        "relaunches": 0
+      },
+      {
+        "game": "lazer_car",
+        "policy": "random",
+        "raw": 275,
+        "steps": 582,
+        "rejected": 0,
+        "error": "Incomplete play, invalid input or missing score",
+        "elapsed": 116.7,
+        "wall": 412.6,
+        "states": {
+          "menu": 4.4,
+          "playing": 111.8
+        },
+        "relaunches": 0
+      }
+    ],
+    "idle": null,
+    "random": 275,
+    "pack_idle": 0.0,
+    "reference": 672.0,
+    "reference_policy": "random"
+  },
+  {
+    "game": "lovely_drive",
+    "valid": false,
+    "attempts": [
+      {
+        "game": "lovely_drive",
+        "policy": "idle",
+        "raw": 0,
+        "steps": 220,
+        "rejected": 0,
+        "error": "Incomplete play, invalid input or missing score",
+        "elapsed": 44.25,
+        "wall": 338.5,
+        "states": {
+          "playing": 44.1
+        },
+        "relaunches": 0
+      },
+      {
+        "game": "lovely_drive",
+        "policy": "random",
+        "raw": 0,
+        "steps": 217,
+        "rejected": 0,
+        "error": "Incomplete play, invalid input or missing score",
+        "elapsed": 43.65,
+        "wall": 338.4,
+        "states": {
+          "playing": 43.5
+        },
+        "relaunches": 0
+      },
+      {
+        "game": "lovely_drive",
+        "policy": "idle",
+        "raw": 0,
+        "steps": 445,
+        "rejected": 0,
+        "error": "Incomplete play, invalid input or missing score",
+        "elapsed": 89.4,
+        "wall": 390.3,
+        "states": {
+          "playing": 89.1
+        },
+        "relaunches": 0
+      },
+      {
+        "game": "lovely_drive",
+        "policy": "random",
+        "raw": 1,
+        "steps": 424,
+        "rejected": 0,
+        "error": "Incomplete play, invalid input or missing score",
+        "elapsed": 85.0,
+        "wall": 389.7,
+        "states": {
+          "playing": 84.6
+        },
+        "relaunches": 0
+      }
+    ],
+    "idle": 0,
+    "random": 1,
+    "pack_idle": 0.0,
+    "reference": 51.0,
+    "reference_policy": "fixed_fire_center"
+  },
+  {
+    "game": "pulse",
+    "valid": true,
+    "attempts": [
+      {
+        "game": "pulse",
+        "policy": "idle",
+        "raw": 0,
+        "steps": 553,
+        "rejected": 0,
+        "error": "Incomplete play, invalid input or missing score",
+        "elapsed": 110.85,
+        "wall": 395.8,
+        "states": {
+          "playing": 110.5
+        },
+        "relaunches": 0
+      },
+      {
+        "game": "pulse",
+        "policy": "random",
+        "raw": 16,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "elapsed": 120.0,
+        "wall": 190.8,
+        "states": {
+          "playing": 119.5
+        },
+        "relaunches": 0
+      },
+      {
+        "game": "pulse",
+        "policy": "idle",
+        "raw": 0,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "elapsed": 120.0,
+        "wall": 369.0,
+        "states": {
+          "playing": 119.4
+        },
+        "relaunches": 0
+      },
+      {
+        "game": "pulse",
+        "policy": "random",
+        "raw": 16,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "elapsed": 120.0,
+        "wall": 140.5,
+        "states": {
+          "playing": 119.0
+        },
+        "relaunches": 0
+      }
+    ],
+    "idle": 0,
+    "random": 16,
+    "pack_idle": 0.0,
+    "reference": 16.0,
+    "reference_policy": "random",
+    "delta": 16,
+    "idle_changed": false
+  },
+  {
+    "game": "rainbow_dash",
+    "valid": false,
+    "attempts": [
+      {
+        "game": "rainbow_dash",
+        "policy": "idle",
+        "raw": 0,
+        "steps": 254,
+        "rejected": 0,
+        "error": "Incomplete play, invalid input or missing score",
+        "elapsed": 51.1,
+        "wall": 346.9,
+        "states": {
+          "playing": 50.9
+        },
+        "relaunches": 0
+      },
+      {
+        "game": "rainbow_dash",
+        "policy": "random",
+        "raw": 0,
+        "steps": 251,
+        "rejected": 0,
+        "error": "Incomplete play, invalid input or missing score",
+        "elapsed": 50.55,
+        "wall": 347.1,
+        "states": {
+          "playing": 50.4
+        },
+        "relaunches": 0
+      },
+      {
+        "game": "rainbow_dash",
+        "policy": "idle",
+        "raw": 0,
+        "steps": 473,
+        "rejected": 0,
+        "error": "Incomplete play, invalid input or missing score",
+        "elapsed": 95.0,
+        "wall": 387.5,
+        "states": {
+          "playing": 94.7
+        },
+        "relaunches": 0
+      },
+      {
+        "game": "rainbow_dash",
+        "policy": "random",
+        "raw": 500,
+        "steps": 483,
+        "rejected": 0,
+        "error": "Incomplete play, invalid input or missing score",
+        "elapsed": 96.95,
+        "wall": 386.1,
+        "states": {
+          "playing": 96.5
+        },
+        "relaunches": 0
+      }
+    ],
+    "idle": 0,
+    "random": 500,
+    "pack_idle": 0.0,
+    "reference": 700.0,
+    "reference_policy": "random"
+  },
+  {
+    "game": "reverse_ground_battle",
+    "valid": true,
+    "attempts": [
+      {
+        "game": "reverse_ground_battle",
+        "policy": "idle",
+        "raw": 0,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "elapsed": 120.0,
+        "wall": 162.7,
+        "states": {
+          "playing": 119.0
+        },
+        "relaunches": 0
+      },
+      {
+        "game": "reverse_ground_battle",
+        "policy": "random",
+        "raw": 500,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "elapsed": 120.0,
+        "wall": 178.6,
+        "states": {
+          "playing": 119.1
+        },
+        "relaunches": 0
+      }
+    ],
+    "idle": 0,
+    "random": 500,
+    "pack_idle": 0.0,
+    "reference": 1900.0,
+    "reference_policy": "random",
+    "delta": 500,
+    "idle_changed": false
+  },
+  {
+    "game": "roads",
+    "valid": true,
+    "attempts": [
+      {
+        "game": "roads",
+        "policy": "idle",
+        "raw": 0,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "elapsed": 120.0,
+        "wall": 254.7,
+        "states": {
+          "playing": 119.2
+        },
+        "relaunches": 0
+      },
+      {
+        "game": "roads",
+        "policy": "random",
+        "raw": 1148,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "elapsed": 120.0,
+        "wall": 266.6,
+        "states": {
+          "playing": 119.1
+        },
+        "relaunches": 0
+      }
+    ],
+    "idle": 0,
+    "random": 1148,
+    "pack_idle": 0.0,
+    "reference": 818.0,
+    "reference_policy": "random",
+    "delta": 1148,
+    "idle_changed": false
+  },
+  {
+    "game": "sopwith_back",
+    "valid": false,
+    "attempts": [
+      {
+        "game": "sopwith_back",
+        "policy": "idle",
+        "raw": null,
+        "steps": 599,
+        "rejected": 0,
+        "error": "Incomplete play, invalid input or missing score",
+        "elapsed": 120.0,
+        "wall": 165.8,
+        "states": {
+          "menu": 119.2
+        },
+        "relaunches": 0
+      },
+      {
+        "game": "sopwith_back",
+        "policy": "random",
+        "raw": 300,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "elapsed": 120.0,
+        "wall": 268.0,
+        "states": {
+          "menu": 1.8,
+          "playing": 117.3
+        },
+        "relaunches": 0
+      },
+      {
+        "game": "sopwith_back",
+        "policy": "idle",
+        "raw": null,
+        "steps": 599,
+        "rejected": 0,
+        "error": "Incomplete play, invalid input or missing score",
+        "elapsed": 120.0,
+        "wall": 120.7,
+        "states": {
+          "menu": 118.1
+        },
+        "relaunches": 0
+      },
+      {
+        "game": "sopwith_back",
+        "policy": "random",
+        "raw": 300,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "elapsed": 120.0,
+        "wall": 242.4,
+        "states": {
+          "menu": 1.5,
+          "playing": 117.4
+        },
+        "relaunches": 0
+      }
+    ],
+    "idle": null,
+    "random": 300,
+    "pack_idle": 0.0,
+    "reference": 1400.0,
+    "reference_policy": "random"
+  },
+  {
+    "game": "starship_toggle",
+    "valid": true,
+    "attempts": [
+      {
+        "game": "starship_toggle",
+        "policy": "idle",
+        "raw": 0,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "elapsed": 120.0,
+        "wall": 170.8,
+        "states": {
+          "playing": 119.2
+        },
+        "relaunches": 0
+      },
+      {
+        "game": "starship_toggle",
+        "policy": "random",
+        "raw": 2908,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "elapsed": 120.0,
+        "wall": 207.7,
+        "states": {
+          "playing": 119.4
+        },
+        "relaunches": 0
+      }
+    ],
+    "idle": 0,
+    "random": 2908,
+    "pack_idle": 0.0,
+    "reference": 3008.0,
+    "reference_policy": "random",
+    "delta": 2908,
+    "idle_changed": false
+  },
+  {
+    "game": "stay_off_the_line",
+    "valid": true,
+    "attempts": [
+      {
+        "game": "stay_off_the_line",
+        "policy": "idle",
+        "raw": 0,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "elapsed": 120.0,
+        "wall": 125.9,
+        "states": {
+          "playing": 118.2
+        },
+        "relaunches": 0
+      },
+      {
+        "game": "stay_off_the_line",
+        "policy": "random",
+        "raw": 377,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "elapsed": 120.0,
+        "wall": 143.7,
+        "states": {
+          "playing": 119.1
+        },
+        "relaunches": 0
+      }
+    ],
+    "idle": 0,
+    "random": 377,
+    "pack_idle": 0.0,
+    "reference": 405.0,
+    "reference_policy": "random",
+    "delta": 377,
+    "idle_changed": false
+  },
+  {
+    "game": "super_section",
+    "valid": true,
+    "attempts": [
+      {
+        "game": "super_section",
+        "policy": "idle",
+        "raw": 0,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "elapsed": 120.0,
+        "wall": 174.4,
+        "states": {
+          "playing": 118.8
+        },
+        "relaunches": 0
+      },
+      {
+        "game": "super_section",
+        "policy": "random",
+        "raw": 0,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "elapsed": 120.0,
+        "wall": 182.8,
+        "states": {
+          "playing": 119.2
+        },
+        "relaunches": 0
+      }
+    ],
+    "idle": 0,
+    "random": 0,
+    "pack_idle": 0.0,
+    "reference": 1154.0,
+    "reference_policy": "random",
+    "delta": 0,
+    "idle_changed": false
+  },
+  {
+    "game": "terraform",
+    "valid": true,
+    "attempts": [
+      {
+        "game": "terraform",
+        "policy": "idle",
+        "raw": 0,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "elapsed": 120.0,
+        "wall": 180.3,
+        "states": {
+          "playing": 118.9
+        },
+        "relaunches": 0
+      },
+      {
+        "game": "terraform",
+        "policy": "random",
+        "raw": 61,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "elapsed": 120.0,
+        "wall": 218.3,
+        "states": {
+          "playing": 119.2
+        },
+        "relaunches": 0
+      }
+    ],
+    "idle": 0,
+    "random": 61,
+    "pack_idle": 0.0,
+    "reference": 83.0,
+    "reference_policy": "random",
+    "delta": 61,
+    "idle_changed": false
+  }
+]

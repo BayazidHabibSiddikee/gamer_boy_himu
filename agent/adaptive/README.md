@@ -4,7 +4,7 @@
 
 | File | Purpose |
 |---|---|
-| [Open Jam calibration](jam_audit/calibrate.py) | Check the score readers on the 23 reserved games with idle and random inputs on Kaggle CPU. |
+| [Open Jam calibration](jam_audit/calibrate.py) | Recheck the five initially unresolved games. [All 23 results](../../docs/gga-jam-calibration.csv) are from Kaggle CPU. |
 | [Open Jam holdout](jam/gga-open-jam-holdout-v3.ipynb) | Compare the frozen V6 and V3 agents across those 23 games. Save the panel for an independent evaluation after development. |
 | [Quick Start Endurance V3](quick_sustain/gga-quick-start-endurance-v3.ipynb) | Compare V6 and Quick Start over 600 seconds on eight games with seeds 3671 and 3967. Allow 5 hours 20 minutes of gameplay plus startup and browser overhead. |
 | [Quick Start V3](quick_entry/gga-quick-start-v3.ipynb) | Private competition candidate. Four sample solvers and the Quick Start wrapper around V6 Qwen for other games. Saved without execution. |
@@ -34,19 +34,42 @@ after excluding trivial games, Off-Line and Radius Raid. The 23 game keys
 matched the current registry. These games stay out of training. Keep their
 recordings private and check the individual game licenses before sharing.
 
-The [CPU calibration](https://www.kaggle.com/code/bayazidhs/gga-open-jam-calibration-v1)
-plays two minutes per game with no input and with the pack's random player.
-Both use browser seed 5101. Each random player starts with input seed 0.
-The job requests two browsers at a time and repeats both runs serially if
-either fails. It records all attempts in `calibration.json`. Check for missing
-readings, truncated episodes and changes from the published idle score.
-A random player can fail to start a game with a working reader.
+The [first CPU run](https://www.kaggle.com/code/bayazidhs/gga-open-jam-calibration-v1/versions/1)
+played two minutes per game with no input and with the pack's random player.
+Both used browser seed 5101 and the random player used input seed 0.
+The [first report](../../docs/gga-jam-calibration-v1.json) includes all
+attempts and serial retries. Its source is in commit `ca2e206`. Eighteen
+games returned two valid raw scores. The [second run](https://www.kaggle.com/code/bayazidhs/gga-open-jam-calibration-v1/versions/2)
+repeated both policies on each of the five unresolved games, one browser
+at a time with a 1,200-second wall limit. All ten [recheck episodes](../../docs/gga-jam-calibration-v2.json)
+finished with no rejected actions, relaunches or timeouts.
 
-The [reserved GPU comparison, version 2](https://www.kaggle.com/code/bayazidhs/gga-open-jam-holdout-v3/versions/2)
-is a private quick save. All 16 code cells matched the downloaded copy.
-It runs 92 episodes on seeds 5501 and 5801, alternating the order of V6
-and V3 within pairs. Allow 3 hours 4 minutes of game time, plus model
-startup and browser overhead. The player's inputs exclude game identity
+The [combined table](../../docs/gga-jam-calibration.csv) retains the first
+18 pairs and replaces only the five unresolved pairs. All 46 selected
+episodes reached 120 game seconds. Twenty games had two raw readings,
+with random input ahead in 17 and tied in three. Captain Katamov, Lazer Car
+and Sopwith Back stayed on the menu when idle and earned a normalized zero
+without a raw score. Seven random runs reached or exceeded the pack's
+reference. Idle play scored 0 versus the published 1 on Glitched 15 and
+4 versus 7 on Hyperspace. These observations check the scoring process.
+Neither Qwen policy has played this panel.
+
+The two private GPU notebooks use [seed 5501](https://www.kaggle.com/code/bayazidhs/gga-open-jam-holdout-v3/versions/3)
+and [seed 5801](https://www.kaggle.com/code/bayazidhs/gga-open-jam-holdout-v3-seed-5801/versions/1).
+Both are quick saves. All 16 code cells and inputs in each matched the
+downloaded copy. They reverse play order across seeds. Each notebook runs
+46 episodes totaling 92 minutes of game time. The [per-game allowances](jam_plan.py)
+use the slower final measurement from the first calibration, extrapolated
+to two minutes, plus 30% and 140 seconds rounded up to whole minutes.
+They total 6.6 hours per notebook before model startup and notebook overhead.
+This is a budget, not a prediction of GPU performance.
+
+Build the second seed with `python3 agent/adaptive/build.py --second-seed-dir /dev/shm/gga-jam-seed-5801`.
+After both GPU runs, use `python3 agent/adaptive/jam_plan.py seed5501/episodes.json seed5801/episodes.json --output combined`.
+The merger checks the game, policy, seed and duration of the 92 records.
+Only the combined report has `both_seeds` set to true.
+
+The player's inputs exclude game identity
 and score readings. Compare raw points within a game and count one outcome
 per game based on its mean paired difference. Review both seeds separately.
 Missing raw readings stay unresolved. When the reader records menu time,

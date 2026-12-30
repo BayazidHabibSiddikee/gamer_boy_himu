@@ -1,6 +1,5 @@
 """Package standalone Kaggle notebooks. This only transforms source text."""
 import builtins
-import csv
 import json
 import symtable
 from pathlib import Path
@@ -87,7 +86,7 @@ def core():
     return src
 
 
-def build(practice, panel='confirmation'):
+def build(practice, panel='confirmation', *, second_seed_dir=None):
     targets = {
         'confirmation': ('practice', 'GGA Paired Practice Lab V2'),
         'sustain': ('sustain', 'GGA Paired Sustain Check V1'),
@@ -105,8 +104,12 @@ def build(practice, panel='confirmation'):
         directory, title = 'quick_entry', 'GGA Quick Start V3'
     else:
         directory, title = 'submission', 'GGA Adaptive Generalist V2'
+    if second_seed_dir is not None:
+        if not jam:
+            raise ValueError('Only Open Jam uses a separate run per seed')
+        title += ' Seed 5801'
     slug = title.lower().replace(' ','-')
-    folder = HERE/directory
+    folder = HERE/directory if second_seed_dir is None else second_seed_dir
     folder.mkdir(exist_ok=True)
     meta = dict(META, id='bayazidhs/'+slug, title=title, code_file=slug+'.ipynb')
     meta.pop('docker_image',None)
@@ -118,7 +121,13 @@ def build(practice, panel='confirmation'):
                 else 'dabblingfrancis/gga-practice-pack-fixed')
         meta['dataset_sources'] = [*meta['dataset_sources'],pack]
         if jam:
-            intro += """**Reserved games for a frozen candidate.** Compare the V6 generalist with the Quick Start V3 wrapper using the same model. Run only after checking [the reader calibration](https://www.kaggle.com/code/bayazidhs/gga-open-jam-calibration-v1) and completing the development comparisons. Each arm plays 23 games for 120 seconds on two seeds. Allow 3 hours 4 minutes of gameplay plus startup and browser overhead. Use an offline Kaggle RTX PRO 6000.
+            from jam_plan import jam_plan, SEEDS, SECONDS
+            games, scales, limits = jam_plan()
+            seed_index = int(second_seed_dir is not None)
+            seed = SEEDS[seed_index]
+            intro += f"""**Reserved games for a frozen candidate, seed {seed}.** Compare the V6 generalist with the Quick Start V3 wrapper using the same model. Run after reviewing [the reader calibration](https://www.kaggle.com/code/bayazidhs/gga-open-jam-calibration-v1) and the development comparisons. Each arm plays 23 games for 120 seconds. Allow 92 minutes of game time plus startup and browser overhead. The sum of the per-episode time limits is {2*sum(limits.values())/3600:.1f} hours. Use an offline Kaggle RTX PRO 6000.
+
+The other notebook runs seed {SEEDS[1-seed_index]} in the opposite order. The individual reports each cover one seed. Use the two saved `episodes.json` files with `agent/adaptive/jam_plan.py` for the combined decision.
 
 Compare raw scores within each game. The reference policies are simple scripts, so both agents may hit the normalized ceiling. Read `paired.csv` alongside `summary.json`. Review missing readings and seed disagreements. Keep these games out of training. A two-minute comparison cannot establish ten-minute performance or a competition ranking.
 
@@ -175,13 +184,10 @@ Adapted from [Bayazid's V6](https://www.kaggle.com/code/bayazidhs/gga-strong-gen
 """
     cells = [md(intro)]
     if jam:
-        with (HERE.parents[1]/'docs/gga-collection.csv').open() as f:
-            games = sorted(r['game_key'] for r in csv.DictReader(f)
-                           if r['assignment']=='06 external reserve')
-        if len(games)!=23 or len(set(games))!=23:
-            raise ValueError('Unexpected Open Jam inventory')
         cells += [md('## Fixed game and seed list'),
-                  code(f"GAME_IDS = {games!r}\nSEEDS = (5501, 5801)\nSECONDS = 120\nFRAME_SPACING = 4.0\n")]
+                  code(f"GAME_IDS = {games!r}\nSEEDS = ({seed},)\nSEED_INDEX = {seed_index}\n"
+                       f"SECONDS = {SECONDS}\nFRAME_SPACING = 4.0\nWALL_LIMITS = {limits!r}\n"
+                       f"JAM_SCALES = {scales!r}\n")]
     elif practice:
         settings = (HERE/'settings.py').read_text()
         selected = 'sustain' if long_run else panel
@@ -216,16 +222,20 @@ Adapted from [Bayazid's V6](https://www.kaggle.com/code/bayazidhs/gga-strong-gen
         else:
             players = "PLAYERS = {'v6': (Agent, QwenAgent), 'v2': (Agent, AdaptiveQwen)}"
         collector = (HERE/'practice.py').read_text()
+        report = (HERE/('jam_report.py' if jam else 'report.py')).read_text()
         if jam:
+            collector = change(collector, 'SECONDS*2 + 70', 'WALL_LIMITS[game_id]')
+            collector = change(collector, '(i+j)%2', '(i+SEED_INDEX)%2')
             collector = change(collector, "['scoring'].get('floor',0)", "['scoring']['idle']")
             collector = change(collector, 'row.update(raw=game.best_value,',
                                "row.update(states=stats.get('state_s') or {}, raw=game.best_value,")
+            report += "\nwrite_jam_report(records, PLAYERS, GAME_IDS, SEEDS, SECONDS, JAM_SCALES, WORKING_DIR)\n"
         cells += [code(players + '\n'),
                   md('## Collect paired gameplay\n\nEach arm uses the generalist, with titles and identifiers withheld. Reference values are used for reporting only.'),
                   code(collector),
                   md('## Compare raw wins and identify clipped scores' if jam else
                      '## Compare raw values and normalized scores\n\nBoth seeds must improve on average. A gain driven entirely by one game is insufficient.'),
-                  code((HERE/('jam_report.py' if jam else 'report.py')).read_text())]
+                  code(report)]
         if long_run:
             timing = (HERE/'horizons/timing.py').read_text()
             timing, _ = timing.split("if __name__=='__main__':")
@@ -257,6 +267,10 @@ Adapted from [Bayazid's V6](https://www.kaggle.com/code/bayazidhs/gga-strong-gen
 
 
 if __name__=='__main__':
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--second-seed-dir', type=Path, help='Also build Open Jam seed 5801 here')
+    options = parser.parse_args()
     build(False)
     build(True)
     build(True, 'sustain')
@@ -264,3 +278,5 @@ if __name__=='__main__':
     build(False, 'handoff')
     build(True, 'quick_sustain')
     build(True, 'jam')
+    if options.second_seed_dir:
+        build(True, 'jam', second_seed_dir=options.second_seed_dir)

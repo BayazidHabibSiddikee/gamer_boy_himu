@@ -1,0 +1,243 @@
+[
+  {
+    "game": "captain_katamov",
+    "completed": true,
+    "valid": false,
+    "attempts": [
+      {
+        "game": "captain_katamov",
+        "policy": "idle",
+        "raw": null,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "normalized": 0.0,
+        "elapsed": 120.0,
+        "wall": 161.6,
+        "states": {
+          "menu": 118.9
+        },
+        "wall_capped_s": null,
+        "relaunches": 0,
+        "reading": "menu_only"
+      },
+      {
+        "game": "captain_katamov",
+        "policy": "random",
+        "raw": 1100,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "normalized": 0.34375,
+        "elapsed": 120.0,
+        "wall": 208.0,
+        "states": {
+          "playing": 119.2
+        },
+        "wall_capped_s": null,
+        "relaunches": 0,
+        "reading": "scored"
+      }
+    ],
+    "idle": null,
+    "random": 1100,
+    "pack_idle": 0.0,
+    "reference": 3200.0,
+    "reference_policy": "random",
+    "normalized_delta": 0.34375
+  },
+  {
+    "game": "sopwith_back",
+    "completed": true,
+    "valid": false,
+    "attempts": [
+      {
+        "game": "sopwith_back",
+        "policy": "idle",
+        "raw": null,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "normalized": 0.0,
+        "elapsed": 120.0,
+        "wall": 125.3,
+        "states": {
+          "menu": 118.8
+        },
+        "wall_capped_s": null,
+        "relaunches": 0,
+        "reading": "menu_only"
+      },
+      {
+        "game": "sopwith_back",
+        "policy": "random",
+        "raw": 300,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "normalized": 0.21428571428571427,
+        "elapsed": 120.0,
+        "wall": 252.6,
+        "states": {
+          "menu": 1.6,
+          "playing": 117.4
+        },
+        "wall_capped_s": null,
+        "relaunches": 0,
+        "reading": "scored"
+      }
+    ],
+    "idle": null,
+    "random": 300,
+    "pack_idle": 0.0,
+    "reference": 1400.0,
+    "reference_policy": "random",
+    "normalized_delta": 0.21428571428571427
+  },
+  {
+    "game": "lazer_car",
+    "completed": true,
+    "valid": false,
+    "attempts": [
+      {
+        "game": "lazer_car",
+        "policy": "idle",
+        "raw": null,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "normalized": 0.0,
+        "elapsed": 120.0,
+        "wall": 439.9,
+        "states": {
+          "menu": 119.8
+        },
+        "wall_capped_s": null,
+        "relaunches": 0,
+        "reading": "menu_only"
+      },
+      {
+        "game": "lazer_car",
+        "policy": "random",
+        "raw": 275,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "normalized": 0.40922619047619047,
+        "elapsed": 120.0,
+        "wall": 465.7,
+        "states": {
+          "menu": 4.4,
+          "playing": 115.2
+        },
+        "wall_capped_s": null,
+        "relaunches": 0,
+        "reading": "scored"
+      }
+    ],
+    "idle": null,
+    "random": 275,
+    "pack_idle": 0.0,
+    "reference": 672.0,
+    "reference_policy": "random",
+    "normalized_delta": 0.40922619047619047
+  },
+  {
+    "game": "lovely_drive",
+    "completed": true,
+    "valid": true,
+    "attempts": [
+      {
+        "game": "lovely_drive",
+        "policy": "idle",
+        "raw": 0,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "normalized": 0.0,
+        "elapsed": 120.0,
+        "wall": 584.4,
+        "states": {
+          "playing": 119.8
+        },
+        "wall_capped_s": null,
+        "relaunches": 0,
+        "reading": "scored"
+      },
+      {
+        "game": "lovely_drive",
+        "policy": "random",
+        "raw": 1,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "normalized": 0.0196078431372549,
+        "elapsed": 120.0,
+        "wall": 600.7,
+        "states": {
+          "playing": 119.6
+        },
+        "wall_capped_s": null,
+        "relaunches": 0,
+        "reading": "scored"
+      }
+    ],
+    "idle": 0,
+    "random": 1,
+    "pack_idle": 0.0,
+    "reference": 51.0,
+    "reference_policy": "fixed_fire_center",
+    "normalized_delta": 0.0196078431372549,
+    "delta": 1,
+    "idle_changed": false
+  },
+  {
+    "game": "rainbow_dash",
+    "completed": true,
+    "valid": true,
+    "attempts": [
+      {
+        "game": "rainbow_dash",
+        "policy": "idle",
+        "raw": 0,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "normalized": 0.0,
+        "elapsed": 120.0,
+        "wall": 561.1,
+        "states": {
+          "playing": 119.6
+        },
+        "wall_capped_s": null,
+        "relaunches": 0,
+        "reading": "scored"
+      },
+      {
+        "game": "rainbow_dash",
+        "policy": "random",
+        "raw": 500,
+        "steps": 599,
+        "rejected": 0,
+        "error": null,
+        "normalized": 0.7142857142857143,
+        "elapsed": 120.0,
+        "wall": 555.8,
+        "states": {
+          "playing": 119.8
+        },
+        "wall_capped_s": null,
+        "relaunches": 0,
+        "reading": "scored"
+      }
+    ],
+    "idle": 0,
+    "random": 500,
+    "pack_idle": 0.0,
+    "reference": 700.0,
+    "reference_policy": "random",
+    "normalized_delta": 0.7142857142857143,
+    "delta": 500,
+    "idle_changed": false
+  }
+]

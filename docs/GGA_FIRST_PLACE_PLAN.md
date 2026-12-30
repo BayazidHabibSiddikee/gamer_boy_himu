@@ -12,13 +12,20 @@ The [opening audit](gga-opening-audit.csv) covers 80 earlier episodes. In 32 of 
 
 ## What has to improve
 
-At the December 30, 2026 UTC check, Kaggle's public leaderboard listed **Bayazid HS** in position **1,033**. The top three scores were **0.588, 0.575 and 0.521**. Our best [V6](https://www.kaggle.com/code/bayazidhs/gga-strong-generalist-candidate-v1) submission scored **0.379**, leaving a **0.142** gap to third place. The score in a public notebook's title belongs to its author.
+At the December 30, 2026 15:36 UTC check, Kaggle's public leaderboard listed **Bayazid HS** in position **1,056**. The top three scores were **0.588, 0.575 and 0.538**. Our best [V6](https://www.kaggle.com/code/bayazidhs/gga-strong-generalist-candidate-v1) submission scored **0.379**, leaving a **0.159** gap to third place. The score in a public notebook's title belongs to its author.
 
-Kaggle scores each game from 0 to 1. The four sample games can contribute at most **0.250** to the 16-game public mean. Even with perfect sample scores, matching the leader would take an average of **0.451** on the other 12 public games. Matching third would take **0.361**. For example, the leader's target is (16 × 0.588 − 4) ÷ 12. The **16 different private games** alone determine the final rank. No practice pack reveals that rank.
+Kaggle scores each game from 0 to 1. The four sample games can contribute at most **0.250** to the 16-game public mean. Even with perfect sample scores, matching the leader would take an average of **0.451** on the other 12 public games. Matching third would take **0.384**. For example, the leader's target is (16 × 0.588 − 4) ÷ 12. The **16 different private games** alone determine the final rank. No practice pack reveals that rank.
 
 The first priority is getting off the start screen, finding the controls and making progress in a wide variety of games. The next priority is making better decisions after the first point. Resolve timeouts and invalid controls before investing in larger models.
 
 ### Current comparison status
+
+Both Kaggle CPU runs completed the [Open Jam calibration](gga-jam-calibration.csv).
+The selected 46 episodes each reached 120 seconds. Seven random runs matched
+or beat the pack's reference, so compare raw scores within each game.
+The GPU evaluation now uses separate notebooks per seed to accommodate
+slower games. The [run and merge instructions](../agent/adaptive/README.md#independent-open-jam-comparison)
+cover both notebooks. No Open Jam model result is available yet.
 
 **December 30 update.** The [scripted player comparison](../agent/adaptive/README.md#scripted-player-results)
 on Kaggle CPU completed **16 pairs** with V3 ahead in 10, tied in 5 and behind in 1.
