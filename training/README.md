@@ -374,3 +374,9 @@ The original report overwrote the first Bubble Merge episode with the second,
 showing 0/299. The epoch log counted both episodes (0/598). The corrected
 [builder](kaggle-gym-action-v1/build.py) aggregates by game and checks the
 validation count against the packed rows. The macro score is unchanged.
+
+### Progress forecasting
+
+The [progress model](progress/README.md) trained on Kaggle CPU using the
+32 ten-minute practice recordings. Its ability to predict a new best score
+on unseen games was close to chance. Keep it out of live decisions.

@@ -1,0 +1,67 @@
+{
+  "episodes": 32,
+  "blocks": 624,
+  "gains": 172,
+  "games": {
+    "a_dark_room": {
+      "blocks": 77,
+      "gains": 22,
+      "ranked_runs": 4,
+      "auc": 0.5430618686868687,
+      "motion_auc": 0.3600574945887446
+    },
+    "bounce_back": {
+      "blocks": 78,
+      "gains": 6,
+      "ranked_runs": 4,
+      "auc": 0.28335160818713445,
+      "motion_auc": 0.7739400584795322
+    },
+    "canvas_td": {
+      "blocks": 77,
+      "gains": 35,
+      "ranked_runs": 4,
+      "auc": 0.3490537240537241,
+      "motion_auc": 0.7786019536019536
+    },
+    "g2048": {
+      "blocks": 77,
+      "gains": 16,
+      "ranked_runs": 4,
+      "auc": 0.46119791666666665,
+      "motion_auc": 0.49159722222222224
+    },
+    "klondike": {
+      "blocks": 80,
+      "gains": 10,
+      "ranked_runs": 4,
+      "auc": 0.51953125,
+      "motion_auc": 0.32339638157894735
+    },
+    "progress_knight": {
+      "blocks": 77,
+      "gains": 56,
+      "ranked_runs": 4,
+      "auc": 0.6321924603174603,
+      "motion_auc": 0.41676587301587303
+    },
+    "pulsegrid": {
+      "blocks": 79,
+      "gains": 14,
+      "ranked_runs": 4,
+      "auc": 0.5479626225490196,
+      "motion_auc": 0.24682291666666664
+    },
+    "zero_volt_x": {
+      "blocks": 79,
+      "gains": 13,
+      "ranked_runs": 4,
+      "auc": 0.5338952850877193,
+      "motion_auc": 0.4787006578947368
+    }
+  },
+  "auc": 0.4837808419435742,
+  "motion_auc": 0.4837353197560846,
+  "games_ranked": 8,
+  "runs_ranked": 32
+}
