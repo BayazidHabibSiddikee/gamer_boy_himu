@@ -19,12 +19,14 @@ def play_practice(game_id, seed, arm):
     os.environ['GGA_SEED'] = str(seed)
     random.seed(seed)
     np.random.seed(seed)
-    player = StartStepAgent(model_cls=AdaptiveQwen if arm == 'v2' else QwenAgent)
+    wrapper, model_cls = PLAYERS[arm]
+    player = wrapper(model_cls=model_cls)
     game = Game(game_id)
     floor = practice_games()[game_id]['scoring'].get('floor',0)
     delays, modes, rejected = [], Counter(), 0
     row = dict(game=game_id, seed=seed, arm=arm, seconds=SECONDS, raw=None,
-               normalized=None, first_gain_s=None, error=None)
+               normalized=None, first_gain_s=None, first_model_s=None,
+               opening_inputs=0, later_probes=0, error=None)
     prefix = f'{game_id}-{seed}-{arm}'
     dest = WORKING_DIR / 'episodes' / prefix
     dest.mkdir(parents=True, exist_ok=True)
@@ -46,7 +48,13 @@ def play_practice(game_id, seed, arm):
             before = player.gemma.steps
             act = player.step(obs, tools)
             delay = time.monotonic()-started
-            mode = player.gemma.mode if player.gemma.steps != before else 'opening_or_keep'
+            used_model = player.gemma.steps != before
+            mode = player.gemma.mode if used_model else 'opening_or_keep'
+            if used_model and row['first_model_s'] is None:
+                row['first_model_s'] = obs.elapsed_s
+            if not used_model and act.tool != 'skip':
+                field = 'opening_inputs' if row['first_model_s'] is None else 'later_probes'
+                row[field] += 1
             outcome = game.handle_tool(act.tool,act.params)
             if outcome.get('error') == 'episode is stopped':
                 break
@@ -98,12 +106,16 @@ def collect():
     records = []
     for j,seed in enumerate(SEEDS):
         for i,game_id in enumerate(GAME_IDS):
-            arms = ('v6','v2') if (i+j)%2==0 else ('v2','v6')
+            arms = tuple(PLAYERS)
+            if (i+j)%2:
+                arms = arms[::-1]
             for arm in arms:
                 row = play_practice(game_id, seed, arm)
                 records.append(row)
                 print(f"{game_id:20} {seed} {arm}  best={row['raw']}  "
-                      f"score={row['normalized']}  p95={row['p95_s']}  error={row['error']}",flush=True)
+                      f"score={row['normalized']}  first_model_s={row['first_model_s']}  "
+                      f"probes={row['opening_inputs']}+{row['later_probes']}  "
+                      f"p95={row['p95_s']}  error={row['error']}",flush=True)
                 (WORKING_DIR/'episodes.json').write_text(json.dumps(records,indent=2))
             if all(r['error'] for r in records[-2:]) and len(records)>=4 and all(
                     r['error'] for r in records[-4:]):

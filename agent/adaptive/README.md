@@ -4,6 +4,7 @@
 
 | File | Purpose |
 |---|---|
+| [Opening comparison V3](handoff/gga-opening-comparison-v3.ipynb) | Compare V2 and [QuickStartAgent](quick_start.py) across 14 games with seeds 2741 and 3187. Both use AdaptiveQwen. Budget 70 minutes of gameplay plus startup. |
 | [Practice notebook](practice/gga-paired-practice-lab-v2.ipynb) | Run paired comparisons on Kaggle. Review `summary.json`, `paired.csv` and `episodes.json` in Output. |
 | [Sustain check](sustain/gga-paired-sustain-check-v1.ipynb) | Follow up the short confirmation with 600-second episodes on the same eight games and fresh seeds. This is a durability check, not an independent holdout. |
 | [Submission notebook](submission/gga-adaptive-generalist-v2.ipynb) | Offline agent for a Kaggle competition rerun. |
@@ -12,6 +13,26 @@
 | [practice.py](practice.py) and [report.py](report.py) | Matched gameplay collection and per-game comparisons. |
 
 The notebooks are self-contained. Their corresponding `kernel-metadata.json` files describe the inputs. Use an offline Kaggle RTX PRO 6000 session for the practice and submission notebooks. The sustain check uses about 5 hours 20 minutes of game time, plus startup and browser overhead. To rebuild from the tracked V6 notebook after editing the Python sources, run `python3 agent/adaptive/build.py` at the repository root. This command assembles JSON only and does not train a model.
+
+## Opening comparison
+
+The [trace audit](../../docs/gga-opening-audit.csv) covers 80 episodes from
+Paired Practice Lab versions 1 to 3. Versions 1 and 2 repeat the same games
+and seeds. The first step outside `opening_or_keep` marks the handoff.
+Only non-skip actions in that mode count as automatic inputs. The wait
+column adds time from each `turn-wait` to the following observation.
+
+In 32 episodes the model waited 10.2 seconds while the wrapper sent 25
+inputs. In all eight Radius Raid episodes the handoff followed the sixth
+click at 2.8 seconds. V3 keeps the center click when the opening sequence
+starts with clicks, and gives key sequences up to three attempts. Once Qwen
+takes over it handles future menus. This could slow down restarts on some games.
+
+Use the paired raw scores and first gain alongside timing in `paired.csv`.
+The new traces include time to model control, initial inputs and later
+automatic inputs. The practice and sustain notebooks on GitHub include this
+instrumentation for future runs. Earlier Kaggle versions used the original
+recorder. Use commit `e47c77e` for the exact sustain V1 source.
 
 ## Source notices
 

@@ -1,4 +1,4 @@
-"""Package two standalone Kaggle notebooks. This only transforms source text."""
+"""Package standalone Kaggle notebooks. This only transforms source text."""
 import json
 from pathlib import Path
 
@@ -56,10 +56,14 @@ def core():
 
 
 def build(practice, panel='confirmation'):
-    title = ('GGA Paired Sustain Check V1' if panel == 'sustain' else
-             'GGA Paired Practice Lab V2') if practice else 'GGA Adaptive Generalist V2'
+    targets = {
+        'confirmation': ('practice', 'GGA Paired Practice Lab V2'),
+        'sustain': ('sustain', 'GGA Paired Sustain Check V1'),
+        'handoff': ('handoff', 'GGA Opening Comparison V3'),
+    }
+    directory, title = targets[panel] if practice else ('submission', 'GGA Adaptive Generalist V2')
     slug = title.lower().replace(' ','-')
-    folder = HERE/('sustain' if panel == 'sustain' else 'practice') if practice else HERE/'submission'
+    folder = HERE/directory
     folder.mkdir(exist_ok=True)
     meta = dict(META, id='bayazidhs/'+slug, title=title, code_file=slug+'.ipynb')
     meta.pop('docker_image',None)
@@ -68,7 +72,14 @@ def build(practice, panel='confirmation'):
 """
     if practice:
         meta['dataset_sources'] = [*meta['dataset_sources'],'dabblingfrancis/gga-practice-pack-fixed']
-        if panel == 'sustain':
+        if panel == 'handoff':
+            intro += """**Compare V2 with V3 on Kaggle.** Both use the same adaptive Qwen policy. V3 allows up to three automatic start attempts when the first option is a key and six when it is a click. Automatic inputs stop once the model takes over. The comparison uses 14 previously studied games, two fresh seeds and 75 seconds per episode. Allow 70 minutes of game time plus startup. Use RTX PRO 6000 with internet off.
+
+Check `summary.json` for the score change and time to model control. Inspect `paired.csv` for each game's first gain, score and latency. A faster start alone does not establish a win. This notebook produces practice data only.
+
+Practice data from [Francis's fixed pack](https://www.kaggle.com/datasets/dabblingfrancis/gga-practice-pack-fixed), based on [teddybrown414](https://www.kaggle.com/datasets/teddybrown414/gga-practice-pack). Keep gameplay exports private while reviewing each game's license.
+"""
+        elif panel == 'sustain':
             intro += """**Long-play follow-up check.** Select RTX PRO 6000, leave internet off and choose Save Version → Save & Run All. No Hugging Face secret is needed. This notebook never submits to the competition.
 
 It runs the same eight games used in the short confirmation, with two fresh seeds and both policies for 600 seconds per episode. That is 5 hours 20 minutes of game time, plus model startup and browser overhead. This checks whether short-run gains persist through full episodes. These are follow-up games, not an independent holdout.
@@ -99,8 +110,7 @@ Adapted from [Bayazid's V6](https://www.kaggle.com/code/bayazidhs/gga-strong-gen
     cells = [md(intro)]
     if practice:
         settings = (HERE/'settings.py').read_text()
-        if panel == 'sustain':
-            settings = settings.replace("PANEL = 'confirmation'", "PANEL = 'sustain'", 1)
+        settings = change(settings, "PANEL = 'confirmation'", f"PANEL = '{panel}'")
         cells += [md('## 1 · Configure the collection\n\nCheck the printed panel and game count before interpreting results.'),
                   code(settings)]
     cells += [md('## Offline runtime and model inputs'),code(CELLS[6])]
@@ -117,7 +127,13 @@ Adapted from [Bayazid's V6](https://www.kaggle.com/code/bayazidhs/gga-strong-gen
     opener = change(opener, 'self.gemma = MODEL_AGENT()', 'self.gemma = model_cls()')
     cells += [code(opener)]
     if practice:
-        cells += [code('StartStepAgent = Agent\n'),
+        if panel == 'handoff':
+            cells += [md('## V3 · Hand control to the model earlier'),
+                      code((HERE/'quick_start.py').read_text())]
+            players = "PLAYERS = {'v2': (Agent, AdaptiveQwen), 'v3': (QuickStartAgent, AdaptiveQwen)}"
+        else:
+            players = "PLAYERS = {'v6': (Agent, QwenAgent), 'v2': (Agent, AdaptiveQwen)}"
+        cells += [code(players + '\n'),
                   md('## Collect paired gameplay\n\nEach arm uses the generalist, with titles and identifiers withheld. Reference values are used for reporting only.'),
                   code((HERE/'practice.py').read_text()),
                   md('## Compare raw values and normalized scores\n\nBoth seeds must improve on average. A gain driven entirely by one game is insufficient.'),
@@ -144,3 +160,4 @@ if __name__=='__main__':
     build(False)
     build(True)
     build(True, 'sustain')
+    build(True, 'handoff')
