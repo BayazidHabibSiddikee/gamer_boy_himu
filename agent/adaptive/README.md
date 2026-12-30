@@ -14,6 +14,15 @@
 
 The notebooks are self-contained. Their corresponding `kernel-metadata.json` files describe the inputs. Use an offline Kaggle RTX PRO 6000 session for the practice and submission notebooks. The sustain check uses about 5 hours 20 minutes of game time, plus startup and browser overhead. To rebuild from the tracked V6 notebook after editing the Python sources, run `python3 agent/adaptive/build.py` at the repository root. This command assembles JSON only and does not train a model.
 
+## Sustain result
+
+The [Kaggle sustain run](https://www.kaggle.com/code/bayazidhs/gga-paired-sustain-check-v1)
+completed 32 ten-minute episodes without errors. On the same eight games and
+two seeds, Adaptive V2 averaged 0.184 and V6 averaged 0.222. The mean paired
+delta was -0.0380. Large V2 losses on Zero Volt X and Pulsegrid outweighed its
+gains on Canvas TD. Keep V6 as the fallback. The score table is
+[`paired.csv`](../../docs/gga-sustain-v1-paired.csv).
+
 ## Opening comparison
 
 The [trace audit](../../docs/gga-opening-audit.csv) covers 80 episodes from

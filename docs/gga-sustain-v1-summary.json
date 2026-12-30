@@ -1,0 +1,35 @@
+{
+  "complete": true,
+  "seconds": 600,
+  "seeds": [
+    2027,
+    2369
+  ],
+  "games": [
+    "g2048",
+    "zero_volt_x",
+    "bounce_back",
+    "canvas_td",
+    "a_dark_room",
+    "progress_knight",
+    "klondike",
+    "pulsegrid"
+  ],
+  "per_game_delta": {
+    "g2048": -0.01325,
+    "zero_volt_x": -0.272875,
+    "bounce_back": -0.0005,
+    "canvas_td": 0.174,
+    "a_dark_room": 0.3,
+    "progress_knight": -0.01,
+    "klondike": 0.009615,
+    "pulsegrid": -0.49106
+  },
+  "pairs": 16,
+  "mean_delta": -0.03800875,
+  "seed_deltas": [
+    -0.08888301282051281,
+    0.012865608974358973
+  ],
+  "recommendation": "Keep V6 for now"
+}
