@@ -1,0 +1,18 @@
+{
+  "id": "bayazidhs/gga-sample-check-v1",
+  "title": "GGA Sample Check V1",
+  "code_file": "gga-sample-check-v1.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "generalist-gaming-agent"
+  ],
+  "model_sources": []
+}

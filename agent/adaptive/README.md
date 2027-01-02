@@ -4,6 +4,9 @@
 
 | File | Purpose |
 |---|---|
+| [Qwen Game Gym V1](qwen_gym/gga-qwen-game-gym-v1.ipynb) | Compare V6 with Quick Start V3 using actual Qwen decisions on eight Game Gym games. |
+| [Sample check](samples/gga-sample-check-v1.ipynb) | Play the four published games for ten minutes each on Kaggle CPU with the same dispatcher as the competition notebook. |
+| [Motion prediction](../../training/lead/README.md) | Train and evaluate a separate moving-target predictor on Kaggle. |
 | [Open Jam calibration](jam_audit/calibrate.py) | Recheck the five initially unresolved games. [All 23 results](../../docs/gga-jam-calibration.csv) are from Kaggle CPU. |
 | [Open Jam holdout](jam/gga-open-jam-holdout-v3.ipynb) | Compare the frozen V6 and V3 agents across those 23 games. Save the panel for an independent evaluation after development. |
 | [Quick Start Endurance V3](quick_sustain/gga-quick-start-endurance-v3.ipynb) | Compare V6 and Quick Start over 600 seconds on eight games with seeds 3671 and 3967. Allow 5 hours 20 minutes of gameplay plus startup and browser overhead. |
@@ -25,6 +28,29 @@ or later. Version 1 omitted the collector's `Counter` import. The builder now
 checks for missing global names in notebook code and separately in each
 Python file it writes. This static check cannot verify runtime inputs or GPU
 behavior. All 17 code cells in the second quick save matched the local source.
+
+## Qwen evaluation on Game Gym
+
+[Version 2](https://www.kaggle.com/code/bayazidhs/gga-qwen-game-gym-v1/versions/2)
+plays 32 two-minute rounds. Both arms use the same Qwen actor and background
+planner. Only the opening wrapper differs. Each of eight games starts with
+seeds 6407 and 6551, alternating the order of play. Browser randomness uses
+the requested seed. Generation and delivery times can vary. The opening
+metric records the first step in Qwen's decision loop. The replies field
+counts completed, nonempty actor responses separately from planner calls.
+
+The recorder strips identifiers, keeps scores out of the observations and
+exports paired.csv, episodes.json and summary.json. Check raw differences
+within each game. Some normalized scores reach the practice cap even when
+raw points differ. A missing raw reading leaves the pair unresolved.
+An episode failure excludes both players in that pair. Keep recordings
+private. The separate [sample check](https://www.kaggle.com/code/bayazidhs/gga-sample-check-v1)
+tests the public solver path without loading Qwen.
+
+Rebuild with `python3 agent/adaptive/build_qwen_gym.py` and
+`python3 agent/adaptive/build_samples.py`. Run
+`python3 agent/adaptive/test_comparisons.py` for reporting and code checks.
+These commands only handle source text and synthetic report records.
 
 ## Independent Open Jam comparison
 
