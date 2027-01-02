@@ -1,4 +1,4 @@
-"""Kaggle-only sample diagnostics. All four solvers match the saved Qwen submission."""
+"""Private Kaggle diagnostics. Inspect the visible displays of the four published games."""
 import time
 from collections import Counter
 import numpy as np
@@ -6,14 +6,17 @@ from solvers.dispatch import Agent as Dispatch
 from gga.protocol import EpisodeEnded
 from gga.game import Game
 
+
 def check_game(player, name, seed):
     os.environ.update(GGA_SEED=str(seed))
-    row = dict(game=name, seed=seed, minutes=10, rejected=0,
-               times={}, first_point=None, error=None)
+    row = dict(game=name,seed=seed,seconds=SECONDS,rejected=0,error=None)
     game = Game(name)
-    tools_used, latency = Counter(), []
+    tools_used, latency, captures = Counter(), [], []
+    folder = WORK/'frames'/name
+    folder.mkdir(parents=True,exist_ok=True)
+    next_time, last, longest = 0., None, 0.
     try:
-        game.initialize({'minutes':10,'wall_s':2400})
+        game.initialize({'minutes':SECONDS/60,'wall_s':4*SECONDS+120})
         tools = game.tools()
         while not game.is_terminal():
             try:
@@ -32,25 +35,32 @@ def check_game(player, name, seed):
                 break
             row['rejected'] += int(not out.get('ok'))
             tools_used[act.tool] += 1
-            if row['first_point'] is None and (game.best_value or 0)>0:
-                row['first_point'] = game.elapsed_s
-            minute = int(obs.elapsed_s // 60)
-            if minute and str(minute) not in row['times']:
-                row['times'][str(minute)] = game.best_value
-                print(name,'minute',minute,'best',game.best_value,flush=True)
+            now = obs.elapsed_s
+            if name=='cavebots' and player.solver.battle_since is not None:
+                longest = max(longest,now-player.solver.battle_since)
+            if now>=next_time:
+                path = folder/f'{obs.frame:06d}.jpg'
+                path.write_bytes(obs.image)
+                captures.append(dict(seconds=now,file=path.name))
+                next_time += CAPTURE_EVERY
+                if len(captures)%6==1:
+                    print(name,now,'game seconds',len(captures),'screen captures',flush=True)
+            last = obs
     except Exception as exc:
         row['error'] = repr(exc)[:240]
     finally:
         game.stop()
+    if last is not None:
+        (folder/'final.jpg').write_bytes(last.image)
     stats = game.render_stats or {}
-    row.update(raw=game.best_value,score=game.get_score(),game_s=stats.get('game_s'),
-               wall_s=stats.get('episode_wall_s'),relaunches=len(stats.get('relaunch_reasons',[])),
-               actions=dict(tools_used),steps=len(latency),
+    row.update(game_s=stats.get('game_s'),wall_s=stats.get('episode_wall_s'),
+               relaunches=len(stats.get('relaunch_reasons',[])),
+               actions=dict(tools_used),steps=len(latency),frames=captures,
                latency_p95=float(np.quantile(latency,.95)) if latency else None)
-    if (game.driver_error or stats.get('observer_failures') or stats.get('reader_lost')
-            or stats.get('input_timeouts') or stats.get('wall_capped_s') is not None
-            or row['rejected'] or not latency or row['score'] is None
-            or (row['game_s'] or 0)<599 or row['raw'] is None):
+    if name=='cavebots':
+        row['longest_visible_battle_s'] = round(longest,2)
+    if (game.driver_error or stats.get('input_timeouts') or stats.get('wall_capped_s') is not None
+            or row['rejected'] or not latency or (row['game_s'] or 0)<SECONDS-1 or not captures):
         row['error'] = row['error'] or 'Invalid episode'
     return row
 
@@ -61,11 +71,10 @@ def check_panel():
     for name in ('asteroid_capitalist','blarglike','off_line','cavebots'):
         row = check_game(player,name,6721)
         rows.append(row)
-        print(json.dumps(row),flush=True)
-        (WORK/'sample-scores.json').write_text(json.dumps(rows,indent=2))
+        print(json.dumps({k:v for k,v in row.items() if k!='frames'}),flush=True)
+        (WORK/'sample-trace.json').write_text(json.dumps(rows,indent=2))
     if any(row['error'] for row in rows):
         raise RuntimeError('Inspect the sample report for failed games')
-    print('Public sample mean',np.mean([row['score'] for row in rows]),flush=True)
 
 
 check_panel()

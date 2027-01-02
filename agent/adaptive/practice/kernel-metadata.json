@@ -13,7 +13,7 @@
   ],
   "dataset_sources": [
     "dfranzen/pennyroyal-v253",
-    "dabblingfrancis/gga-practice-pack-fixed"
+    "teddybrown414/gga-practice-pack"
   ],
   "kernel_sources": [
     "ozertuu/gga-0-414-sglang-cache-builder"

@@ -23,11 +23,12 @@
 
 Each notebook's `kernel-metadata.json` describes its inputs. Use offline Kaggle RTX PRO 6000 sessions for the Qwen notebooks. Both endurance checks use about 5 hours 20 minutes of game time each, plus startup and browser overhead. To rebuild from the tracked V6 notebook, run `python3 agent/adaptive/build.py` at the repository root. This command assembles JSON only.
 
-Use [Quick Start Endurance version 2](https://www.kaggle.com/code/bayazidhs/gga-quick-start-endurance-v3/versions/2)
-or later. Version 1 omitted the collector's `Counter` import. The builder now
-checks for missing global names in notebook code and separately in each
-Python file it writes. This static check cannot verify runtime inputs or GPU
-behavior. All 17 code cells in the second quick save matched the local source.
+[Quick Start Endurance version 4](https://www.kaggle.com/code/bayazidhs/gga-quick-start-endurance-v3/versions/4)
+uses the [original practice pack](https://www.kaggle.com/datasets/teddybrown414/gga-practice-pack).
+Kaggle dropped the earlier fixed pack from the inputs when saving a new
+version. The builder now checks each selected reader against the game files
+before launching the Qwen server. The older completed runs still refer to
+their own source versions. Rebuilding a notebook does not rerun it.
 
 ## Qwen evaluation on Game Gym
 
@@ -45,7 +46,12 @@ within each game. Some normalized scores reach the practice cap even when
 raw points differ. A missing raw reading leaves the pair unresolved.
 An episode failure excludes both players in that pair. Keep recordings
 private. The separate [sample check](https://www.kaggle.com/code/bayazidhs/gga-sample-check-v1)
-tests the public solver path without loading Qwen.
+tests the public solver path without loading Qwen. The first run expected the
+competition's score readers. The participant kit omits those readers, so
+its score fields cannot be used. The updated benchmark captures screens.
+Use `python3 agent/adaptive/build_samples.py --calibration` to package the
+short [display check](https://www.kaggle.com/code/bayazidhs/gga-sample-display-v1)
+in /dev/shm.
 
 Rebuild with `python3 agent/adaptive/build_qwen_gym.py` and
 `python3 agent/adaptive/build_samples.py`. Run

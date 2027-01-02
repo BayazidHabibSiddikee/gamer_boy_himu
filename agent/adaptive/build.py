@@ -120,7 +120,7 @@ def build(practice, panel='confirmation', *, second_seed_dir=None):
 """
     if practice:
         pack = ('alexchilton/gga-open-jam-games-test-set' if jam
-                else 'dabblingfrancis/gga-practice-pack-fixed')
+                else 'teddybrown414/gga-practice-pack')
         meta['dataset_sources'] = [*meta['dataset_sources'],pack]
         if jam:
             from jam_plan import jam_plan, SEEDS, SECONDS
@@ -140,21 +140,21 @@ Games and readers come from [Alex Chilton's GGA Open Jam Games Test Set](https:/
 
 Run offline on Kaggle RTX PRO 6000. Twelve ten-minute rounds take two hours of game time plus startup and browser overhead. Check `events.hold_reminders` in episodes.json before attributing differences to this change. Inspect raw points by seed and game. This targeted development run cannot establish generalization or authorize submission.
 
-Practice data from [Francis's fixed pack](https://www.kaggle.com/datasets/dabblingfrancis/gga-practice-pack-fixed). Keep gameplay exports private.
+Practice data from [teddybrown414](https://www.kaggle.com/datasets/teddybrown414/gga-practice-pack). Keep gameplay exports private.
 """
         elif long_run:
             intro += """**Full-length comparison for [Quick Start V3](https://www.kaggle.com/code/bayazidhs/gga-quick-start-v3).** Run on Kaggle RTX PRO 6000 with internet off. The model and gameplay code match the candidate. Both arms use Qwen and the same eight practice games as the earlier sustain run. Seeds 3671 and 3967 are fresh. Allow 5 hours 20 minutes of gameplay plus model startup and browser overhead.
 
 Check `summary.json` and `paired.csv` at ten minutes before interpreting `timing.json`. The timing report shows whether early leads last and how many automatic inputs occur after 75 seconds. Check that V3 still gains points in games that need restarts. This is a development comparison on familiar games. It cannot submit an entry.
 
-Practice data from [Francis's fixed pack](https://www.kaggle.com/datasets/dabblingfrancis/gga-practice-pack-fixed), based on [teddybrown414](https://www.kaggle.com/datasets/teddybrown414/gga-practice-pack). Keep gameplay exports private while reviewing each game's license.
+Practice data from [teddybrown414](https://www.kaggle.com/datasets/teddybrown414/gga-practice-pack). Keep gameplay exports private while reviewing each game's license.
 """
         elif panel == 'handoff':
             intro += """**Compare V6 with V3 on Kaggle.** Both use the original V6 Qwen policy. V3 allows up to three automatic start attempts when the first option is a key and six when it is a click. Automatic inputs stop once the model takes over. The comparison uses 14 previously studied games, two fresh seeds and 75 seconds per episode. Allow 70 minutes of game time plus startup. Use RTX PRO 6000 with internet off.
 
 Check `summary.json` for the score change and time to model control. Inspect `paired.csv` for each game's first gain, score and latency. A faster start alone does not establish a win. This notebook produces practice data only.
 
-Practice data from [Francis's fixed pack](https://www.kaggle.com/datasets/dabblingfrancis/gga-practice-pack-fixed), based on [teddybrown414](https://www.kaggle.com/datasets/teddybrown414/gga-practice-pack). Keep gameplay exports private while reviewing each game's license.
+Practice data from [teddybrown414](https://www.kaggle.com/datasets/teddybrown414/gga-practice-pack). Keep gameplay exports private while reviewing each game's license.
 """
         elif panel == 'sustain':
             intro += """**Long-play follow-up check.** Select RTX PRO 6000, leave internet off and choose Save Version → Save & Run All. No Hugging Face secret is needed. This notebook never submits to the competition.
@@ -163,7 +163,7 @@ It runs the same eight games used in the short confirmation, with two fresh seed
 
 Open **Output → summary.json** for the paired decision, **paired.csv** for game-by-game results and **episodes/** for actions and sparse frames. Stop and inspect errors if an episode is incomplete. Practice scores cannot be converted to leaderboard rank.
 
-Practice data from [Francis's fixed pack](https://www.kaggle.com/datasets/dabblingfrancis/gga-practice-pack-fixed), based on [teddybrown414](https://www.kaggle.com/datasets/teddybrown414/gga-practice-pack). Each game has its own license. Keep gameplay exports private while reviewing the sources.
+Practice data from [teddybrown414](https://www.kaggle.com/datasets/teddybrown414/gga-practice-pack). Each game has its own license. Keep gameplay exports private while reviewing the sources.
 """
         else:
             intro += """**Use this notebook first.** Select RTX PRO 6000, leave internet off and choose Save Version → Save & Run All. No Hugging Face secret is needed. This is the practice notebook. It never submits to the competition.
@@ -172,7 +172,7 @@ The confirmation panel runs eight games with two seeds and two policies for 75 s
 
 Open **Output → summary.json** for the decision, **paired.csv** for individual matches and **episodes/** for actions and sparse frames. Inspect errors before trusting any comparison. Keep the agent frozen for confirmation. References are provisional, and these scores cannot be converted to leaderboard rank.
 
-Practice data from [Francis's fixed pack](https://www.kaggle.com/datasets/dabblingfrancis/gga-practice-pack-fixed), based on [teddybrown414](https://www.kaggle.com/datasets/teddybrown414/gga-practice-pack). Each game has its own license. Keep gameplay exports private while reviewing the sources.
+Practice data from [teddybrown414](https://www.kaggle.com/datasets/teddybrown414/gga-practice-pack). Each game has its own license. Keep gameplay exports private while reviewing the sources.
 """
     elif quick_entry:
         intro += """**Competition candidate awaiting full Qwen evaluation.** Run [Opening Comparison V3](https://www.kaggle.com/code/bayazidhs/gga-opening-comparison-v3) first. Review both seeds and follow up with full-length games. The scripted Game Gym results alone cannot predict the competition score.
